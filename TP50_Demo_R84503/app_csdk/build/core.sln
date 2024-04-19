@@ -1,0 +1,83 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ALL_BUILD", "ALL_BUILD.vcxproj", "{BAA580CA-A18B-3DB0-B551-27A650400B18}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8} = {F4289338-1E26-3E46-952B-2CA15A5E7FF8}
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46} = {E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396} = {6AF4F980-DCB2-395D-8A6E-EEECB71B6396}
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243} = {05DB7823-FE46-32E7-BB3F-9DEF2E90F243}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ZERO_CHECK", "ZERO_CHECK.vcxproj", "{F4289338-1E26-3E46-952B-2CA15A5E7FF8}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mainapp_flash", "examples\Demo\mainapp_flash.vcxproj", "{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8} = {F4289338-1E26-3E46-952B-2CA15A5E7FF8}
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396} = {6AF4F980-DCB2-395D-8A6E-EEECB71B6396}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mainapp_flash_ldscript", "examples\Demo\mainapp_flash_ldscript.vcxproj", "{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8} = {F4289338-1E26-3E46-952B-2CA15A5E7FF8}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mainapp_flash_pacgen", "examples\Demo\mainapp_flash_pacgen.vcxproj", "{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8} = {F4289338-1E26-3E46-952B-2CA15A5E7FF8}
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46} = {E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|win32 = Debug|win32
+		Release|win32 = Release|win32
+		MinSizeRel|win32 = MinSizeRel|win32
+		RelWithDebInfo|win32 = RelWithDebInfo|win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BAA580CA-A18B-3DB0-B551-27A650400B18}.Debug|win32.ActiveCfg = Debug|win32
+		{BAA580CA-A18B-3DB0-B551-27A650400B18}.Release|win32.ActiveCfg = Release|win32
+		{BAA580CA-A18B-3DB0-B551-27A650400B18}.MinSizeRel|win32.ActiveCfg = MinSizeRel|win32
+		{BAA580CA-A18B-3DB0-B551-27A650400B18}.RelWithDebInfo|win32.ActiveCfg = RelWithDebInfo|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.Debug|win32.ActiveCfg = Debug|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.Debug|win32.Build.0 = Debug|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.Release|win32.ActiveCfg = Release|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.Release|win32.Build.0 = Release|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.MinSizeRel|win32.ActiveCfg = MinSizeRel|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.MinSizeRel|win32.Build.0 = MinSizeRel|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.RelWithDebInfo|win32.ActiveCfg = RelWithDebInfo|win32
+		{F4289338-1E26-3E46-952B-2CA15A5E7FF8}.RelWithDebInfo|win32.Build.0 = RelWithDebInfo|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.Debug|win32.ActiveCfg = Debug|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.Debug|win32.Build.0 = Debug|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.Release|win32.ActiveCfg = Release|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.Release|win32.Build.0 = Release|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.MinSizeRel|win32.ActiveCfg = MinSizeRel|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.MinSizeRel|win32.Build.0 = MinSizeRel|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.RelWithDebInfo|win32.ActiveCfg = RelWithDebInfo|win32
+		{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}.RelWithDebInfo|win32.Build.0 = RelWithDebInfo|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.Debug|win32.ActiveCfg = Debug|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.Debug|win32.Build.0 = Debug|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.Release|win32.ActiveCfg = Release|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.Release|win32.Build.0 = Release|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.MinSizeRel|win32.ActiveCfg = MinSizeRel|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.MinSizeRel|win32.Build.0 = MinSizeRel|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.RelWithDebInfo|win32.ActiveCfg = RelWithDebInfo|win32
+		{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}.RelWithDebInfo|win32.Build.0 = RelWithDebInfo|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.Debug|win32.ActiveCfg = Debug|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.Debug|win32.Build.0 = Debug|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.Release|win32.ActiveCfg = Release|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.Release|win32.Build.0 = Release|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.MinSizeRel|win32.ActiveCfg = MinSizeRel|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.MinSizeRel|win32.Build.0 = MinSizeRel|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.RelWithDebInfo|win32.ActiveCfg = RelWithDebInfo|win32
+		{05DB7823-FE46-32E7-BB3F-9DEF2E90F243}.RelWithDebInfo|win32.Build.0 = RelWithDebInfo|win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {003613D5-81AE-3C0A-9822-11125529F225}
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveNugetPackages>false</ResolveNugetPackages>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|win32">
+      <Configuration>Debug</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|win32">
+      <Configuration>Release</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|win32">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|win32">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F4289338-1E26-3E46-952B-2CA15A5E7FF8}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <Platform>win32</Platform>
+    <ProjectName>ZERO_CHECK</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|win32'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|win32'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|win32'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|win32'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\c4491f14078a42eaeb93809bfd339f94\generate.stamp.rule">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">true</BuildInParallel>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">Checking Build System</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/core.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeASMInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-ASM.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Platform\Generic.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeASMCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCXXCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeSystem.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\core_config.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\extension.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\toolchain-gcc.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl1.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl2.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\CMakeLists.txt;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">false</LinkObjects>
+      <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Release|win32'">true</BuildInParallel>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|win32'">Checking Build System</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/core.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|win32'">C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeASMInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-ASM.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Platform\Generic.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeASMCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCXXCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeSystem.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\core_config.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\extension.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\toolchain-gcc.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl1.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl2.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\CMakeLists.txt;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|win32'">false</LinkObjects>
+      <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">true</BuildInParallel>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">Checking Build System</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/core.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeASMInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-ASM.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Platform\Generic.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeASMCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCXXCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeSystem.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\core_config.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\extension.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\toolchain-gcc.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl1.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl2.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\CMakeLists.txt;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">false</LinkObjects>
+      <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">true</BuildInParallel>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">Checking Build System</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/core.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeASMInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-ASM.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.29\Modules\Platform\Generic.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeASMCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeCXXCompiler.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\3.29.1\CMakeSystem.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\core_config.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\extension.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\cmake\toolchain-gcc.cmake;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl1.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\fdl2.img;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\CMakeLists.txt;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\CMakeLists.txt;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\CMakeFiles\generate.stamp;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

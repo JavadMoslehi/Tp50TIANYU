@@ -1,0 +1,54 @@
+{
+    "NVItem": [],
+    "dwFlashType": 1,
+    "dwIsNvBackup": 0,
+    "dwIsOmaDm": 1,
+    "dwIsPreload": 1,
+    "dwMode": 0,
+    "dwOmaDmProductFlag": 0,
+    "pacFiles": [
+        {
+            "cfgType": "PLAIN_FILE",
+            "defaultCheck": 1,
+            "description": "HOST_FDL",
+            "dwAddress": "0x8000c0",
+            "dwCanOmitFlag": 0,
+            "filePath": "D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/out/TP50_debug/hex/fdl1.img",
+            "fixedSize": "0xff40",
+            "forceCheck": 1,
+            "szFileID": "HOST_FDL",
+            "szFileName": "fdl1.img",
+            "type": "HOST_FDL"
+        },
+        {
+            "cfgType": "PLAIN_FILE",
+            "defaultCheck": 1,
+            "description": "FDL2",
+            "dwAddress": "0x810000",
+            "dwCanOmitFlag": 0,
+            "filePath": "D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/out/TP50_debug/hex/fdl2.img",
+            "fixedSize": "0x30000",
+            "forceCheck": 1,
+            "szFileID": "FDL2",
+            "szFileName": "fdl2.img",
+            "type": "FDL2"
+        },
+        {
+            "cfgType": "PLAIN_FILE",
+            "defaultCheck": 1,
+            "description": "APPIMG",
+            "dwAddress": "0x601c0000",
+            "dwCanOmitFlag": 0,
+            "filePath": "D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/out/TP50_debug/hex/mainapp_flash.img",
+            "fixedSize": "0xe8000",
+            "forceCheck": 0,
+            "szFileID": "APPIMG",
+            "szFileName": "mainapp_flash.img",
+            "type": "CODE"
+        }
+    ],
+    "szPrdAlias": "APPIMG",
+    "szPrdName": "UIX8910_MODEM",
+    "szPrdVersion": "8910 MODULE",
+    "szVersion": "BP_R1.0.0"
+}

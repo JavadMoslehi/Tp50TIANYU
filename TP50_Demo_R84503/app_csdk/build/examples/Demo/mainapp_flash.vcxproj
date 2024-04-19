@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|win32">
+      <Configuration>Debug</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|win32">
+      <Configuration>Release</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|win32">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|win32">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E44FEE9A-9FFB-35E5-836E-EE0D54BC6B46}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <Platform>win32</Platform>
+    <ProjectName>mainapp_flash</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <LinkToolExe Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x86\link.exe</LinkToolExe>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\hex\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">mainapp_flash.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">mainapp_flash</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">.elf</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">true</GenerateManifest>
+    <LinkToolExe Condition="'$(Configuration)|$(Platform)'=='Release|win32'">C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x86\link.exe</LinkToolExe>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\hex\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|win32'">mainapp_flash.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|win32'">mainapp_flash</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|win32'">.elf</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|win32'">true</GenerateManifest>
+    <LinkToolExe Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x86\link.exe</LinkToolExe>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\hex\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">mainapp_flash.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">mainapp_flash</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">.elf</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">true</GenerateManifest>
+    <LinkToolExe Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x86\link.exe</LinkToolExe>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\hex\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">mainapp_flash.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">mainapp_flash</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">.elf</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -std=gnu11 -mcpu=cortex-a5 -mtune=generic-armv7-a -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mno-unaligned-access -g -fno-strict-aliasing -ffunction-sections -fdata-sections</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+dtools mkappimg D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/Debug/mainapp_flash.elf D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.img
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>mainapp_flash_ldscript.dir\$(Configuration)\app_flashimg.obj;-T;-Wl,-Map=D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.map;-nostdlib;-Wl,--gc-sections;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyCheck.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtySDK.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyEmvKernel.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyJson.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libm.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libc.a</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ProgramDataBaseFile>D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/Debug/mainapp_flash.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -std=gnu11 -mcpu=cortex-a5 -mtune=generic-armv7-a -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mno-unaligned-access -g -fno-strict-aliasing -ffunction-sections -fdata-sections</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+dtools mkappimg D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/Release/mainapp_flash.elf D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.img
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>mainapp_flash_ldscript.dir\$(Configuration)\app_flashimg.obj;-T;-Wl,-Map=D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.map;-nostdlib;-Wl,--gc-sections;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyCheck.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtySDK.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyEmvKernel.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyJson.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libm.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libc.a</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ProgramDataBaseFile>D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/Release/mainapp_flash.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -std=gnu11 -mcpu=cortex-a5 -mtune=generic-armv7-a -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mno-unaligned-access -g -fno-strict-aliasing -ffunction-sections -fdata-sections</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+dtools mkappimg D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/MinSizeRel/mainapp_flash.elf D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.img
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>mainapp_flash_ldscript.dir\$(Configuration)\app_flashimg.obj;-T;-Wl,-Map=D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.map;-nostdlib;-Wl,--gc-sections;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyCheck.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtySDK.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyEmvKernel.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyJson.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libm.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libc.a</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ProgramDataBaseFile>D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/MinSizeRel/mainapp_flash.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -std=gnu11 -mcpu=cortex-a5 -mtune=generic-armv7-a -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mno-unaligned-access -g -fno-strict-aliasing -ffunction-sections -fdata-sections</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>
+      </ExceptionHandling>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>EnableAllWarnings</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Lib\include;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+dtools mkappimg D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/RelWithDebInfo/mainapp_flash.elf D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.img
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>mainapp_flash_ldscript.dir\$(Configuration)\app_flashimg.obj;-T;-Wl,-Map=D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/mainapp_flash.map;-nostdlib;-Wl,--gc-sections;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyCheck.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtySDK.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyEmvKernel.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\lib\libtyJson.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libm.a;D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\newlib\armca5\libc.a</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ProgramDataBaseFile>D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/hex/RelWithDebInfo/mainapp_flash.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">Building Custom Rule D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/examples/Demo/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/examples/Demo/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|win32'">Building Custom Rule D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/examples/Demo/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/examples/Demo/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|win32'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|win32'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">Building Custom Rule D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/examples/Demo/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/examples/Demo/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">Building Custom Rule D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/examples/Demo/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk -BD:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build --check-stamp-file D:/GitRepository/Tp50/TP50_Demo_R84503/app_csdk/build/examples/Demo/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\BarcodeTrade.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\BusinessId.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CardReader.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CardTrade.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CommandApdu.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Coordinate.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Crypto.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CryptoTest.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\DES.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\DateTime.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Debug.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\EcdTlv.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Emv.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Esig.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\EventManagement.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\FileManagement.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Gprs.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Icc.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\IccReader.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Iso14443.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Iso7816.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Iso8583Message.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Kahroba.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Keyboard.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LanguageProcess.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LanguageResource.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Lcd.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Led.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LibArray.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LibString.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Logon.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MagneticCard.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MagneticCardReader.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Main.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Menu.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MenuWidget.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Merchant.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MobilePhoneOperator.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Network.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\OnlineTest.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Owner.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Ped.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Picc.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\PiccReader.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Printer.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\PrinterFont.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Reciept.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\ResponsApdu.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\ResponseApdu.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Security.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Service.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\SimpleTlv.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\SystemLanguage.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TerminalConfig.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TextWidget.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Timer.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tlv.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_DL_ZipFileDownload.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_LongDisDownload.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_Moudle.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_Ryx.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Trade.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TradeRecord.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Transaction.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TripleDes.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\UserInterface.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\VAN_security.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Voice.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Wifi.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\libChar.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\libInt8.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Battery.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Card.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Communication.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Idle.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Key.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\MessageBox.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Power.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Print.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Ui.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\WiFiConfig.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv\EmvDemo.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\Algorithm.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\Common.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\DevTime.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\Input.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\ParamManage.c" />
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\net_if.c" />
+    <Object Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\core_stub.o" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\ZERO_CHECK.vcxproj">
+      <Project>{F4289338-1E26-3E46-952B-2CA15A5E7FF8}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\build\examples\Demo\mainapp_flash_ldscript.vcxproj">
+      <Project>{6AF4F980-DCB2-395D-8A6E-EEECB71B6396}</Project>
+      <Name>mainapp_flash_ldscript</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\BarcodeTrade.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\BusinessId.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CardReader.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CardTrade.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CommandApdu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Coordinate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Crypto.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\CryptoTest.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\DES.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\DateTime.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Debug.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\EcdTlv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Emv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Esig.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\EventManagement.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\FileManagement.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Gprs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Icc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\IccReader.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Iso14443.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Iso7816.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Iso8583Message.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Kahroba.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Keyboard.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LanguageProcess.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LanguageResource.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Lcd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Led.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LibArray.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\LibString.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Logon.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MagneticCard.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MagneticCardReader.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Main.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Menu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MenuWidget.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Merchant.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\MobilePhoneOperator.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Network.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\OnlineTest.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Owner.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Ped.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Picc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\PiccReader.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Printer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\PrinterFont.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Reciept.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\ResponsApdu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\ResponseApdu.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Security.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Service.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\SimpleTlv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\SystemLanguage.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TerminalConfig.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TextWidget.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Timer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tlv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_DL_ZipFileDownload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_LongDisDownload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_Moudle.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Tms_Ryx.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Trade.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TradeRecord.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Transaction.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\TripleDes.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\UserInterface.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\VAN_security.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Voice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\Wifi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\libChar.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Application\Source\libInt8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Battery.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Card.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Communication.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Idle.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Key.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\MessageBox.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Power.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Print.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\Ui.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Driver\Source\WiFiConfig.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Emv\EmvDemo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\Algorithm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\Common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\DevTime.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\Input.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\ParamManage.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\Middle\Source\net_if.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\examples\Demo\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Object Include="D:\GitRepository\Tp50\TP50_Demo_R84503\app_csdk\components\lib\core_stub.o">
+      <Filter>Object Files</Filter>
+    </Object>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Object Files">
+      <UniqueIdentifier>{04A89B76-7D26-3FBA-9D9E-018274A0338C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{B85CCCF9-7B5E-312D-8EB1-82473C770024}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
