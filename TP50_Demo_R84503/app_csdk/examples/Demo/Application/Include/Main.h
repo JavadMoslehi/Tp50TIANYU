@@ -26,6 +26,7 @@
 #include "WifiConfig.h"
 #include "CardReader.h"
 #include "TerminalConfig.h"
+#include "UserInterface.h"
 
 
 
