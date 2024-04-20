@@ -1764,6 +1764,37 @@ int16_t userInterface_transaction_isReady(Transaction *thisTransaction, int8_t t
     //====================================================================================================================
     return TY_OK;
 }
+int16_t userInterface_transaction_isReadyWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t* amount, uint8_t* track2) {
+    if (!terminalConfig_security_getStatusOfGettingKey()) {
+        MessageBox(systemLanguage_getString("پیکره بندی کامل انجام نشده است", "Uncompleted getting config", "Configuração de obtenção incompleta"), MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    if (!userInterface_transaction_hasBeenSentLastTransaction(3, timeout)) {
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    // MessageBox("UIOnlineTrade() function", MB_ANYKEY| MB_CENTER| MB_YESNO, 15000)
+    if (!transaction_isValidTransactionType(transactionType)) {
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    // unsigned long TradeTime = 0;
+    if ((TT_CONSUMPTION != ulOpCode) && (TT_ZH_CONTACT_CONSUMPTION != ulOpCode) && (TT_ZH_NFC_CONTACT_CONSUMPTION != ulOpCode)) {
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    int16_t sRC = TY_ERR;
+    if ((sRC = CupTradeInit(timeout, ulOpCode)) != TY_OK) {
+        return sRC;
+    }
+    //====================================================================================================================
+    if (transaction_initWithAmountAndTrack2(thisTransaction, transactionType, amount, track2) == NULL) {
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    return TY_OK;
+}
 int16_t userInterface_transaction_initForPurchase(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
