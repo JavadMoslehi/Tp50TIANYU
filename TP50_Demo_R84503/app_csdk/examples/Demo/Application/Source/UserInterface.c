@@ -1903,7 +1903,7 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
 }
 
 //====================================================================================================================================================================================
-int16_t userInterface_transaction_do(int32_t transactionType, int timeout, unsigned long ulOpCode) {
+int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
     Transaction transaction = {0};
@@ -1911,6 +1911,58 @@ int16_t userInterface_transaction_do(int32_t transactionType, int timeout, unsig
     if ((sRC = userInterface_transaction_isReady(&transaction, transactionType, timeout, ulOpCode)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
 
+        return sRC;
+    }
+    //====================================================================================================================
+    switch (transactionType) {
+        case isoPurchaseFinancial:
+            sRC = userInterface_transaction_initForPurchase(&transaction, transactionType, timeout, ulOpCode);
+            break;
+        case isoBalanceInquiry:
+            sRC = userInterface_transaction_initForBalanceInquiery(&transaction, transactionType, timeout, ulOpCode);
+            break;
+        case isoBillFinancial:
+            sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
+            break;
+        default:
+            sRC = TY_ERR;
+            break;
+    }
+    if (sRC != TY_OK) {
+        return sRC;
+    }
+
+    //====================================================================================================================
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "transaction is ready to send");
+    sRC = (int16_t)userInterface_network_sendTransaction(&transaction,
+                                                         //  "248.89.147.24",
+                                                         //  60345,
+                                                         terminalConfig_netSetting_gprs_getIp(),
+                                                         terminalConfig_netSetting_gprs_getPort(),
+                                                         timeout);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
+    // if (sRC == TY_OK) {
+    //     MessageBox(STRING_RESOURCE_TRANSACTION_SUCCESSFULL, MB_OK | MB_CENTER | MB_COLOR_GREEN, 1 TIMER_SECONDS);
+    //     reciept_print(&transaction, RECIEPT_OWNER_CUSTOMER);
+    // } else {
+    //     MessageBox(STRING_RESOURCE_TRANSACTION_UNSUCCESSFULL, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
+    // }
+    transaction_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "javad: ", &transaction);
+
+    if (userInterface_transaction_checkResult(&transaction, timeout)) {
+        sRC = TY_OK;
+    } else {
+        sRC = TY_ERR;
+    }
+    return sRC;
+}
+int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount,uint8_t*track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    Transaction transaction = {0};
+    //====================================================================================================================
+    if ((sRC = userInterface_transaction_isReadyWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode,amount,track2)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
     }
     //====================================================================================================================

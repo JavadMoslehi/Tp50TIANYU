@@ -71,7 +71,8 @@ int16_t userInterface_getPin1FromUser(uint8_t *thisPin1String, int64_t thisPin1S
 int16_t userInterface_transaction_setAmountTransaction(Transaction *thisTransaction);
 int16_t userInterface_transaction_setCardData(Transaction *thisTransaction);
 int16_t userInterface_transaction_setPin1(Transaction *thisTransaction);
-int16_t userInterface_transaction_do(int32_t transactionType, int timeout, unsigned long ulOpCode);
+int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, unsigned long ulOpCode);
+int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount,uint8_t*track2);
 //====================================================================================================================================================================================
 int16_t userInterface_cardReader_transmitData(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
 // int16_t userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
