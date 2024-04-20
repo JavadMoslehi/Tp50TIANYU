@@ -91,7 +91,6 @@ static tPmfRecord dftPmf[] = {
     //=================================================================================================================================================================================================================================
     {isoReversalCharge, "\xa6\xa4\x91\xaa", "150000", "0400", "0410", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41"},
     //=================================================================================================================================================================================================================================
-    {isoManagement, "\x96\xfe\xa4\xfe\xa2\xf5", "999999", "0300", "0310", "3,11,22,24,25,35,41,42,52,60", "3,12,13,61"},
     //=================================================================================================================================================================================================================================
     {isoVerifyCharge, "\xf9\xfe\xa2\xfe\xfe\x91\x97", "000000", "0220", "0230", "3,4,11,12,13,22,24,25,35,37,38,41,42,48,52,62,63", "3,4,11,12,13,22,24,25,37,38,39,41"},
     //=================================================================================================================================================================================================================================
@@ -1055,7 +1054,6 @@ static int reqTpdu(Iso8583Message* thisIso8583Message) {
      * byte 3,4; source nii
      */
     switch (m_trn) {
-        // case isoManagement:
         case isoPurchaseFinancial:
         case isoPurchaseVerify:
         case isoPurchaseReversal:
@@ -2207,16 +2205,16 @@ static int reqPriData60(Iso8583Message* thisIso8583Message, const Transaction* c
     if (!transaction) return -2;
     uint8_t field60[999 + 1] = {0};
     uint8_t len[_LEN_LLLVAR + 1] = {0};
-    if (m_trn == isoManagement) {
-        uint8_t sn[32] = "5C342043";
-        strcpy(field60, "TP50");
-        strcat(field60, "\\");
-        strcat(field60, /*_Version*/ "1.0.0");
-        strcat(field60, "\\");
-        strcat(field60, sn);
-    } else {
-        sprintf(field60, "%s", "00000");
-    }
+    // if (m_trn == isoManagement) {
+    //     uint8_t sn[32] = "5C342043";
+    //     strcpy(field60, "TP50");
+    //     strcat(field60, "\\");
+    //     strcat(field60, /*_Version*/ "1.0.0");
+    //     strcat(field60, "\\");
+    //     strcat(field60, sn);
+    // } else {
+    //     sprintf(field60, "%s", "00000");
+    // }
 #ifdef DEBUG_LEVEL_ON_ISO_8583_MESSAGE_OPERATIONS
     int i;
     for (i = 0; i < _LEN_LLLVAR; i++) {
@@ -2730,9 +2728,7 @@ int iso8583Message_pack(Iso8583Message* iso8583Message, Transaction* transaction
             return -1;
         }
         transaction->messageTypeId = atoi(dftPmf[transaction->cIsoMsgType - 1]._isoReqMsgId);
-        if (transaction->cIsoMsgType != isoManagement) {
-            transaction->processCode = atoi(dftPmf[transaction->cIsoMsgType - 1]._isoPrcCde);
-        }
+        transaction->processCode = atoi(dftPmf[transaction->cIsoMsgType - 1]._isoPrcCde);
         m_trn = transaction->cIsoMsgType;
     }
     //  m_trn = findRightDFT(transaction);
@@ -3285,7 +3281,6 @@ static int resCurrentTime(const uint8_t* res, Transaction* pti) {
     if (!res || !pti) return -1;
     enum { size = 3 };
     switch (m_trn) {
-        case isoManagement:
         case isoPurchaseVerify:
         case isoPurchaseReversal:
         case isoReversalCharge:
@@ -3333,7 +3328,6 @@ static int resCurrentDate(const uint8_t* res, Transaction* pti) {
 
     enum { size = 2 };
     switch (m_trn) {
-        case isoManagement:
         case isoPurchaseVerify:
         case isoPurchaseReversal:
         case isoReversalCharge:
@@ -3444,9 +3438,6 @@ static int resTerminalID(const uint8_t* res, char* termId) {
         // case isoDirectCharge:
         //     // strcpy((char*)terminalID, terminalConfig_getChargeTerminalId());
         //     break;
-        // case isoManagement:
-        //     // strcpy((char*)terminalID, "10000001");
-        //     break;
         // case isoPurchaseReversal:
         //     // strcpy((char*)terminalID, termId);
         //     break;
@@ -3477,8 +3468,6 @@ static int resTerminalID(const uint8_t* res, char* termId) {
     //     m_trn == isoVerifyCharge ||
     //     m_trn == isoDirectCharge) {
     //     // strcpy((char*)terminalID, terminalConfig_getChargeTerminalId());
-    // } else if (m_trn == isoManagement) {
-    //     // strcpy((char*)terminalID, "10000001");
     // } else if (m_trn == isoPurchaseVerify || m_trn == isoPurchaseReversal) {
     //     // strcpy((char*)terminalID, termId);
     // } else {
@@ -3513,9 +3502,7 @@ static int resMerchantID(const uint8_t* res, uint8_t* outputMerchantId) {
         // case isoDirectCharge:
         //     // strcpy((char*)merchantID, terminalConfig_getChargeMerchantId());
         //     break;
-        // case isoManagement:
-        //     // strcpy((char*)merchantID, "000000000000000");
-        //     break;
+
         // case isoPurchaseVerify:
         // case isoPurchaseReversal:
         //     // strcpy((char*)merchantID, merchantId);
@@ -3914,10 +3901,7 @@ static int resPriData61(const uint8_t* res) {
     int resultLen;
     // string_convertHexStringToAsciiString(result, resultLen, hexResponse);
     string_convertHexStringToAsciiString(result, ARRAY_LENGTH(result), hexResponse);
-    if (m_trn == isoManagement) {
-        // memset(m_managementCenter.response, 0, sizeof(m_managementCenter.response));
-        // memcpy(m_managementCenter.response, result, len);
-    }
+
     return len + _LEN_LLLVAR - 1;
 }
 static int resPriData62(const uint8_t* res, Transaction* pti) {

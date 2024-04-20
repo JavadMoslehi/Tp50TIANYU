@@ -14,9 +14,7 @@ enum eIso {
     isoBillVerify,
     isoBillReversal,
     isoVoucherFinancial,
-    //isoNormalCharge,
     isoReversalCharge,
-    isoManagement,
     isoVerifyCharge,
     isoDirectCharge,
 
