@@ -89,10 +89,8 @@ static tPmfRecord dftPmf[] = {
     //=================================================================================================================================================================================================================================
     {isoVoucherFinancial, "\xa6\xa4\x91\xaa", "150000", "0200", "0210", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41,42,60"},
     //=================================================================================================================================================================================================================================
-    {isoReversalCharge, "\xa6\xa4\x91\xaa", "150000", "0400", "0410", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41"},
-    //=================================================================================================================================================================================================================================
-    //=================================================================================================================================================================================================================================
-    {isoVerifyCharge, "\xf9\xfe\xa2\xfe\xfe\x91\x97", "000000", "0220", "0230", "3,4,11,12,13,22,24,25,35,37,38,41,42,48,52,62,63", "3,4,11,12,13,22,24,25,37,38,39,41"},
+    {isoVoucherVerify, "\xf9\xfe\xa2\xfe\xfe\x91\x97", "000000", "0220", "0230", "3,4,11,12,13,22,24,25,35,37,38,41,42,48,52,62,63", "3,4,11,12,13,22,24,25,37,38,39,41"},
+   {isoVoucherReversal, "\xa6\xa4\x91\xaa", "150000", "0400", "0410", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41"},
     //=================================================================================================================================================================================================================================
     {isoDirectCharge, "\xf4\xfe\xec\x97\xa8\xf5\x20\xa6\xa4\x91\xaa\x20\xa2\xfe\xa4\xa1", "930000", "0200", "0210", "3,4,11,12,13,22,24,25,35,41,42,48,52,61,62,63", "3,4,11,12,13,24,37,38,39,41,42,60"},  // isoDirectCharge
 
@@ -1060,13 +1058,7 @@ static int reqTpdu(Iso8583Message* thisIso8583Message) {
         case isoBillFinancial:
         case isoBillVerify:
         case isoBillReversal:
-            // case isoBalanceInquiry:
-            // case isoBillFinancial:
-            // case isoPurchaseVerify:
-            // case isoPurchaseReversal:
-            // case isoReversalCharge:
-            // case isoVerifyCharge:
-            // case isoDirectCharge:
+
             memcpy(tpdu, defaultTpdu, sizeof(defaultTpdu));
             break;
         case isoGetTerminalInformation:
@@ -2477,7 +2469,7 @@ static int reqPriData63(Iso8583Message* thisIso8583Message, Transaction* pti) {
     switch (m_trn) {
         case isoPurchaseFinancial:
         case isoVoucherFinancial:
-        case isoReversalCharge:
+        case isoVoucherReversal:
         case isoPurchaseReversal:
         case isoDirectCharge: {
             strcpy(tmp, "KH060000");
@@ -3283,7 +3275,7 @@ static int resCurrentTime(const uint8_t* res, Transaction* pti) {
     switch (m_trn) {
         case isoPurchaseVerify:
         case isoPurchaseReversal:
-        case isoReversalCharge:
+        case isoVoucherReversal:
             return size;
     }
     // terminal_getDateTime(&dt);
@@ -3330,7 +3322,7 @@ static int resCurrentDate(const uint8_t* res, Transaction* pti) {
     switch (m_trn) {
         case isoPurchaseVerify:
         case isoPurchaseReversal:
-        case isoReversalCharge:
+        case isoVoucherReversal:
             return size;
     }
 
@@ -3433,11 +3425,7 @@ static int resTerminalID(const uint8_t* res, char* termId) {
     if (!res || !termId) return -1;
     uint8_t terminalID[_LEN_TERMINALID + 1] = {0};
     switch (m_trn) {
-        // case isoReversalCharge:
-        // case isoVerifyCharge:
-        // case isoDirectCharge:
-        //     // strcpy((char*)terminalID, terminalConfig_getChargeTerminalId());
-        //     break;
+
         // case isoPurchaseReversal:
         //     // strcpy((char*)terminalID, termId);
         //     break;
@@ -3464,11 +3452,7 @@ static int resTerminalID(const uint8_t* res, char* termId) {
     return _LEN_TERMINALID;
 
     // // BUGGY: check terminal ID here
-    // if (m_trn == isoReversalCharge ||
-    //     m_trn == isoVerifyCharge ||
-    //     m_trn == isoDirectCharge) {
-    //     // strcpy((char*)terminalID, terminalConfig_getChargeTerminalId());
-    // } else if (m_trn == isoPurchaseVerify || m_trn == isoPurchaseReversal) {
+    // if (m_trn == isoPurchaseVerify || m_trn == isoPurchaseReversal) {
     //     // strcpy((char*)terminalID, termId);
     // } else {
     //     // strcpy((char*)terminalID, termId);  // 990508MM
@@ -3497,16 +3481,7 @@ static int resMerchantID(const uint8_t* res, uint8_t* outputMerchantId) {
     uint8_t merchantID[_LEN_MERCHANTID + 1] = {0};
     // BUGGY:
     switch (m_trn) {
-        // case isoReversalCharge:
-        // case isoVerifyCharge:
-        // case isoDirectCharge:
-        //     // strcpy((char*)merchantID, terminalConfig_getChargeMerchantId());
-        //     break;
 
-        // case isoPurchaseVerify:
-        // case isoPurchaseReversal:
-        //     // strcpy((char*)merchantID, merchantId);
-        //     break;
         default:
             // strcpy((char*)merchantID, merchantId);
             memcpy(merchantID, res, _LEN_MERCHANTID);

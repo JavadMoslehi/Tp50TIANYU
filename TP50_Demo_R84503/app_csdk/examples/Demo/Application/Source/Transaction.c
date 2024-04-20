@@ -658,8 +658,6 @@ bool transaction_isReversal(Transaction* __this__) {
             case isoPurchaseVerify:
                 // case isoEmvReversal:
                 // case isoEmvVerify:
-                // case isoReversalCharge:
-                // case isoVerifyCharge:
                 result = true;
                 break;
             default:
@@ -705,9 +703,7 @@ bool transaction_isVerifyOrReversal(Transaction* __this__) {
             case isoPurchaseReversal:
                 // case isoEmvVerify:
                 // case isoEmvReversal:
-                // case isoVerifyCharge:
-                // case isoReversalCharge:
-                // case isoIsacoVerify:
+                case isoVoucherReversal:
                 result = true;
                 break;
             default:
