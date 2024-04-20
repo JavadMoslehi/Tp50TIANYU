@@ -15,14 +15,19 @@
 #include "LanguageEN.h"
 #include "MagneticCardReader.h"
 #include "MessageBox.h"
+#include "Operator.h"
 #include "SimpleTlv.h"
+#include "StringResource.h"
 #include "TerminalConfig.h"
 #include "Trade.h"
 #include "TradeRecord.h"
-#include "StringResource.h"
-#include "Operator.h"
 //===============================================================================================================================================================================
+#define TRANSACTION_MAXIMUM_LENGTH_OF_REFERENCE_NUMBER 30
+#define TRANSACTION_MAXIMUM_LENGTH_OF_PURCHASE_ID 30
 #define TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT 12
+#define TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR 4
+#define TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE 16
+#define TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE 19
 #define TRANSACTION_MAXIMUM_LENGTH_OF_BILL_ID 13
 #define TRANSACTION_MAXIMUM_LENGTH_OF_BILL_PAY_ID 13
 //===============================================================================================================================================================================
@@ -93,7 +98,7 @@
 #define TRANSACTION_RESPONSE_CODE_95 95
 #define TRANSACTION_RESPONSE_CODE_97 97
 //===============================================================================================================================================================================
-#define TRANSACTION_BALANCE_WAGE            "1440"
+#define TRANSACTION_BALANCE_WAGE "1440"
 //===============================================================================================================================================================================
 #define TRANSACTION_FILE_NAME_LAST_TRANSACTION "/Transaction/lastTransaction"
 //===============================================================================================================================================================================
@@ -116,26 +121,35 @@ typedef struct {
     int32_t messageTypeId;
     int32_t processCode;
     //==============================================================================================
-    uint8_t merchantId[15 + 1];
-    uint8_t terminalId[8 + 1];
+    uint8_t merchantId[BUSINESS_ID_MAXIMUM_MERCHANT_ID_LENGTH + 1];
+    uint8_t terminalId[BUSINESS_ID_MAXIMUM_TERMINAL_ID_LENGTH + 1];
     //==============================================================================================
-    // uint8_t amount[12 + 1];
+    // struct {
+    //     uint8_t transaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    //     uint8_t settlement[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    //     uint8_t cardholderBilling[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    //     uint8_t balance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    // } amount;
+
     uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     uint8_t amountSettlement[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     uint8_t amountCardholderBilling[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    uint8_t balance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    //==============================================================================================
+    uint8_t cardholderBillingFee[8 + 1];
     uint8_t amountCardholderBillingFee[8 + 1];
     uint8_t conversionRateSettlement[8 + 1];
     uint8_t conversionRateCardholderBilling[8 + 1];
-    uint8_t balance[12 + 1];
     //==============================================================================================
     // unsigned long creditBalance;
     // unsigned long creditCeilSale;
     //==============================================================================================
     int32_t traceNumber;
-    uint8_t referenceNumber[12 + 1];
+    uint8_t referenceNumber[TRANSACTION_MAXIMUM_LENGTH_OF_REFERENCE_NUMBER + 1];
     //==============================================================================================
     DateTime gregorianDateTime;
     DateTime solarDateTime;
+
     //@TODO
     // struct {
     //     DateTime gregorian;
@@ -177,8 +191,7 @@ typedef struct {
     // bool bSecondaryPrint;
     // char szPeymentCount[3];
     //==============================================================================================
-
-    int32_t transactionType;
+    // int32_t transactionType;
     //==============================================================================================
 
     // union {
@@ -191,14 +204,15 @@ typedef struct {
     // } service;
 
     struct {
-        uint8_t id[30 + 1];
-        uint8_t amount[12 + 1];
+        uint8_t id[TRANSACTION_MAXIMUM_LENGTH_OF_PURCHASE_ID + 1];
+        uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     } purchase;
 
     //==============================================================================================
     struct {
-        uint8_t chargeCode[16 + 1];
-        uint8_t serialCode[19 + 1];
+        uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR + 1];
+        uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
+        uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
     } normalCharge;
 
     //==============================================================================================
@@ -217,17 +231,17 @@ typedef struct {
     // char reserved[14 + 1];
     // short nShift;
     //================================================================================================
-    // MultiMerchant
+
     char field46[128];
     char field07[20];
     char field48[1024];
     char field44[25 + 1];
     char field55[1024];
     char field56[255 + 1];
-    char field63[1024];
+
     //================================================================================================
-    int piccStatus;
-    char posId[12 + 1];
+    // int piccStatus;
+    // char posId[12 + 1];
 } Transaction;
 Transaction* const transaction_init(Transaction* const __this__, int8_t transactionIsoType);
 Transaction* const transaction_getSampleTerminalInformation(Transaction* const __this__);
@@ -316,10 +330,9 @@ uint8_t* transaction_getBillPayId(const Transaction* const __this__);
 bool transaction_checkBillPayId(const Transaction* const __this__);
 bool transaction_calculateBillAmountFromPayId(const Transaction* const __this__);
 uint8_t* transaction_getBillName(Transaction* __this__);
-uint8_t* transaction_getStringOfCommunicationError(Transaction* __this__) ;
+uint8_t* transaction_getStringOfCommunicationError(Transaction* __this__);
 uint8_t* transaction_getStringOfresponseCode(Transaction* __this__);
 
-bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1, size_t outputString1TotalCapacity, uint8_t* outputString2, size_t outputString2TotalCapacity) ;
-
+bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1, size_t outputString1TotalCapacity, uint8_t* outputString2, size_t outputString2TotalCapacity);
 
 #endif
