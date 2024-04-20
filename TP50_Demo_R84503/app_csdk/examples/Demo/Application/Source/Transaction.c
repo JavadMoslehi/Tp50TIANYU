@@ -639,7 +639,7 @@ bool transaction_isFinancial(Transaction* __this__) {
         switch (__this__->cIsoMsgType) {
             case isoPurchaseFinancial:
             case isoBillFinancial:
-            case isoNormalCharge:
+            case isoVoucherFinancial:
             case isoDirectCharge:
                 result = true;
                 break;
@@ -864,7 +864,7 @@ bool transaction_convertFinancialToVerify(Transaction* __this__, Transaction* ou
                 break;
             case isoDirectCharge:
                 break;
-            case isoNormalCharge:
+            case isoVoucherFinancial:
                 break;
             default:
                 result = false;
@@ -891,7 +891,7 @@ bool transaction_convertFinancialToReversal(Transaction* __this__, Transaction* 
                 break;
             case isoDirectCharge:
                 break;
-            case isoNormalCharge:
+            case isoVoucherFinancial:
                 break;
             default:
                 result = false;

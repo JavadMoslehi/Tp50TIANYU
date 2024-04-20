@@ -138,7 +138,7 @@ uint8_t *reciept_getTransactionTitle(const Transaction *const thisTransaction) {
         case isoBillFinancial:
             title = title = STRING_RESOURCE_BILL_PAYMENT;
             break;
-        case isoNormalCharge:
+        case isoVoucherFinancial:
             title = title = STRING_RESOURCE_NORMAL_CHARGE;
             break;
         case isoDirectCharge:
