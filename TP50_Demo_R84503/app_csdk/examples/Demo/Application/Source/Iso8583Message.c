@@ -3881,7 +3881,7 @@ static int resPriData60(const uint8_t* res, Transaction* pti) {
     bin2hex((char*)tmp, res + idx, lenTemp);
     tmp[lenSerial] = 0;
     // BUGGY: if needed to save charge serial do it here
-    strcpy(pti->normalCharge.serialCode, (uint8_t*)tmp);
+    strcpy(pti->voucher.serialCode, (uint8_t*)tmp);
 
     idx += lenTemp;
 
@@ -3901,7 +3901,7 @@ static int resPriData60(const uint8_t* res, Transaction* pti) {
     tmp[lenPin] = 0;
 
     // BUGGY: if charge PIN needed to be saved , do it now
-    strcpy(pti->normalCharge.chargeCode, (char*)tmp);
+    strcpy(pti->voucher.chargeCode, (char*)tmp);
     return len + _LEN_LLLVAR - 1;
 }
 static int resPriData61(const uint8_t* res) {

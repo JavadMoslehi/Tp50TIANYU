@@ -213,7 +213,8 @@ typedef struct {
         uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR + 1];
         uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
         uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
-    } normalCharge;
+    //} normalCharge;
+    }voucher;
 
     //==============================================================================================
     struct {
