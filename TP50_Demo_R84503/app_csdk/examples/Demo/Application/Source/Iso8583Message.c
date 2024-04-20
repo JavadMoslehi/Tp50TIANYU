@@ -90,9 +90,9 @@ static tPmfRecord dftPmf[] = {
     {isoVoucherFinancial, "\xa6\xa4\x91\xaa", "150000", "0200", "0210", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41,42,60"},
     //=================================================================================================================================================================================================================================
     {isoVoucherVerify, "\xf9\xfe\xa2\xfe\xfe\x91\x97", "000000", "0220", "0230", "3,4,11,12,13,22,24,25,35,37,38,41,42,48,52,62,63", "3,4,11,12,13,22,24,25,37,38,39,41"},
-   {isoVoucherReversal, "\xa6\xa4\x91\xaa", "150000", "0400", "0410", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41"},
+    {isoVoucherReversal, "\xa6\xa4\x91\xaa", "150000", "0400", "0410", "3,4,11,12,13,22,24,25,35,41,42,48,52,62,63", "3,4,11,12,13,24,37,38,39,41"},
     //=================================================================================================================================================================================================================================
-    {isoDirectCharge, "\xf4\xfe\xec\x97\xa8\xf5\x20\xa6\xa4\x91\xaa\x20\xa2\xfe\xa4\xa1", "930000", "0200", "0210", "3,4,11,12,13,22,24,25,35,41,42,48,52,61,62,63", "3,4,11,12,13,24,37,38,39,41,42,60"},  // isoDirectCharge
+    {isoTopupFinancial, "\xf4\xfe\xec\x97\xa8\xf5\x20\xa6\xa4\x91\xaa\x20\xa2\xfe\xa4\xa1", "930000", "0200", "0210", "3,4,11,12,13,22,24,25,35,41,42,48,52,61,62,63", "3,4,11,12,13,24,37,38,39,41,42,60"},
 
 };
 
@@ -2233,7 +2233,7 @@ static int reqPriData61(Iso8583Message* thisIso8583Message, const Transaction* c
     uint8_t field61[999 + 1] = {0};
 
     switch (transaction->cIsoMsgType) {
-        case isoDirectCharge: {
+        case isoTopupFinancial: {
             char szSerial[32] = "5C342043";
             char szMob[32] = "09129123656";
             memcpy(szMob, transaction->purchase.id, 11);
@@ -2471,7 +2471,7 @@ static int reqPriData63(Iso8583Message* thisIso8583Message, Transaction* pti) {
         case isoVoucherFinancial:
         case isoVoucherReversal:
         case isoPurchaseReversal:
-        case isoDirectCharge: {
+        case isoTopupFinancial: {
             strcpy(tmp, "KH060000");
             getTrmSerNo(tmp + strlen(tmp));
 
@@ -3425,7 +3425,6 @@ static int resTerminalID(const uint8_t* res, char* termId) {
     if (!res || !termId) return -1;
     uint8_t terminalID[_LEN_TERMINALID + 1] = {0};
     switch (m_trn) {
-
         // case isoPurchaseReversal:
         //     // strcpy((char*)terminalID, termId);
         //     break;
@@ -3481,7 +3480,6 @@ static int resMerchantID(const uint8_t* res, uint8_t* outputMerchantId) {
     uint8_t merchantID[_LEN_MERCHANTID + 1] = {0};
     // BUGGY:
     switch (m_trn) {
-
         default:
             // strcpy((char*)merchantID, merchantId);
             memcpy(merchantID, res, _LEN_MERCHANTID);
@@ -4025,7 +4023,7 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                             ret = resAmountTransaction(thisByteArray, outputTransaction->amountTransaction);
                             break;
                         case isoVoucherFinancial:
-                        case isoDirectCharge:
+                        case isoTopupFinancial:
                             strcpy(outputTransaction->balance, outputTransaction->amountTransaction);
                             ret = resAmountTransaction(thisByteArray, outputTransaction->amountTransaction);
                             break;
@@ -4050,7 +4048,7 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                             ret = resAmountSettlement(thisByteArray, outputTransaction->amountSettlement);
                             break;
                         case isoVoucherFinancial:
-                        case isoDirectCharge:
+                        case isoTopupFinancial:
                             break;
                         default:
                             ret = _LEN_AMOUNT_SETTLEMENT / 2;
@@ -4073,7 +4071,7 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                             ret = resAmountCardholderBilling(thisByteArray, outputTransaction->amountCardholderBilling);
                             break;
                         case isoVoucherFinancial:
-                        case isoDirectCharge:
+                        case isoTopupFinancial:
                             strcpy(outputTransaction->balance, outputTransaction->amountCardholderBilling);
                             ret = resAmountCardholderBilling(thisByteArray, outputTransaction->amountCardholderBilling);
                             break;
@@ -4108,7 +4106,7 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                             ret = resAmountCardholderBillingFee(thisByteArray, outputTransaction->amountCardholderBillingFee);
                             break;
                         case isoVoucherFinancial:
-                        case isoDirectCharge:
+                        case isoTopupFinancial:
                             break;
                         default:
                             ret = _LEN_AMOUNT_CARDHOLDER_BILLING_FEE / 2;
@@ -4132,7 +4130,7 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                             ret = resConversionRateSettlement(thisByteArray, outputTransaction->conversionRateSettlement);
                             break;
                         case isoVoucherFinancial:
-                        case isoDirectCharge:
+                        case isoTopupFinancial:
                             break;
                         default:
                             ret = _LEN_CONVERSION_RATE_SETLLEMENT / 2;
@@ -4156,7 +4154,7 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                             ret = resConversionRateCardholderBilling(thisByteArray, outputTransaction->conversionRateCardholderBilling);
                             break;
                         case isoVoucherFinancial:
-                        case isoDirectCharge:
+                        case isoTopupFinancial:
                             break;
                         default:
                             ret = _LEN_CONVERSION_RATE_CARDHOLDER_BILLING / 2;

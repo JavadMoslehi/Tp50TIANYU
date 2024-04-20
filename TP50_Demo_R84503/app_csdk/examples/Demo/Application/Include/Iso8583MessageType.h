@@ -16,7 +16,7 @@ enum eIso {
     isoVoucherFinancial,
     isoVoucherVerify,
     isoVoucherReversal,
-    isoDirectCharge,
+    isoTopupFinancial,
 
     isoEnd,  ///< end sentinel
 };
