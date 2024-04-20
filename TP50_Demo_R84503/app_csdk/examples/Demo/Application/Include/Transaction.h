@@ -245,6 +245,7 @@ typedef struct {
     // char posId[12 + 1];
 } Transaction;
 Transaction* const transaction_init(Transaction* const __this__, int8_t transactionIsoType);
+Transaction* const transaction_initWithAmountAndTrack2(Transaction* const __this__, int8_t transactionIsoType, uint8_t* amount, uint8_t* track2) ;
 Transaction* const transaction_getSampleTerminalInformation(Transaction* const __this__);
 Transaction* const transaction_reset(Transaction* const __this__);
 void transaction_setTransactionType(Transaction* const __this__, int32_t transactionType);
