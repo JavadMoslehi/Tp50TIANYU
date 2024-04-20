@@ -19,7 +19,6 @@ enum eIso {
     isoTopupFinancial,
     isoTopupVerify,
     isoTopupReversal,
-
     isoEnd,  ///< end sentinel
 };
 
