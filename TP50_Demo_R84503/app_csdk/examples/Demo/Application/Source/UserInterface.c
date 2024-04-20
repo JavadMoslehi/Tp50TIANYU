@@ -1766,7 +1766,7 @@ int16_t userInterface_transaction_isReady(Transaction *thisTransaction, int8_t t
 }
 int16_t userInterface_transaction_isReadyWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t* amount, uint8_t* track2) {
     if (!terminalConfig_security_getStatusOfGettingKey()) {
-        MessageBox(systemLanguage_getString("پیکره بندی کامل انجام نشده است", "Uncompleted getting config", "Configuração de obtenção incompleta"), MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_CONFIGRATION_HAS_NOT_BEEN_COMPLETED, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
         return TY_ERR;
     }
     //====================================================================================================================
@@ -1830,6 +1830,7 @@ int16_t userInterface_transaction_initForPurchase(Transaction *thisTransaction, 
     sRC = TY_OK;
     return sRC;
 }
+
 int16_t userInterface_transaction_initForBalanceInquiery(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -1856,7 +1857,8 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     }
     if (!transaction_checkBillId(thisTransaction)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
-        MessageBox(systemLanguage_getString("شناسه قبض نادرست", "Incorrect bill id", "ID da fatura incorreto"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        
+        MessageBox(STRING_RESOURCE_INCORRECT_BILL_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         return TY_ERR;
     }
     //====================================================================================================================
@@ -1865,7 +1867,7 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     }
     if (!transaction_checkBillPayId(thisTransaction)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
-        MessageBox(systemLanguage_getString("شناسه پرداخت نادرست", "Incorrect bill pay id", "ID de pagamento de conta incorreto"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_INCORRECT_BILL_PAY_ID , MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         return TY_ERR;
     }
     //====================================================================================================================
