@@ -1909,6 +1909,7 @@ int16_t userInterface_transaction_initForBalanceInquieryWithAmountAndTrack2(Tran
     sRC = TY_OK;
     return sRC;
 }
+
 int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -1948,6 +1949,66 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     DeviceSleepEnDisableSet(false);
     //====================================================================================================================
     if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
+
+int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    if ((sRC = userInterface_transaction_setBillId(thisTransaction)) != TY_OK) {
+        return sRC;
+    }
+    if (!transaction_checkBillId(thisTransaction)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
+        MessageBox(STRING_RESOURCE_INCORRECT_BILL_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    if ((sRC = userInterface_transaction_setBillPayId(thisTransaction)) != TY_OK) {
+        return sRC;
+    }
+    if (!transaction_checkBillPayId(thisTransaction)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
+        MessageBox(STRING_RESOURCE_INCORRECT_BILL_PAY_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        return TY_ERR;
+    }
+    //====================================================================================================================
+    if (!transaction_calculateBillAmountFromPayId(thisTransaction)) {
+        return TY_ERR;
+    }
+    // if ((sRC = userInterface_transaction_setAmountTransaction(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "set amount failed");
+    //     return sRC;
+    // }
+
+    //====================================================================================================================
+
+    // uint8_t *p = NULL;
+    // if (p = transaction_getBillName(thisTransaction)) {
+    //     MessageBox(p, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER, 2 TIMER_SECONDS);
+    // }
+    
+    
+        MessageBox(transaction_getBillName(thisTransaction), MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER, 2 TIMER_SECONDS);
+    
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        strcpy(thisTransaction->track2, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
     }
@@ -2037,7 +2098,8 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
             sRC = userInterface_transaction_initForBalanceInquieryWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoBillFinancial:
-            sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
+            //sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
+            sRC = userInterface_transaction_initForBillWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         default:
             sRC = TY_ERR;
