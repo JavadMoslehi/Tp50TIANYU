@@ -981,9 +981,9 @@ void ShowUiMenuDefault(char *titleString, const char **menuTitleStringArray, uns
         menuWidget.Align = ALIGN_M;
         menuWidget.pText = (uint8_t *)(*ppStr);
         menuWidget.TextLen = strlen((const char *)menuWidget.pText);
-        menuWidget.FontSeq = FONT_6X12;//FONT_8X16;//FONT_10X20;
-        menuWidget.FontTextEn =FONT_6X12;// FONT_8X16;//FONT_10X20;
-        menuWidget.FontTextCn = FONT_6X12;//FONT_8X16;//FONT_20X20;
+        menuWidget.FontSeq = FONT_8X16;//FONT_6X12;;//FONT_10X20;
+        menuWidget.FontTextEn =FONT_8X16;//FONT_6X12;//FONT_10X20;
+        menuWidget.FontTextCn = FONT_8X16;;//FONT_6X12;//FONT_20X20;
         menuWidget.ForegroundColorSeq = FORE565_MENU1;
         menuWidget.BackgroundColorSeq = BACK565_MENU1;
         menuWidget.ForegroundColorText = FORE565_MENU2;
