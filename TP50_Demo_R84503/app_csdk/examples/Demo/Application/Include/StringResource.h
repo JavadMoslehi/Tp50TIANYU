@@ -197,5 +197,7 @@
 #define STRING_RESOURCE_INCORRECT_BILL_ID systemLanguage_getString("شناسه قبض نادرست", "Incorrect bill id", "ID da fatura incorreto")
 #define STRING_RESOURCE_INCORRECT_BILL_PAY_ID systemLanguage_getString("شناسه پرداخت نادرست", "Incorrect bill pay id", "ID de pagamento de conta incorreto")
 
+#define STRING_RESOURCE_PLEASE_SWIPE_CARD systemLanguage_getString("لطفا کارت بکشید", "Please swipe card", "Por favor, passe o cartão")
+
 
 #endif

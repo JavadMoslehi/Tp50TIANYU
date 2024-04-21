@@ -491,30 +491,31 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
 #endif
     //====================================================================================================================
     UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
-    UILabelNFC(TIP_PAY_BY_CARD);
+    UILabelNFC(/*TIP_PAY_BY_CARD*/  STRING_RESOURCE_PLEASE_SWIPE_CARD);
+    
     Lib_LcdRefresh();
-    timer_createDelay(50);
+    //timer_createDelay(50);
     //====================================================================================================================
     bool iccReaderStatus = false;
     if (responseApdu && commandApdu) {
         uint8_t slot = ICC_SLOT_EMV_IC;
         cardReader_open(&slot, sizeof(slot), iccReader_open);
         iccReaderStatus = true;
-        timer_createDelay(50);
+        //timer_createDelay(50);
     }
     //====================================================================================================================
     bool piccReaderStatus = false;
     if (responseApdu && commandApdu) {
         cardReader_open(NULL, 0, piccReader_open);
         piccReaderStatus = true;
-        timer_createDelay(50);
+        //timer_createDelay(50);
     }
     //====================================================================================================================
     bool magneticReaderStatus = false;
     if (magneticCard) {
         cardReader_open(NULL, 0, magneticCardReader_open);
         magneticReaderStatus = true;
-        timer_createDelay(50);
+        //timer_createDelay(50);
     }
     //====================================================================================================================
     int16_t sRC;
@@ -543,7 +544,8 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
                 continue;
             }
         }
-        timer_createDelay(50);
+        //timer_createDelay(50);
+
         // // sRC = CheckCardForTradeInDefaultUI();
         // sRC = CheckCardForTradeInDefaultUI2();
         sRC = userInterface_cardReader_transmitData(responseApdu, commandApdu, magneticCard);
