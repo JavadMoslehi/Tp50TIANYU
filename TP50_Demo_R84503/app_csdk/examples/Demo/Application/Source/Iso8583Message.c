@@ -1560,6 +1560,7 @@ static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* cons
             }
         } break;
     }
+    STRING_RESOURCE_BILL_PAYMENT;
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
     uint8_t track2Binary[_LEN_TRACK2] = {0};
     memset(track2Binary, 0, sizeof(track2Binary));
