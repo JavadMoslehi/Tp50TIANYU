@@ -2007,7 +2007,8 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
     //====================================================================================================================
     switch (transactionType) {
         case isoPurchaseFinancial:
-            sRC = userInterface_transaction_initForPurchase(&transaction, transactionType, timeout, ulOpCode);
+            // sRC = userInterface_transaction_initForPurchase(&transaction, transactionType, timeout, ulOpCode);
+            sRC = userInterface_transaction_initForPurchaseWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoBalanceInquiry:
             sRC = userInterface_transaction_initForBalanceInquiery(&transaction, transactionType, timeout, ulOpCode);
