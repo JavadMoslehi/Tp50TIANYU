@@ -3205,7 +3205,9 @@ short UIICCardPayMenu(int timeout) {
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // sRC = UIConsume(timeout);
                     // DisplayDisEnbleIC();
-                    sRC = userInterface_transaction_do(isoPurchaseFinancial, timeout, TT_CONSUMPTION);
+
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoPurchaseFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
+                    //sRC = userInterface_transaction_do(isoPurchaseFinancial, timeout, TT_CONSUMPTION);
                     eventManagement_magneticCard_resetTrack2();
                     DisplayDisEnbleIC();
                     break;
@@ -3217,7 +3219,8 @@ short UIICCardPayMenu(int timeout) {
                     ////     crypto_doDes_test1();
                     //// }
                     //// =======================================================================================================
-                    sRC = userInterface_transaction_do(isoBalanceInquiry, timeout, TT_CONSUMPTION);
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoBalanceInquiry, timeout, TT_CONSUMPTION, NULL, NULL);
+                    //sRC = userInterface_transaction_do(isoBalanceInquiry, timeout, TT_CONSUMPTION);
                     eventManagement_magneticCard_resetTrack2();
                     // {
                     //     // cryptoTest_ped_masterKey_inject();
@@ -3247,7 +3250,9 @@ short UIICCardPayMenu(int timeout) {
                     // cryptoTest_calculatePinBlockWithoutApi();
 
                     // UIOnlineCombinationTest(timeout);
-                    sRC = userInterface_transaction_do(isoBillFinancial, timeout, TT_CONSUMPTION);
+                    
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoBillFinancial, timeout, TT_CONSUMPTION, NULL, NULL);
+                    //sRC = userInterface_transaction_do(isoBillFinancial, timeout, TT_CONSUMPTION);
                     eventManagement_magneticCard_resetTrack2();
                     DisplayDisEnbleIC();
                 } break;

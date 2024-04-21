@@ -352,9 +352,9 @@ Transaction* const transaction_init(Transaction* const __this__, int8_t transact
     return __this__;
 }
 Transaction* const transaction_initWithAmountAndTrack2(Transaction* const __this__, int8_t transactionIsoType, uint8_t* amount, uint8_t* track2) {
-    if (transaction_initWithAmount(__this__, transactionIsoType, amount) ) {
-    transaction_setAmountTransaction(__this__, amount);
-    transaction_setTrack2(__this__, track2);
+    if (transaction_init(__this__, transactionIsoType)) {
+        transaction_setAmountTransaction(__this__, amount);
+        transaction_setTrack2(__this__, track2);
     }
     return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__, NULL);
 }
@@ -686,9 +686,9 @@ bool transaction_isVerifyOrReversal(Transaction* __this__) {
         switch (__this__->cIsoMsgType) {
             case isoPurchaseVerify:
             case isoPurchaseReversal:
-                // case isoEmvVerify:
-                // case isoEmvReversal:
-                case isoVoucherReversal:
+            // case isoEmvVerify:
+            // case isoEmvReversal:
+            case isoVoucherReversal:
                 result = true;
                 break;
             default:
