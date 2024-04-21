@@ -3219,7 +3219,7 @@ short UIICCardPayMenu(int timeout) {
                     ////     crypto_doDes_test1();
                     //// }
                     //// =======================================================================================================
-                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoBalanceInquiry, timeout, TT_CONSUMPTION, NULL, NULL);
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoBalanceInquiry, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
                     //sRC = userInterface_transaction_do(isoBalanceInquiry, timeout, TT_CONSUMPTION);
                     eventManagement_magneticCard_resetTrack2();
                     // {
@@ -3250,8 +3250,8 @@ short UIICCardPayMenu(int timeout) {
                     // cryptoTest_calculatePinBlockWithoutApi();
 
                     // UIOnlineCombinationTest(timeout);
-                    
-                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoBillFinancial, timeout, TT_CONSUMPTION, NULL, NULL);
+
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoBillFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
                     //sRC = userInterface_transaction_do(isoBillFinancial, timeout, TT_CONSUMPTION);
                     eventManagement_magneticCard_resetTrack2();
                     DisplayDisEnbleIC();
