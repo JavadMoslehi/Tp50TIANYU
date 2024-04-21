@@ -1888,6 +1888,27 @@ int16_t userInterface_transaction_initForBalanceInquiery(Transaction *thisTransa
     sRC = TY_OK;
     return sRC;
 }
+int16_t userInterface_transaction_initForBalanceInquieryWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        strcpy(thisTransaction->track2, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
 int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -1995,6 +2016,7 @@ int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, u
     }
     return sRC;
 }
+
 int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -2011,7 +2033,8 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
             sRC = userInterface_transaction_initForPurchaseWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoBalanceInquiry:
-            sRC = userInterface_transaction_initForBalanceInquiery(&transaction, transactionType, timeout, ulOpCode);
+            // sRC = userInterface_transaction_initForBalanceInquiery(&transaction, transactionType, timeout, ulOpCode);
+            sRC = userInterface_transaction_initForBalanceInquieryWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoBillFinancial:
             sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
