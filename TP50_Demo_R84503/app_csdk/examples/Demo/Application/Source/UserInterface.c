@@ -491,31 +491,31 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
 #endif
     //====================================================================================================================
     UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
-    UILabelNFC(/*TIP_PAY_BY_CARD*/  STRING_RESOURCE_PLEASE_SWIPE_CARD);
-    
+    UILabelNFC(/*TIP_PAY_BY_CARD*/ STRING_RESOURCE_PLEASE_SWIPE_CARD);
+
     Lib_LcdRefresh();
-    //timer_createDelay(50);
+    // timer_createDelay(50);
     //====================================================================================================================
     bool iccReaderStatus = false;
     if (responseApdu && commandApdu) {
         uint8_t slot = ICC_SLOT_EMV_IC;
         cardReader_open(&slot, sizeof(slot), iccReader_open);
         iccReaderStatus = true;
-        //timer_createDelay(50);
+        // timer_createDelay(50);
     }
     //====================================================================================================================
     bool piccReaderStatus = false;
     if (responseApdu && commandApdu) {
         cardReader_open(NULL, 0, piccReader_open);
         piccReaderStatus = true;
-        //timer_createDelay(50);
+        // timer_createDelay(50);
     }
     //====================================================================================================================
     bool magneticReaderStatus = false;
     if (magneticCard) {
         cardReader_open(NULL, 0, magneticCardReader_open);
         magneticReaderStatus = true;
-        //timer_createDelay(50);
+        // timer_createDelay(50);
     }
     //====================================================================================================================
     int16_t sRC;
@@ -544,7 +544,7 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
                 continue;
             }
         }
-        //timer_createDelay(50);
+        // timer_createDelay(50);
 
         // // sRC = CheckCardForTradeInDefaultUI();
         // sRC = CheckCardForTradeInDefaultUI2();
@@ -1766,7 +1766,7 @@ int16_t userInterface_transaction_isReady(Transaction *thisTransaction, int8_t t
     //====================================================================================================================
     return TY_OK;
 }
-int16_t userInterface_transaction_isReadyWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t* amount, uint8_t* track2) {
+int16_t userInterface_transaction_isReadyWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     if (!terminalConfig_security_getStatusOfGettingKey()) {
         MessageBox(STRING_RESOURCE_CONFIGRATION_HAS_NOT_BEEN_COMPLETED, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
         return TY_ERR;
@@ -1832,7 +1832,44 @@ int16_t userInterface_transaction_initForPurchase(Transaction *thisTransaction, 
     sRC = TY_OK;
     return sRC;
 }
-
+int16_t userInterface_transaction_initForPurchaseWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    if (string_hasContent(amount)) {
+        transaction_setAmountTransaction(thisTransaction, amount);
+    } else {
+        if ((sRC = userInterface_transaction_setAmountTransaction(thisTransaction)) != TY_OK) {
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "set amount failed");
+            return sRC;
+        }
+    }
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        strcpy(thisTransaction->track2, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else {
+        eventManagement_magneticCard_resetTrack2();
+        if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+            return sRC;
+        }
+    }
+    //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
 int16_t userInterface_transaction_initForBalanceInquiery(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -1859,7 +1896,7 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     }
     if (!transaction_checkBillId(thisTransaction)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
-        
+
         MessageBox(STRING_RESOURCE_INCORRECT_BILL_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         return TY_ERR;
     }
@@ -1869,7 +1906,7 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     }
     if (!transaction_checkBillPayId(thisTransaction)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
-        MessageBox(STRING_RESOURCE_INCORRECT_BILL_PAY_ID , MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_INCORRECT_BILL_PAY_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         return TY_ERR;
     }
     //====================================================================================================================
@@ -1958,12 +1995,12 @@ int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, u
     }
     return sRC;
 }
-int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount,uint8_t*track2) {
+int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
     Transaction transaction = {0};
     //====================================================================================================================
-    if ((sRC = userInterface_transaction_isReadyWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode,amount,track2)) != TY_OK) {
+    if ((sRC = userInterface_transaction_isReadyWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
     }
@@ -2266,7 +2303,7 @@ void userinterface_transaction_showReponseCodeMessage(Transaction *thisTransacti
     }
 }
 //==============================================================================================================================================================================
-bool userInterface_transaction_showResult(Transaction* thisTransaction, int32_t successfullDelayTime, int32_t unsuccessfullDelayTime) {
+bool userInterface_transaction_showResult(Transaction *thisTransaction, int32_t successfullDelayTime, int32_t unsuccessfullDelayTime) {
     uint8_t string[150 + 1] = {0};
     uint8_t string2[150 + 1] = {0};
     uint32_t uiType;
@@ -2279,14 +2316,14 @@ bool userInterface_transaction_showResult(Transaction* thisTransaction, int32_t 
             timeDelay = OPERATOR_TERNARY_CONDITIONAL(successfullDelayTime <= 0, 2 TIMER_SECONDS, successfullDelayTime);
             break;
         case false:
-            transaction_getStringOfError(thisTransaction, string,ARRAY_LENGTH(string),string2,ARRAY_LENGTH(string2));
+            transaction_getStringOfError(thisTransaction, string, ARRAY_LENGTH(string), string2, ARRAY_LENGTH(string2));
             uiType = MB_ICONERROR | MB_CENTER | MB_COLOR_RED;
             timeDelay = OPERATOR_TERNARY_CONDITIONAL(unsuccessfullDelayTime <= 0, 3 TIMER_SECONDS, unsuccessfullDelayTime);
             break;
     }
     MessageBox(string, uiType, timeDelay);
     if (string_hasContent(string2)) {
-        userInterface_lcd_showMessage(5, string2);//must be before message box because of delay time
+        userInterface_lcd_showMessage(5, string2);  // must be before message box because of delay time
         timer_createDelay(2 TIMER_SECONDS);
     }
 
@@ -2304,8 +2341,8 @@ bool userInterface_transaction_checkResult(Transaction *thisTransaction, int64_t
             case true:
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
                 transaction_deleteLastTransaction();
-                //MessageBox(STRING_RESOURCE_TRANSACTION_SUCCESSFULL, MB_OK | MB_CENTER | MB_COLOR_GREEN, 1 TIMER_SECONDS);
-                    userInterface_transaction_showResult(thisTransaction, 1 TIMER_SECONDS, 2 TIMER_SECONDS);
+                // MessageBox(STRING_RESOURCE_TRANSACTION_SUCCESSFULL, MB_OK | MB_CENTER | MB_COLOR_GREEN, 1 TIMER_SECONDS);
+                userInterface_transaction_showResult(thisTransaction, 1 TIMER_SECONDS, 2 TIMER_SECONDS);
 
                 result = true;
                 break;
@@ -2327,7 +2364,7 @@ bool userInterface_transaction_checkResult(Transaction *thisTransaction, int64_t
                 //     MessageBox(string, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
                 // }
                 // //userinterface_transaction_showReponseCodeMessage(thisTransaction, timeout);
-                    userInterface_transaction_showResult(thisTransaction, 1 TIMER_SECONDS, 2 TIMER_SECONDS);
+                userInterface_transaction_showResult(thisTransaction, 1 TIMER_SECONDS, 2 TIMER_SECONDS);
                 result = false;
                 break;
         }
@@ -2353,7 +2390,7 @@ bool userInterface_transaction_checkResult(Transaction *thisTransaction, int64_t
             //======================================================================================================================================
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             TODOVAR(1st, show transaction successful)  // OK
-            //MessageBox(STRING_RESOURCE_TRANSACTION_SUCCESSFULL, MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
+            // MessageBox(STRING_RESOURCE_TRANSACTION_SUCCESSFULL, MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
             userInterface_transaction_showResult(thisTransaction, 1 TIMER_SECONDS, 2 TIMER_SECONDS);
             //======================================================================================================================================
             TODOVAR(2nd, send 220 or same confirmation)  // OK
@@ -2412,7 +2449,7 @@ bool userInterface_transaction_checkResult(Transaction *thisTransaction, int64_t
             //     sprintf(stringOfErrorCode, "%02d", thisTransaction->responseCode);
             //     strcat(string, stringOfErrorCode);
             //     MessageBox(/*STRING_RESOURCE_TRANSACTION_UNSUCCESSFULL*/ string, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
-                
+
             // }
 
             bool transactionPrintStatus = true;
