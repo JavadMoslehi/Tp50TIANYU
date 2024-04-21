@@ -84,6 +84,7 @@ static tPmfRecord dftPmf[] = {
     {isoPurchaseReversal, "Reversal", "000000", "0400", "0410", "3,4,11,22,24,25,35,41,42,52,62,63", "3,11,12,13,24,39,41"},
     //=================================================================================================================================================================================================================================
     {isoBillFinancial, "\xad\x93\xec\x20\x96\xa1\x90\xa2\xa4\x95", "500000", "0200", "0210", "2,3,4,11,12,13,22,24,25,35,41,48,49,52,62,64", "3,4,11,12,13,22,24,25,37,38,39,41,54"},
+    //{isoBillFinancial, "\xad\x93\xec\x20\x96\xa1\x90\xa2\xa4\x95", "500000", "0200", "0210", "2,3,4,11,12,13,22,24,25,35,41,48,49,52,62,64", "2,3,4,5,6,9,10,11,12,13,22,25,37,38,39,41,42,44,48,49,62"},//more complete
     {isoBillVerify, "\xad\x93\xec\x20\x96\xa1\x90\xa2\xa4\x95", "500000", "0220", "0230", "2,3,4,11,12,13,22,24,25,37,41,48,49,62,64", "2,3,4,11,12,13,22,25,37,39,41,42,48,49,62"},
     {isoBillReversal, "\xad\x93\xec\x20\x96\xa1\x90\xa2\xa4\x95", "000000", "0420", "0430", "2,3,4,11,12,13,22,24,25,41,48,49,62,64", "2,3,4,11,12,13,22,25,37,39,41,42,48,49,62"},
     //=================================================================================================================================================================================================================================
@@ -1486,7 +1487,7 @@ static int reqConditionCode(Iso8583Message* thisIso8583Message, Transaction* tra
     return (ret >= 0) ? 0 : -1;
 }
 // true version
-static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
+static int reqTrack2_1(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
     if (!thisIso8583Message || !transaction) return -1;
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction->track2: %s", transaction->track2);
     uint8_t track2Ascii[(_LEN_TRACK2 + 1) + 1] = {0};
@@ -1532,7 +1533,8 @@ static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* cons
     ret = iso8583Message_append(thisIso8583Message, track2Binary, track2BinaryLength);
     return (ret >= 0) ? 0 : -1;
 }
-static int reqTrack2_1(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
+//with only 37 as llvar
+static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
     if (!thisIso8583Message || !transaction) return -1;
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction->track2: %s", transaction->track2);
     uint8_t track2Ascii[(_LEN_TRACK2 + 1) + 1] = {0};
@@ -1540,9 +1542,11 @@ static int reqTrack2_1(Iso8583Message* thisIso8583Message, const Transaction* co
     strcpy(track2Ascii, transaction->track2);
     int track2AsciiLength = strlen(track2Ascii);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
-    track2AsciiLength = 37;
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2AsciiLength: %d", track2AsciiLength);
+    track2AsciiLength = 37;//field 35 must be 37 characters that is padded
     fmtPad(track2Ascii, track2AsciiLength + track2AsciiLength % 2, '0');
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2AsciiLength: %d", track2AsciiLength);
     switch (transaction->cIsoMsgType) {
         // case isoEmvFinancial:
         // case isoEmvVerify:
@@ -1556,20 +1560,19 @@ static int reqTrack2_1(Iso8583Message* thisIso8583Message, const Transaction* co
             }
         } break;
     }
-    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
     uint8_t track2Binary[_LEN_TRACK2] = {0};
-    memset(track2Binary, 0, _LEN_TRACK2);
+    memset(track2Binary, 0, sizeof(track2Binary));
     int track2BinaryLength = hex2bin(track2Binary, track2Ascii, track2AsciiLength / 2 + track2AsciiLength % 2);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2BinaryLength: %d", track2BinaryLength);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "((track2AsciiLength / 2) + (track2AsciiLength mod 2)): %d", (track2AsciiLength / 2 + track2AsciiLength % 2));
     if (track2BinaryLength < 0) return -1;
-
 #ifdef DEBUG_LEVEL_ON_FIELDS_OF_ISO_MESSAGE
     int i;
     for (i = 0; i < _LEN_TRACK2; i++) {
         communicationPort_usb_characterArray_sendElementAsHexaDecimal("Request Track2[", i, "]: ", track2Binary[i], ", ");
     }
 #endif
-
     uint8_t len = 0;
     int ret = num2bcd(&len, track2AsciiLength, 1);
     if (ret < 0) return -1;
