@@ -40,7 +40,7 @@
 //#define STRING_RESOURCE_NORMAL_CHARGE systemLanguage_getString("شارژ عادی", "Normal Charge", "Carga normal")
 #define STRING_RESOURCE_NORMAL_CHARGE systemLanguage_getString("شارژ", "Charge", "Carga")
 //#define STRING_RESOURCE_DIRECT_CHARGE systemLanguage_getString("شارژ مستقیم", "Direct charge", "Carga direta")
-#define STRING_RESOURCE_DIRECT_CHARGE systemLanguage_getString("تاپاپ", "Topup", "Completar")
+#define STRING_RESOURCE_DIRECT_CHARGE systemLanguage_getString("تاپ آپ", "Topup", "Completar")
 //#define STRING_RESOURCE_THE_LAST_TEN_TRANSACTIONS systemLanguage_getString("ده تراکنش آخر", "last 10 trans", "últimas 10 trans")
 #define STRING_RESOURCE_THE_LAST_TEN_TRANSACTIONS systemLanguage_getString("ده تراکنش", "10 trans", "10 trans")
 //#define STRING_RESOURCE_PURCHASE_WITH_ID systemLanguage_getString("خرید با شناسه", "purchase with Id", "comprar com ID")

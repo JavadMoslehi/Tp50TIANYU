@@ -9792,39 +9792,39 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
                 0x601c95eb       0xfc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
                                 0x104 (size before relaxing)
  .rodata.UIICCardPayMenu.str1.1
-                0x601c96e7      0x1ba examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
-                                0x1c1 (size before relaxing)
+                0x601c96e7      0x1bb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                                0x1c2 (size before relaxing)
  .rodata.UIInputIP.str1.1
-                0x601c98a1       0x1f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c98a2       0x1f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UILabelBrightValue.str1.1
-                0x601c98c0        0xa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c98c1        0xa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UILayerDemo.str1.1
-                0x601c98ca       0x61 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c98cb       0x61 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UIMoreMenu.str1.1
-                0x601c992b       0xd8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c992c       0xd8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UINetSet.str1.1
-                0x601c9a03       0x95 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9a04       0x95 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
                                  0xab (size before relaxing)
  .rodata.UIOperatorList.str1.1
-                0x601c9a98       0xe5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9a99       0xe5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UISetHostAddr.str1.1
-                0x601c9b7d        0xa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9b7e        0xa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
                                   0xc (size before relaxing)
  .rodata.UISetIP.str1.1
-                0x601c9b87        0x2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9b88        0x2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UISetStTerminalOp1.constprop.2.str1.1
-                0x601c9b87       0x17 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9b88       0x17 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
                                  0x18 (size before relaxing)
  .rodata.UIShowStatusBar.str1.1
-                0x601c9b9e       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9b9f       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UISlideBrightValue.str1.1
-                0x601c9bb2       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9bb3       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
                                   0x3 (size before relaxing)
  .rodata.UITmsModuleParaCfg.str1.1
-                0x601c9bb2        0xb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                0x601c9bb3        0xb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.__FUNCTION__.13482
-                0x601c9bbd       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- *fill*         0x601c9bcd        0x3 
+                0x601c9bbe       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+ *fill*         0x601c9bce        0x2 
  .rodata.aUiFun.13172
                 0x601c9bd0       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.aUiFun.13187
@@ -10036,7 +10036,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
                                  0x47 (size before relaxing)
  .rodata.reciept_getTransactionTitle.str1.1
                 0x601cac4a       0x55 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Reciept.c.obj
-                                 0xf9 (size before relaxing)
+                                 0xfa (size before relaxing)
  .rodata.reciept_print.str1.1
                 0x601cac9f        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Reciept.c.obj
  .rodata.reciept_printAmountTransaction.part.14.str1.1
