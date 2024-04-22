@@ -101,8 +101,7 @@ int16_t keyboard_getKeyWithTimeout_3(uint8_t *outputKeyPressed, int32_t timeout)
             int16_t cardTransmition = FAIL;
             if (cardReader_isCardPresent(&magneticCard, sizeof(MagneticCard), magneticCardReader_isCardPresent)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-                // BeepOn();
-                Lib_Beep(50);
+                BeepOn();
                 cardTransmition = MSC_DETECETED;
             }
 
@@ -141,6 +140,7 @@ int16_t keyboard_getKeyWithTimeout(uint8_t *outputKeyPressed, int32_t timeout) {
     unsigned long ulStartTime = Lib_SysGetTimer();
     // uint8_t ucKey = KB_NULL;
 
+
     while ((!IS_TIME_OUT(ulStartTime, timeout))) {
         {
             uint8_t ucKey = KB_NULL;
@@ -165,8 +165,7 @@ int16_t keyboard_getKeyWithTimeout(uint8_t *outputKeyPressed, int32_t timeout) {
         //     int16_t cardTransmition = FAIL;
         //     if (cardReader_isCardPresent(&magneticCard, sizeof(MagneticCard), magneticCardReader_isCardPresent)) {
         //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        //         //BeepOn();
-        //         Lib_Beep(50);
+        //         BeepOn();
         //         cardTransmition = MSC_DETECETED;
         //
         //     }

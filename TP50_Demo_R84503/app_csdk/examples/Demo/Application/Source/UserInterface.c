@@ -261,8 +261,8 @@ int16_t userInterface_cardReader_transmitData(ResponseApdu *responseApdu, Comman
         //---------------------
         // if (cardReader_transmit(magneticCard, sizeof(MagneticCard), NULL, 0, magneticCardReader_transmit)) {//Do not use thiss if block
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        // BeepOn();
-        Lib_Beep(100);
+        BeepOn();
+        Lib_Beep(25);
         cardTransmition = cardDetected;
         return cardTransmition;
         //}
