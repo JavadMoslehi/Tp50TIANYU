@@ -1,6 +1,6 @@
 #include "Owner.h"
 
 uint8_t* owner_getName() {
-    //return systemLanguage_getString("شرکت صنایع یاس ارغوانی", "Yas Arghavani Industries Co", "Yas Arghavani Indústrias Co.");
+    //return STRING_RESOURCE_COMPAN_INDUSTRIAL_YAS_ARGHAVANI;
     return NULL;
 }

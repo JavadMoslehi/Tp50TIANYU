@@ -1414,20 +1414,20 @@ int16_t userInterface_console_getPin1String(uint8_t *outputString, size_t userIn
     // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
     // return result;
 
-    uint8_t *message1 = systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:");
-    uint8_t *message2 = owner_getName();
     int16_t result = TY_ERR;
-    result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, message1, message2, true, true, false, 0, '\0', iTimeout);
+    result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, owner_getName(), true, true, false, 0, '\0', iTimeout);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
     return result;
 }
 int16_t userInterface_console_getPin1String_new(uint8_t *outputString, size_t userInputMaximumLength, uint8_t *amount, int32_t iTimeout) {
-    uint8_t *p = amount;
-    while (*p == '0') {
-        p++;
-    }
     uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
-    strcpy(amountTransaction, (*p) ? p : "0");
+    // uint8_t *p = amount;
+    // while (*p == '0') {
+    //     p++;
+    // }
+    // strcpy(amountTransaction, (*p) ? p : "0");
+
+    transaction_getAmountWithoutLeftZeroes(amountTransaction, ARRAY_LENGTH(amountTransaction), amount);
 
     uint8_t messageFromat[100 + 1] = {0};
     sprintf(messageFromat, "%s %s %s",
@@ -1435,10 +1435,8 @@ int16_t userInterface_console_getPin1String_new(uint8_t *outputString, size_t us
             amountTransaction,
             STRING_RESOURCE_RIALS);
 
-    uint8_t *message1 = systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:");
-    uint8_t *message2 = messageFromat;
-    uint8_t *message3 = owner_getName();
-    int16_t result = userInterface_console_getDecimalNumericString_new(outputString, NULL, userInputMaximumLength, message1, message2, message3, true, true, false, 0, '\0', iTimeout);
+
+    int16_t result = userInterface_console_getDecimalNumericString_new(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, messageFromat, owner_getName(), true, true, false, 0, '\0', iTimeout);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
     return result;
 }

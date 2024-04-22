@@ -180,7 +180,8 @@
 #define STRING_RESOURCE_INVALID_OPERATION systemLanguage_getString("عملیات نامعتبر", "Invalid operation", "Operação inválida")
 #define STRING_RESOURCE_YES systemLanguage_getString("بله", "Yes", "Sim")
 #define STRING_RESOURCE_NO systemLanguage_getString("خیر", "No", "Não")
-
+#define STRING_RESOURCE_COMPAN_INDUSTRIAL_YAS_ARGHAVANI systemLanguage_getString("شرکت صنایع یاس ارغوانی", "Yas Arghavani Industries Co", "Yas Arghavani Indústrias Co.")
+#define STRING_RESOURCE_ENTER_PIN_1  systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:")
 //========================================================================================================================================================================================================================================
 //========================================================================================================================================================================================================================================
 //========================================================================================================================================================================================================================================
