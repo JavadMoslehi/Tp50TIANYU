@@ -34,25 +34,15 @@
 //=======================================================================================================================================
 //=======================================================================================================================================
 #ifdef DEBUG_LEVEL
-
-
 // #define DEBUG_LEVEL_ON_PORT
 //#define DEBUG_LEVEL_ON_CARD_TRADE
 //#define DEBUG_LEVEL_ON_GPRS
 //#define DEBUG_LEVEL_ON_DATE_TIME
-#define DEBUG_LEVEL_ON_ISO8583
 //#define DEBUG_LEVEL_ON_PED
 // #define DEBUG_LEVEL_ON_PARAM_MANAGER
 // #define DEBUG_LEVEL_ON_MAIN
-#define DEBUG_LEVEL_ON_MENU
 // #define DEBUG_LEVEL_ON_FILE
 // #define DEBUG_LEVEL_ON_TIMER
-
-
-#define DEBUG_LEVEL_ON_USER_INTERFACE
-
-
-
 // #define DEBUG_LEVEL_ON_CARD
 //#define DEBUG_LEVEL_ON_CARD_READER
 //#define DEBUG_LEVEL_ON_MAGNETIC_CARD
@@ -66,27 +56,25 @@
 // #define DEBUG_LEVEL_ON_FILE_MANAGEMENT
 //#define DEBUG_LEVEL_ON_NETWORK
 //#define DEBUG_LEVEL_ON_NET_IF
-
 //#define DEBUG_LEVEL_ON_COMMUNICATION
-
 //#define DEBUG_LEVEL_ON_TRANSACTION
 // #define DEBUG_LEVEL_ON_COMMAND_APDU
 // #define DEBUG_LEVEL_ON_RESPONSE_APDU
-
 // #define DEBUG_LEVEL_ON_TLV
 // #define DEBUG_LEVEL_ON_ISO14443
 // #define DEBUG_LEVEL_ON_ISO7816
 // #define DEBUG_LEVEL_ON_EMV
 // #define DEBUG_LEVEL_ON_KAHROBA
-
-
 //#define DEBUG_LEVEL_ON_LIBARRAY
 // #define DEBUG_LEVEL_ON_CRYPTO
 //#define DEBUG_LEVEL_ON_PRINTER
 //#define DEBUG_LEVEL_ON_PRINTER_FONT
 //#define DEBUG_LEVEL_ON_RECIEPT
 
-//#define DEBUG_LEVEL_ON_KEYBOARD
+#define DEBUG_LEVEL_ON_ISO8583
+#define DEBUG_LEVEL_ON_MENU
+#define DEBUG_LEVEL_ON_USER_INTERFACE
+#define DEBUG_LEVEL_ON_KEYBOARD
 
 #endif
 //=======================================================================================================================================

@@ -3099,11 +3099,11 @@ int16_t menu_selectItem(int iTimeout) {
     while (true) {
         result = keyboard_waitForPressingKey(iTimeout);
         if (UI_INPUT_TIMEOUT == result) {
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd", result);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd", result);
             return UI_INPUT_TIMEOUT;
         }
         if (KEYBOARD_KEY_NULL_BUT_CARD_SWIPING_IS_TRUE == result) {
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd", result);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd", result);
             return KEYBOARD_KEY_NULL_BUT_CARD_SWIPING_IS_TRUE;
         }
 
@@ -3119,21 +3119,21 @@ int16_t menu_selectItem(int iTimeout) {
             case '8':
             case '9':
                 selected = ((currentPage << 4) | (result & 0x0F));
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd, selected: %hd", result, selected);
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd, selected: %hd", result, selected);
                 return selected;
             case UI_INPUT_UP:
             case UI_INPUT_DOWN:
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd", result);
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd", result);
                 return result;
             case UI_INPUT_CANCEL:
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd", result);
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd", result);
                 return UI_INPUT_CANCEL;
             default:
                 break;
         }
     }
 
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd", result);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd", result);
     return result;
 }
 short UIICCardPayMenu(int timeout) {

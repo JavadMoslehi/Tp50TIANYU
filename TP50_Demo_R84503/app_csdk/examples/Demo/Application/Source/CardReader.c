@@ -85,14 +85,16 @@ bool cardReader_isCardPresent(void* object, int64_t objectSize, IsCardPresent is
     bool result = false;
     switch (objectSize) {
         case sizeof(uint8_t): {
-            timer_createDelay(100);
+            //timer_createDelay(100);
             if (object && isCardPresent == iccReader_isCardPresent) {
                 result = iccReader_isCardPresent((*((uint8_t*)object)));
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_READER_VALUE, "iccReader_isCardPresent: %s", string_boolalpha(result));
             }
         } break;
         case sizeof(MagneticCard): {
-            timer_createDelay(100);
+            // timer_createDelay(100);
+
+            
             // if (object && isCardPresent == magneticCardReader_isCardPresent) {
             //     result = magneticCardReader_isCardPresent(((MagneticCard*)object));
             //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_READER_VALUE, "magneticCardReader_isCardPresent: %s", string_boolalpha(result));
@@ -101,7 +103,7 @@ bool cardReader_isCardPresent(void* object, int64_t objectSize, IsCardPresent is
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_READER_VALUE, "magneticCardReader_isCardPresent: %s", string_boolalpha(result));
         } break;
         default: {
-            timer_createDelay(100);
+            // timer_createDelay(100);
             if (isCardPresent == piccReader_isCardPresent) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_READER_VALUE, "");
                 result = piccReader_isCardPresent();

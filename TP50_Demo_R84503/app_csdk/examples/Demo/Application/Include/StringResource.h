@@ -182,6 +182,9 @@
 #define STRING_RESOURCE_NO systemLanguage_getString("خیر", "No", "Não")
 #define STRING_RESOURCE_COMPAN_INDUSTRIAL_YAS_ARGHAVANI systemLanguage_getString("شرکت صنایع یاس ارغوانی", "Yas Arghavani Industries Co", "Yas Arghavani Indústrias Co.")
 #define STRING_RESOURCE_ENTER_PIN_1  systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:")
+#define STRING_RESOURCE_ENTER_AMOUNT systemLanguage_getString("مبلغ را وارد کنید:", "Enter amount:", "Insira o valor:")
+#define STRING_RESOURCE_ENTER_BILL_ID systemLanguage_getString("شناسه قبض را وارد کنید:", "Enter Bill Id:", "Insira o ID da fatura:")
+#define STRING_RESOURCE_ENTER_BILL_PAY_ID systemLanguage_getString("شناسه پرداخت را وارد کنید:", "Enter Pay Id:", "Insira o ID de pagamento:")
 //========================================================================================================================================================================================================================================
 //========================================================================================================================================================================================================================================
 //========================================================================================================================================================================================================================================

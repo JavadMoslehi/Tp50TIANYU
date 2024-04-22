@@ -261,7 +261,8 @@ int16_t userInterface_cardReader_transmitData(ResponseApdu *responseApdu, Comman
         //---------------------
         // if (cardReader_transmit(magneticCard, sizeof(MagneticCard), NULL, 0, magneticCardReader_transmit)) {//Do not use thiss if block
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        BeepOn();
+        //BeepOn();
+        Lib_Beep(50);
         cardTransmition = cardDetected;
         return cardTransmition;
         //}
@@ -484,7 +485,7 @@ QUIT:
 }
 
 bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard) {
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    
     //====================================================================================================================
 #if defined(EMV_KERNEL)
     short sRet = 0;
@@ -492,7 +493,6 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
     //====================================================================================================================
     UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
     UILabelNFC(/*TIP_PAY_BY_CARD*/ STRING_RESOURCE_PLEASE_SWIPE_CARD);
-
     Lib_LcdRefresh();
     // timer_createDelay(50);
     //====================================================================================================================
@@ -524,9 +524,11 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
     Timer timer;  //= {.startTime = Lib_SysGetTimer(), .timeout = 15 TIMER_SECONDS};    ;
     timer_start(timer_timer(&timer, 0, 15 TIMER_SECONDS));
     //====================================================================================================================
-    while (!timer_isTimeout(&timer)) {
+    while (!timer_isTimeout(&timer)) {        
         UIShowStatusBar(MAX_COM_LINES - 1);
+        
         ucKey = KbReadKey();
+        
         if (KB_NULL != ucKey) {
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             if (KB_CANCEL == ucKey) {
@@ -548,8 +550,9 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
 
         // // sRC = CheckCardForTradeInDefaultUI();
         // sRC = CheckCardForTradeInDefaultUI2();
+        
         sRC = userInterface_cardReader_transmitData(responseApdu, commandApdu, magneticCard);
-        // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
+        
         switch (sRC) {
             case MSC_DETECETED:
             case SCI_DETECETED:
@@ -607,45 +610,55 @@ QUIT:
     //====================================================================================================================
 }
 
-int16_t userInterface_cardReader_newTransmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard) {
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+bool userInterface_cardReader_transmit_new(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard, bool showCardPicture) {
+    
     //====================================================================================================================
 #if defined(EMV_KERNEL)
     short sRet = 0;
 #endif
     //====================================================================================================================
+    if (showCardPicture) {
     UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
-    UILabelNFC(TIP_PAY_BY_CARD);
+    UILabelNFC(/*TIP_PAY_BY_CARD*/ STRING_RESOURCE_PLEASE_SWIPE_CARD);
     Lib_LcdRefresh();
+    }
+    // timer_createDelay(50);
     //====================================================================================================================
     bool iccReaderStatus = false;
     if (responseApdu && commandApdu) {
         uint8_t slot = ICC_SLOT_EMV_IC;
         cardReader_open(&slot, sizeof(slot), iccReader_open);
         iccReaderStatus = true;
+        // timer_createDelay(50);
     }
     //====================================================================================================================
     bool piccReaderStatus = false;
     if (responseApdu && commandApdu) {
         cardReader_open(NULL, 0, piccReader_open);
         piccReaderStatus = true;
+        // timer_createDelay(50);
     }
     //====================================================================================================================
     bool magneticReaderStatus = false;
     if (magneticCard) {
         cardReader_open(NULL, 0, magneticCardReader_open);
         magneticReaderStatus = true;
+        // timer_createDelay(50);
     }
     //====================================================================================================================
     int16_t sRC;
     uint8_t ucKey;
     //====================================================================================================================
-    Timer timer;
-    timer_start(timer_timer(&timer, 0, 150000));
+    Timer timer;  //= {.startTime = Lib_SysGetTimer(), .timeout = 15 TIMER_SECONDS};    ;
+    timer_start(timer_timer(&timer, 0, 15 TIMER_SECONDS));
     //====================================================================================================================
-    while (!timer_isTimeout(&timer)) {
+    while (!timer_isTimeout(&timer)) {        
+        if (showCardPicture) {
         UIShowStatusBar(MAX_COM_LINES - 1);
+        }
+        
         ucKey = KbReadKey();
+        
         if (KB_NULL != ucKey) {
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             if (KB_CANCEL == ucKey) {
@@ -663,11 +676,13 @@ int16_t userInterface_cardReader_newTransmit(ResponseApdu *responseApdu, Command
                 continue;
             }
         }
-        timer_createDelay(50);
+        // timer_createDelay(50);
+
         // // sRC = CheckCardForTradeInDefaultUI();
         // sRC = CheckCardForTradeInDefaultUI2();
+        
         sRC = userInterface_cardReader_transmitData(responseApdu, commandApdu, magneticCard);
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
+        
         switch (sRC) {
             case MSC_DETECETED:
             case SCI_DETECETED:
@@ -699,23 +714,24 @@ int16_t userInterface_cardReader_newTransmit(ResponseApdu *responseApdu, Command
     }
     //====================================================================================================================
 QUIT:
+
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "Into QUIT");
-    //====================================================================================================================
-    if (iccReaderStatus) {
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        uint8_t slot = ICC_SLOT_EMV_IC;
-        cardReader_close(&slot, sizeof(slot), iccReader_close);
-    }
-    //====================================================================================================================
-    if (piccReaderStatus) {
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        cardReader_close(NULL, 0, piccReader_close);
-    }
-    //====================================================================================================================
-    if (magneticReaderStatus) {
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        cardReader_close(NULL, 0, magneticCardReader_close);
-    }
+    // //====================================================================================================================
+    // if (iccReaderStatus) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     uint8_t slot = ICC_SLOT_EMV_IC;
+    //     cardReader_close(&slot, sizeof(slot), iccReader_close);
+    // }
+    // //====================================================================================================================
+    // if (piccReaderStatus) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     cardReader_close(NULL, 0, piccReader_close);
+    // }
+    // //====================================================================================================================
+    // if (magneticReaderStatus) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     cardReader_close(NULL, 0, magneticCardReader_close);
+    // }
     //====================================================================================================================
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
     bool result = (sRC == MSC_DETECETED) || (sRC == NFC_DETECETED) || (sRC == SCI_DETECETED);
@@ -1334,91 +1350,19 @@ int16_t userInterface_console_getDecimalNumericString_new(uint8_t *outputString,
 
 //====================================================================================================================================================================================
 int16_t userInterface_console_getAmountString(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
-    // int16_t result = TY_ERR;
-    // switch (systemLanguage_getLanguage()) {
-    //     case SYSTEM_LANGUAGE_ENGLISH:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "Enter amount: ", "Yas Arghavani Industries Co", false, false, true, 3, ',', iTimeout);
-    //         break;
-    //     case SYSTEM_LANGUAGE_PERSIAN:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "مبلغ را وارد کنید:", "شرکت صنایع یاس ارغوانی", false, false, true, 3, ',', iTimeout);
-    //         break;
-    //     default:
-    //         break;
-    // }
-    // return result;
-    uint8_t *message1 = systemLanguage_getString("مبلغ را وارد کنید:", "Enter amount:", "Insira o valor:");
-    uint8_t *message2 = owner_getName();
-    int16_t result = TY_ERR;
-    result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, message1, message2, false, false, true, 3, ',', iTimeout);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    return result;
+    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_AMOUNT, owner_getName(), false, false, true, 3, ',', iTimeout);
 }
 //====================================================================================================================================================================================
 int16_t userInterface_console_getBillIdString(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
-    // int16_t result = TY_ERR;
-    // switch (systemLanguage_getLanguage()) {
-    //     case SYSTEM_LANGUAGE_ENGLISH:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "Enter Bill Id: ", "Yas Arghavani Industries Co", false, true, false, 0, '\0', iTimeout);
-    //         break;
-    //     case SYSTEM_LANGUAGE_PERSIAN:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "شناسه قبض را وارد کنید:", "شرکت صنایع یاس ارغوانی", false, true, false, 0, '\0', iTimeout);
-    //         break;
-    //     default:
-    //         break;
-    // }
-    // return result;
-
-    uint8_t *message1 = systemLanguage_getString("شناسه قبض را وارد کنید:", "Enter Bill Id:", "Insira o ID da fatura:");
-    uint8_t *message2 = owner_getName();
-    int16_t result = TY_ERR;
-    result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, message1, message2, false, true, false, 0, '\0', iTimeout);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    return result;
+    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_BILL_ID, owner_getName(), false, true, false, 0, '\0', iTimeout);
 }
 //====================================================================================================================================================================================
 int16_t userInterface_console_getPayIdString(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
-    // int16_t result = TY_ERR;
-    // switch (systemLanguage_getLanguage()) {
-    //     case SYSTEM_LANGUAGE_ENGLISH:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "Enter Pay Id: ", "Yas Arghavani Industries Co", false, true, false, 0, '\0', iTimeout);
-    //         break;
-    //     case SYSTEM_LANGUAGE_PERSIAN:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "شناسه پرداخت را وارد کنید:", "شرکت صنایع یاس ارغوانی", true, false, false, 0, '\0', iTimeout);
-    //         break;
-    //     default:
-    //         break;
-    // }
-    // return result;
-
-    int16_t result = TY_ERR;
-    uint8_t *message1 = systemLanguage_getString("شناسه پرداخت را وارد کنید:", "Enter Pay Id:", "Insira o ID de pagamento:");
-    uint8_t *message2 = owner_getName();
-    result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, message1, message2, true, false, false, 0, '\0', iTimeout);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    return result;
+    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_BILL_PAY_ID, owner_getName(), true, false, false, 0, '\0', iTimeout);
 }
 //====================================================================================================================================================================================
 int16_t userInterface_console_getPin1String(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
-    // int16_t result = TY_ERR;
-    // switch (systemLanguage_getLanguage()) {
-    //     case SYSTEM_LANGUAGE_ENGLISH:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "Enter Pin 1: ", "Yas Arghavani Industries Co", true, true, false, 0, '\0', iTimeout);
-    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    //         break;
-    //     case SYSTEM_LANGUAGE_PERSIAN:
-    //         result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, "رمز  را وارد کنید:", "شرکت صنایع یاس ارغوانی", true, true, false, 0, '\0', iTimeout);
-    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    //         break;
-    //     default:
-    //         break;
-    // }
-    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    // return result;
-
-    int16_t result = TY_ERR;
-    result = userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, owner_getName(), true, true, false, 0, '\0', iTimeout);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
-    return result;
+    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, owner_getName(), true, true, false, 0, '\0', iTimeout);
 }
 int16_t userInterface_console_getPin1String_new(uint8_t *outputString, size_t userInputMaximumLength, uint8_t *amount, int32_t iTimeout) {
     uint8_t messageFromat[100 + 1] = {0};
