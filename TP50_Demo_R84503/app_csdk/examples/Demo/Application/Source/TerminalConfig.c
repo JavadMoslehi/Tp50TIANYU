@@ -935,6 +935,10 @@ void terminalConfig_transactionSetting_setCurrentTraceNumber(int32_t traceNumber
 int32_t terminalConfig_transactionSetting_getCurrentTraceNumber() {
     return terminalConfig.transactionSetting.currentTraceNumber;
 }
+void terminalConfig_transactionSetting_resetCurrentTraceNumber() {
+    terminalConfig_transactionSetting_setCurrentTraceNumber(0);
+    terminalConfig_save();
+}
 //==================================================================================================================================
 void terminalConfig_netSetting_setConnectionType(int8_t connectionType) {
     (TERMINAL_CONFIG_CONNECTION_TYPE_BEGIN < connectionType && connectionType < TERMINAL_CONFIG_CONNECTION_TYPE_END)
@@ -981,7 +985,7 @@ uint16_t terminalConfig_netSetting_gprs_getPort() {
 }
 //==================================================================================================================================
 
-TODOVAR(If you put function header in .h file, it will be not  compiiled)
+TODOVAR(If you put function header in.h file, it will be not compiiled)
 bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
     bool result = false;
     //=========================================================================================================
@@ -995,7 +999,7 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
         return result;
     }
     //=========================================================================================================
-    //TODO(must be implemented correctly)
+    // TODO(must be implemented correctly)
 
     // if (merchant_detectIsDuplicateTransactionByReferenceNumber(thisTransaction) == true) {
     //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, __FILE__, __func__, __LINE__, NULL, NULL);
@@ -1007,24 +1011,21 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
         Transaction transaction = {0};
         transaction_clearEncryptedPin1(&transaction, thisTransaction);
         if (fileManagement_addObjectAtTheEndOfFileByName(fileName, &transaction, sizeof(Transaction)) > 0) {
-            //TODO(must be implemented correctly)            
-            // if (terminalConfig_getShiftStatus()) {
-            //     merchant_AddTrans2Shift(transaction);
-            // }
+            // TODO(must be implemented correctly)
+            //  if (terminalConfig_getShiftStatus()) {
+            //      merchant_AddTrans2Shift(transaction);
+            //  }
             result = true;
         }
 
-        
-        
-
-        //TODO(must be implemented correctly)
-        // if (fileManagement_saveTransactionObjectWithoutPassword(fileManagement, transaction)) {
-        //  #ifdef DEBUG_LEVEL_ON_CUSTOMER
-        // communicationPort_usb_string_send("merchant_SaveAllTransaction() 9", "", "");
-        // #endif
+        // TODO(must be implemented correctly)
+        //  if (fileManagement_saveTransactionObjectWithoutPassword(fileManagement, transaction)) {
+        //   #ifdef DEBUG_LEVEL_ON_CUSTOMER
+        //  communicationPort_usb_string_send("merchant_SaveAllTransaction() 9", "", "");
+        //  #endif
         //	merchant_AddTrans2Shift(transaction);
         //	bRes = true;
-        // }
+        //  }
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "result: %s", string_boolalpha(result));
     return result;
