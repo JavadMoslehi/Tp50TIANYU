@@ -858,7 +858,7 @@ int16_t userInterface_transaction_getTerminalConfig(int64_t timeout) {
         if (userInterface_transaction_getTerminalKey(&transaction, timeout) == TY_OK) {
             MessageBox(systemLanguage_getString("تزریق کلید موفق", "Successful key injection", "Injeção de chave bem-sucedida"), MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
             reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
-
+            TODOVAR(Adding terminalConfig_transactionSetting_resetCurrentTraceNumber() after successful terminal confg)
         } else {
             MessageBox(systemLanguage_getString("تزریق کلید ناموفق", "Unsuccessful key injection", "Injeção de chave malsucedida"), MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
         }
