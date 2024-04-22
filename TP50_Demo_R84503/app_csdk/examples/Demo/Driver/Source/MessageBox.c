@@ -22,20 +22,19 @@
 //       ��Σ� iTimeDly     ��Ϣ����ʾʱ�䣬��λ����
 // ���أ����ذ�����ֵ �� ��ʱ
 //-----------------------------------------------------------------------------
-int MessageBox(char *pcDisp, unsigned int uiType, int iTimeDly) {
-    char acBuffer[3][40] = {0};
-    char acBuffer5[80];
-    unsigned char ucBufferLen;
+int32_t MessageBox(uint8_t *pcDisp, uint32_t uiType, int32_t iTimeDly) {
+    uint8_t acBuffer[3][40] = {0};
+    uint8_t acBuffer5[80];
+    uint8_t ucBufferLen;
     //  unsigned short usX = 0;
-    unsigned char ucY = 0;
-    short sRC;
-    unsigned char ucBegin = 0;
-    unsigned char ucEnd = 0;
-    unsigned char uc = 0;
+    uint8_t ucY = 0;
+    int16_t sRC;
+    uint8_t ucBegin = 0;
+    uint8_t ucEnd = 0;
+    uint8_t uc = 0;
+    uint8_t pDispBuf[100];
 
-    unsigned char pDispBuf[100];
-
-    unsigned short usForeColor;
+    uint16_t usForeColor;
 
     memset(acBuffer, 0, sizeof(acBuffer));
     // ���У��������
@@ -43,7 +42,7 @@ int MessageBox(char *pcDisp, unsigned int uiType, int iTimeDly) {
         // �ԡ�\n��=10��Ϊ���м��
         if (pcDisp[ucEnd] == 10) {
             ucBufferLen = ucEnd - ucBegin;
-            if (Lib_LcdGetTextWidth((unsigned char *)pcDisp + ucBegin, ucBufferLen, FONT_10X20) > LCD_W) {
+            if (Lib_LcdGetTextWidth((uint8_t *)pcDisp + ucBegin, ucBufferLen, FONT_10X20) > LCD_W) {
                 // һ���ַ�����LCD_LINE_CHAR_ML���ͷ���
                 ucBufferLen = LCD_LINE_CHAR_ML;
                 iSplitStr(pcDisp + ucBegin, ucBufferLen, acBuffer[uc], acBuffer5);
@@ -60,7 +59,7 @@ int MessageBox(char *pcDisp, unsigned int uiType, int iTimeDly) {
     ucEnd = strlen(pcDisp);
     if (ucEnd > ucBegin) {
         ucBufferLen = ucEnd - ucBegin;
-        if (Lib_LcdGetTextWidth((unsigned char *)pcDisp + ucBegin, ucBufferLen, FONT_10X20) > LCD_W) {
+        if (Lib_LcdGetTextWidth((uint8_t *)pcDisp + ucBegin, ucBufferLen, FONT_10X20) > LCD_W) {
             // һ���ַ�����LCD_LINE_CHAR_ML���ͷ���
             ucBufferLen = LCD_LINE_CHAR_ML - 3;
             iSplitStr(pcDisp + ucBegin, ucBufferLen, acBuffer[uc], acBuffer5);
@@ -93,7 +92,7 @@ int MessageBox(char *pcDisp, unsigned int uiType, int iTimeDly) {
         Lib_LcdDrowArea(DEFAULT_BACK_COLOR, 0, BAR_HEIGTH, LCD_W, LCD_H - BAR_HEIGTH);
         WIDGET_RECT stWidgetRect;
 
-        memset((char *)&stWidgetRect, 0x00, sizeof(WIDGET_RECT));
+        memset((uint8_t *)&stWidgetRect, 0, sizeof(WIDGET_RECT));
 
         stWidgetRect.m_usBackgroundColor = RGB565_WHITE;
         stWidgetRect.m_usAlignMode = ALIGN_M;
@@ -138,15 +137,14 @@ int MessageBox(char *pcDisp, unsigned int uiType, int iTimeDly) {
         Lib_LcdParaSet(LCD_W, BAR_HEIGTH, DEFAULT_EN, DEFAULT_FORG_COLOR, DEFAULT_BACK_COLOR);
     }
 
-
     // ��ʾȡ�� �� ȷ�� ��
     if ((uiType & MB_YESNO) == MB_YESNO) {
-        const char KEY_UNDO_STR[] = "NO";
-        const char KEY_ENTER_STR[] = "YES";
-        unsigned short *pBuf;
-        unsigned int Bufsize;
-        Bufsize = 0x4000;
-        pBuf = (unsigned short *)Lib_malloc(Bufsize);
+        // const int8_t KEY_UNDO_STR[] = "NO";
+        // const int8_t KEY_ENTER_STR[] = "YES";
+        const uint8_t *KEY_UNDO_STR = STRING_RESOURCE_NO;
+        const uint8_t *KEY_ENTER_STR = STRING_RESOURCE_YES;
+        uint32_t Bufsize = 0x4000;
+        uint16_t *pBuf = (uint16_t *)Lib_malloc(Bufsize);
         if (pBuf == NULL) {
             return TYERR_OUT_OF_MEMORY;
         }
@@ -191,26 +189,29 @@ int MessageBox(char *pcDisp, unsigned int uiType, int iTimeDly) {
         iTimeDly /= 100;
         // Lib_LcdParaSet(LCD_W, BAR_HEIGTH, DEFAULT_CN, usForeColor, DEFAULT_BACK_COLOR);
         while (iTimeDly > 10) {
-            BUFCLR(pDispBuf);
-            sprintf((char *)pDispBuf, (char *)"%03d", iTimeDly / 10);
+            memset(pDispBuf, 0, sizeof(pDispBuf));
+            sprintf((uint8_t *)pDispBuf, (uint8_t *)"%03d", iTimeDly / 10);
             UITimeCnt(pDispBuf, 6, 1);
             // UITextAlign(ALIGN_R, 4, DISP_MODE_NORMAL, pDispBuf);
             Lib_LcdRefresh();
 
             sRC = UIWaitKey(100, 0);
             switch (sRC) {
+                //------------------------------------------
                 case UI_INPUT_ENTER:
                 case UI_INPUT_CANCEL:
-                    // ����ȷ�ϼ���ȡ����
                     goto RESULT_CNT;
+                    //------------------------------------------
                 case UI_INPUT_TIMEOUT:
                     break;
+                    //------------------------------------------
                 default:
                     if ((uiType & MB_ANYKEY) == MB_ANYKEY) {
                         // ��������ؼ�ֵ
                         goto RESULT_CNT;
                     }
                     break;
+                    //------------------------------------------
             }
             iTimeDly--;
         }

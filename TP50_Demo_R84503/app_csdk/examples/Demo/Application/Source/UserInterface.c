@@ -1962,7 +1962,11 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     sRC = TY_OK;
     return sRC;
 }
+// bool userInterface_transaction_confirmBillAmount(Transaction *thisTransaction, int32_t timeout) {
+//         int32_t result = MessageBox(transaction_getBillName(thisTransaction), MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, /*2 TIMER_SECONDS*/timeout);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %d", result);
 
+// }
 int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -1998,10 +2002,9 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     // if (p = transaction_getBillName(thisTransaction)) {
     //     MessageBox(p, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER, 2 TIMER_SECONDS);
     // }
-    
-    
-        MessageBox(transaction_getBillName(thisTransaction), MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER, 2 TIMER_SECONDS);
-    
+
+    int32_t result = MessageBox(transaction_getBillName(thisTransaction), MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, /*2 TIMER_SECONDS*/timeout);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %d", result);
     //====================================================================================================================
     DeviceSleepEnDisableSet(false);
     //====================================================================================================================
@@ -2098,7 +2101,7 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
             sRC = userInterface_transaction_initForBalanceInquieryWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoBillFinancial:
-            //sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
+            // sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
             sRC = userInterface_transaction_initForBillWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         default:

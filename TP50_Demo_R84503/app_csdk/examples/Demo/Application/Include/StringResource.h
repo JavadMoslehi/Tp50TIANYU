@@ -176,6 +176,8 @@
 #define STRING_RESOURCE_RESUBMIT_CIRCULATION systemLanguage_getString("ارسال مجدد گردش", "Resubmit Circulation", "Reenviar Circulação")
 #define STRING_RESOURCE_PERFORMING_KEY_CHANGE systemLanguage_getString("درحال انجام تغيير کليد", "Performing key change", "Executando mudança de chave")
 #define STRING_RESOURCE_INVALID_OPERATION systemLanguage_getString("عملیات نامعتبر", "Invalid operation", "Operação inválida")
+#define STRING_RESOURCE_YES systemLanguage_getString("بله", "Yes", "Sim")
+#define STRING_RESOURCE_NO systemLanguage_getString("خیر", "No", "Não")
 
 //========================================================================================================================================================================================================================================
 //========================================================================================================================================================================================================================================
