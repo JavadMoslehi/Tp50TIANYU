@@ -192,19 +192,30 @@ int16_t keyboard_getKeyWithTimeout(uint8_t *outputKeyPressed, int32_t timeout) {
         //         }
         //     }
         // }
+
         {
-            ResponseApdu responseApdu = {0};
-            CommandApdu commandApdu = {0};
             MagneticCard magneticCard = {0};
-            //if (userInterface_cardReader_transmit(&responseApdu, &commandApdu, &magneticCard)) {
-            if( userInterface_cardReader_transmit_new(&responseApdu, &commandApdu, &magneticCard, false) ) {
+            if (userInterface_cardReader_transmitData(NULL, NULL, &magneticCard) == MSC_DETECETED) {
                 if (string_hasContent(magneticCard_getTrack2(&magneticCard))) {
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "card reader success");
                     eventManagement_magneticCard_setTrack2(magneticCard_getTrack2(&magneticCard));
                     return KEYBOARD_KEY_NULL_BUT_CARD_SWIPING_IS_TRUE;
                 }
             }
         }
+
+        ////it makes crashed but you can get idea from it
+        // {
+        //     ResponseApdu responseApdu = {0};
+        //     CommandApdu commandApdu = {0};
+        //     MagneticCard magneticCard = {0};
+        //     if (userInterface_cardReader_transmit(&responseApdu, &commandApdu, &magneticCard)) {
+        //         if (string_hasContent(magneticCard_getTrack2(&magneticCard))) {
+        //             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "card reader success");
+        //             eventManagement_magneticCard_setTrack2(magneticCard_getTrack2(&magneticCard));
+        //             return KEYBOARD_KEY_NULL_BUT_CARD_SWIPING_IS_TRUE;
+        //         }
+        //     }
+        // }
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "go out from function");
     return KB_RETURN_TIMEOUT;

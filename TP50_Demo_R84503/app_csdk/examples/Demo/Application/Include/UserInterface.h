@@ -75,9 +75,7 @@ int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, u
 int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount,uint8_t*track2);
 //====================================================================================================================================================================================
 int16_t userInterface_cardReader_transmitData(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
-// int16_t userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
 bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
-
 //====================================================================================================================================================================================
 void userinterface_ped_injectKey_testInjectingMasterKey();
 void userinterface_ped_injectKey_testInjectingMacKey(uint8_t macKeyIndexInPed, uint8_t *encryptedMacKeyHexString, bool savingPlainKeyStatus, uint8_t *keyCheckValueHexString);

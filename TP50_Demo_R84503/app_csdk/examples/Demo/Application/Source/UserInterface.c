@@ -261,8 +261,8 @@ int16_t userInterface_cardReader_transmitData(ResponseApdu *responseApdu, Comman
         //---------------------
         // if (cardReader_transmit(magneticCard, sizeof(MagneticCard), NULL, 0, magneticCardReader_transmit)) {//Do not use thiss if block
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        //BeepOn();
-        Lib_Beep(50);
+        // BeepOn();
+        Lib_Beep(100);
         cardTransmition = cardDetected;
         return cardTransmition;
         //}
@@ -485,7 +485,6 @@ QUIT:
 }
 
 bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard) {
-    
     //====================================================================================================================
 #if defined(EMV_KERNEL)
     short sRet = 0;
@@ -524,11 +523,11 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
     Timer timer;  //= {.startTime = Lib_SysGetTimer(), .timeout = 15 TIMER_SECONDS};    ;
     timer_start(timer_timer(&timer, 0, 15 TIMER_SECONDS));
     //====================================================================================================================
-    while (!timer_isTimeout(&timer)) {        
+    while (!timer_isTimeout(&timer)) {
         UIShowStatusBar(MAX_COM_LINES - 1);
-        
+
         ucKey = KbReadKey();
-        
+
         if (KB_NULL != ucKey) {
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             if (KB_CANCEL == ucKey) {
@@ -550,9 +549,9 @@ bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *
 
         // // sRC = CheckCardForTradeInDefaultUI();
         // sRC = CheckCardForTradeInDefaultUI2();
-        
+
         sRC = userInterface_cardReader_transmitData(responseApdu, commandApdu, magneticCard);
-        
+
         switch (sRC) {
             case MSC_DETECETED:
             case SCI_DETECETED:
@@ -610,135 +609,8 @@ QUIT:
     //====================================================================================================================
 }
 
-bool userInterface_cardReader_transmit_new(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard, bool showCardPicture) {
-    
-    //====================================================================================================================
-#if defined(EMV_KERNEL)
-    short sRet = 0;
-#endif
-    //====================================================================================================================
-    if (showCardPicture) {
-    UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
-    UILabelNFC(/*TIP_PAY_BY_CARD*/ STRING_RESOURCE_PLEASE_SWIPE_CARD);
-    Lib_LcdRefresh();
-    }
-    // timer_createDelay(50);
-    //====================================================================================================================
-    bool iccReaderStatus = false;
-    if (responseApdu && commandApdu) {
-        uint8_t slot = ICC_SLOT_EMV_IC;
-        cardReader_open(&slot, sizeof(slot), iccReader_open);
-        iccReaderStatus = true;
-        // timer_createDelay(50);
-    }
-    //====================================================================================================================
-    bool piccReaderStatus = false;
-    if (responseApdu && commandApdu) {
-        cardReader_open(NULL, 0, piccReader_open);
-        piccReaderStatus = true;
-        // timer_createDelay(50);
-    }
-    //====================================================================================================================
-    bool magneticReaderStatus = false;
-    if (magneticCard) {
-        cardReader_open(NULL, 0, magneticCardReader_open);
-        magneticReaderStatus = true;
-        // timer_createDelay(50);
-    }
-    //====================================================================================================================
-    int16_t sRC;
-    uint8_t ucKey;
-    //====================================================================================================================
-    Timer timer;  //= {.startTime = Lib_SysGetTimer(), .timeout = 15 TIMER_SECONDS};    ;
-    timer_start(timer_timer(&timer, 0, 15 TIMER_SECONDS));
-    //====================================================================================================================
-    while (!timer_isTimeout(&timer)) {        
-        if (showCardPicture) {
-        UIShowStatusBar(MAX_COM_LINES - 1);
-        }
-        
-        ucKey = KbReadKey();
-        
-        if (KB_NULL != ucKey) {
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-            if (KB_CANCEL == ucKey) {
-                sRC = UI_INPUT_CANCEL;
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-                goto QUIT;
-            }
-            // else if(KB_ENTER == ucKey)
-            //{
-            //   sRC = TY_OK;
-            //   goto QUIT;
-            // }
-            else {
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-                continue;
-            }
-        }
-        // timer_createDelay(50);
 
-        // // sRC = CheckCardForTradeInDefaultUI();
-        // sRC = CheckCardForTradeInDefaultUI2();
-        
-        sRC = userInterface_cardReader_transmitData(responseApdu, commandApdu, magneticCard);
-        
-        switch (sRC) {
-            case MSC_DETECETED:
-            case SCI_DETECETED:
-            case NFC_DETECETED:
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "goto QUIT");
-                goto QUIT;
-                // break;
 
-            default:
-                continue;
-                // break;
-        }
-
-#if defined(EMV_KERNEL)
-        BeepOn();
-        sRet = CardDemo(sRC);
-        if (sRet == 0) {
-            TRACE("Emv Test OK.\n");
-            MessageBox("test ok", MB_CENTER | MB_COLOR_GREEN, 0);
-        } else {
-            TRACE("Emv Test Failed.\n");
-            MessageBox("test failed", MB_CENTER | MB_COLOR_RED, 0);
-        }
-        // UIWaitKey(5000, 1);
-#endif
-        sRC = TY_OK;
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd, break fro while(true)", sRC);
-        break;
-    }
-    //====================================================================================================================
-QUIT:
-
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "Into QUIT");
-    // //====================================================================================================================
-    // if (iccReaderStatus) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-    //     uint8_t slot = ICC_SLOT_EMV_IC;
-    //     cardReader_close(&slot, sizeof(slot), iccReader_close);
-    // }
-    // //====================================================================================================================
-    // if (piccReaderStatus) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-    //     cardReader_close(NULL, 0, piccReader_close);
-    // }
-    // //====================================================================================================================
-    // if (magneticReaderStatus) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-    //     cardReader_close(NULL, 0, magneticCardReader_close);
-    // }
-    //====================================================================================================================
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
-    bool result = (sRC == MSC_DETECETED) || (sRC == NFC_DETECETED) || (sRC == SCI_DETECETED);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %s", string_boolalpha(result));
-    return result;
-    //====================================================================================================================
-}
 
 short UIWireNetTcpRx_new(int socket, uint8_t *recv, uint16_t *recv_size, int timeout, uint8_t close_flag) {
     int ret;

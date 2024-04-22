@@ -3061,37 +3061,6 @@ short UIICCardPayMenu_2(int iTimeout) {
 }
 
 int16_t menu_selectItem(int iTimeout) {
-    // int16_t result;
-    // int16_t Selected;
-    // uint8_t currentPage = 0;
-    // while (true) {
-    //     result = keyboard_waitForPressingKey(iTimeout);
-    //     if (UI_INPUT_TIMEOUT == result) {
-    //         return UI_INPUT_TIMEOUT;
-    //     }
-    //     switch (result) {
-    //         case '0':
-    //         case '1':
-    //         case '2':
-    //         case '3':
-    //         case '4':
-    //         case '5':
-    //         case '6':
-    //         case '7':
-    //         case '8':
-    //         case '9':
-    //             Selected = ((currentPage << 4) | (result & 0x0F));
-    //             return Selected;
-    //         case UI_INPUT_UP:
-    //         case UI_INPUT_DOWN:
-    //             return result;
-    //         case UI_INPUT_CANCEL:
-    //             return UI_INPUT_CANCEL;
-    //         default:
-    //             break;
-    //     }
-    // }
-    // return result;
     uint8_t currentPage = 0;
     int16_t selected;
     int16_t result;
