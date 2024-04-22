@@ -2813,22 +2813,10 @@ static int16_t UIDeviceSetMenu(int32_t timeout) {
     return UICreatSubMenu(timeout, STRING_RESOURCE_SETTING /*MENU_SET_TITLE*/, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 static int16_t menu_normalCharge(int32_t timeout) {
     OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
     STMenu menuList[] = {
-        
+
         {STRING_RESOURCE_NET_SETTING /*MENU_NET_SETTING*/, UINetSet, timeout},
         {STRING_RESOURCE_BRIGHTNESS /*MENU_BRIGHTNESS*/, UIBrightSet, timeout},
         {STRING_RESOURCE_SYSTEM_TIME /*MENU_SYSTIME_SETTING*/, UISysTimeSet, timeout},
@@ -2842,19 +2830,7 @@ static int16_t menu_normalCharge(int32_t timeout) {
     return UICreatSubMenu(timeout, STRING_RESOURCE_SETTING /*MENU_SET_TITLE*/, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
 
-
-
-
-
-
-
-
 //-----------------------------------------------------------------------------
-
-
-
-
-
 
 //-----------------------------------------------------------------------------
 // 名称：UIPrintTest
@@ -3189,30 +3165,31 @@ short UIICCardPayMenu(int timeout) {
     //===========================================================================================================================
     int16_t selectedMenu;
     //===========================================================================================================================
-    while (true) {
-        while (true) {
+    while (true) {      // start of first while
+        while (true) {  // start of second while
+            //================================================================================================================================================================
             ShowUiMenuDefault(MENU_MAIN, menuTitles, totalLines);
             // selectedMenu = UIMenuSelect(timeout);
             selectedMenu = menu_selectItem(timeout);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
+            //================================================================================================================================================================
             if ((UI_INPUT_TIMEOUT == selectedMenu) || (UI_INPUT_CANCEL == selectedMenu)) {
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                 return selectedMenu;
             }
+            //================================================================================================================================================================
             sRC = TY_OK;
-            switch (selectedMenu) {
+            //================================================================================================================================================================
+            switch (selectedMenu) {  // start of switch case
                 case KEYBOARD_KEY_NULL_BUT_CARD_SWIPING_IS_TRUE:
                 case 0x01:
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // sRC = UIConsume(timeout);
                     // DisplayDisEnbleIC();
 
                     sRC = userInterface_transaction_doWithAmountAndTrack2(isoPurchaseFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
-                    //sRC = userInterface_transaction_do(isoPurchaseFinancial, timeout, TT_CONSUMPTION);
-                    eventManagement_magneticCard_resetTrack2();
+                    // sRC = userInterface_transaction_do(isoPurchaseFinancial, timeout, TT_CONSUMPTION);
                     DisplayDisEnbleIC();
                     break;
                 case 0x02: {
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // sRC = userInterface_transaction_do(TRANSACTION_TYPE_INQUIERY_BALANCE, timeout, TT_CONSUMPTION);
                     //// =======================================================================================================
                     //// {
@@ -3220,8 +3197,7 @@ short UIICCardPayMenu(int timeout) {
                     //// }
                     //// =======================================================================================================
                     sRC = userInterface_transaction_doWithAmountAndTrack2(isoBalanceInquiry, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
-                    //sRC = userInterface_transaction_do(isoBalanceInquiry, timeout, TT_CONSUMPTION);
-                    eventManagement_magneticCard_resetTrack2();
+                    // sRC = userInterface_transaction_do(isoBalanceInquiry, timeout, TT_CONSUMPTION);
                     // {
                     //     // cryptoTest_ped_masterKey_inject();
                     //     //  =======================================================================================================
@@ -3239,7 +3215,6 @@ short UIICCardPayMenu(int timeout) {
                     DisplayDisEnbleIC();
                 } break;
                 case 0x03: {
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // // sRC = userInterface_transaction_do(TRANSACTION_TYPE_INQUIERY_BILL, timeout, TT_CONSUMPTION);
                     // // sRC = userInterface_transaction_do(TRANSACTION_TYPE_FINANCIAL_BILL, timeout, TT_CONSUMPTION);
                     // // sRC = WKTest(timeout);
@@ -3252,12 +3227,10 @@ short UIICCardPayMenu(int timeout) {
                     // UIOnlineCombinationTest(timeout);
 
                     sRC = userInterface_transaction_doWithAmountAndTrack2(isoBillFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
-                    //sRC = userInterface_transaction_do(isoBillFinancial, timeout, TT_CONSUMPTION);
-                    eventManagement_magneticCard_resetTrack2();
+                    // sRC = userInterface_transaction_do(isoBillFinancial, timeout, TT_CONSUMPTION);
                     DisplayDisEnbleIC();
                 } break;
                 case 0x04: {
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // sRC = userInterface_transaction_do(TRANSACTION_TYPE_FINANCIAL_CHARGE_PIN, timeout, TT_CONSUMPTION);
                     // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
 
@@ -3271,39 +3244,26 @@ short UIICCardPayMenu(int timeout) {
                     //     reciept_print(&transaction, /*RECIEPT_OWNER_MERCHANT*/ RECIEPT_OWNER_CUSTOMER);
                     // }
 
-                    eventManagement_magneticCard_resetTrack2();
                     DisplayDisEnbleIC();
                 } break;
                 case 0x05:
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // sRC = UIFunTestMenu(timeout);
-                    eventManagement_magneticCard_resetTrack2();
                     DisplayDisEnbleIC();
                     break;
                 case 0x06:
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // sRC = UIManageMenu(timeout);
-                    eventManagement_magneticCard_resetTrack2();
                     break;
                 case 0x07:
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
-
                     UIDeviceSetMenu(timeout);
-                    eventManagement_magneticCard_resetTrack2();
                     break;
                 case 0x08:
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     UIMoreMenu(timeout);
-                    eventManagement_magneticCard_resetTrack2();
                     break;
                 case 0x09:
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // bool userInterface_validator_enterPassword(uint8_t* validatePassword, timeout);
                     userInterface_transaction_getTerminalConfig(timeout);
-                    eventManagement_magneticCard_resetTrack2();
                     break;
                 case 0x00: {
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd", selectedMenu);
                     // {
                     //     // sRC = userInterface_magneticCard_demo();
                     //     //  switch (sRC) {
@@ -3361,34 +3321,31 @@ short UIICCardPayMenu(int timeout) {
                     //     //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "connection is not established, ret: %hd", ret);
                     //     // }
                     // }
-                    eventManagement_magneticCard_resetTrack2();
 
                 } break;
 
                 default: {
-                    eventManagement_magneticCard_resetTrack2();
-
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "default, selectedMenu: %hd", selectedMenu);
                     {
                         // sRC = eventManagement_detectSwipingMagneticCard(NULL, 0, NULL, 0, 0) ;
                     }
 
                 } break;
-            }
+            }  // endof switch case
+            //================================================================================================================================================================
             eventManagement_magneticCard_resetTrack2();
-
+            //================================================================================================================================================================
             if (/*OPERATOR_UI_LOGOFF*/ -2009 == sRC) {
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd, sRC: %hd", selectedMenu, sRC);
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "return, selectedMenu: %hd, sRC: %hd", selectedMenu, sRC);
                 eventManagement_magneticCard_resetTrack2();
-
                 return sRC;
             } else if (UI_INPUT_TIMEOUT == sRC) {
-                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "selectedMenu: %hd, sRC: %hd", selectedMenu, sRC);
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "break, selectedMenu: %hd, sRC: %hd", selectedMenu, sRC);
                 eventManagement_magneticCard_resetTrack2();
-
                 break;
             }
-        }
-    }
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of whiles");
+            //================================================================================================================================================================
+        }  // end of second while
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of first while");
+    }      // end of first while
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of second while");
 }
