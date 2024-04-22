@@ -259,7 +259,7 @@ uint8_t* transaction_getMerchantId(Transaction* const __this__);
 void transaction_setTerminalId(Transaction* const __this__, const uint8_t* const terminalId);
 uint8_t* transaction_getTerminalId(Transaction* const __this__);
 void transaction_setAmountTransaction(Transaction* const __this__, const uint8_t* const amount);
-uint8_t* transaction_getAmount(Transaction* const __this__);
+uint8_t* transaction_getAmountTransaction(Transaction* const __this__);
 void transaction_setTrack2(Transaction* const __this__, const uint8_t* const track2);
 uint8_t* transaction_getTrack2(Transaction* const __this__);
 void transaction_setEncryptedPin1(Transaction* const __this__, const uint8_t* const encryptedPin1);
@@ -336,5 +336,13 @@ uint8_t* transaction_getStringOfCommunicationError(Transaction* __this__);
 uint8_t* transaction_getStringOfresponseCode(Transaction* __this__);
 
 bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1, size_t outputString1TotalCapacity, uint8_t* outputString2, size_t outputString2TotalCapacity);
+uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity ,const uint8_t* const inputAmountWithZeroes) ;
+
+
+
+
+
+
+
 
 #endif

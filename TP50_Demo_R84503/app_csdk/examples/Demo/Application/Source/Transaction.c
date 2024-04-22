@@ -70,7 +70,7 @@ void transaction_setAmountTransaction(Transaction* const __this__, const uint8_t
         memcpy(__this__->amountTransaction + (12 - amountLength), amount, amountLength);
     }
 }
-uint8_t* transaction_getAmount(Transaction* const __this__) {
+uint8_t* transaction_getAmountTransaction(Transaction* const __this__) {
     return __this__ ? __this__->amountTransaction : NULL;
 }
 
@@ -1246,4 +1246,11 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
     strcpy(outputString2, string2);
     bool hasWotenCompletelyDescriptions = result1 && result2;
     return hasWotenCompletelyDescriptions;
+}
+uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity ,const uint8_t* const inputAmountWithZeroes) {
+    if (!inputAmountWithZeroes || !outputAmountWithoutZeroes || ((int64_t)outputAmountWithoutZeroesTotalCapacity <= 0)) {
+        return  outputAmountWithoutZeroes ? outputAmountWithoutZeroes: NULL;
+    }
+    string_removeLeftCharacters(inputAmountWithZeroes, outputAmountWithoutZeroes, outputAmountWithoutZeroesTotalCapacity, '0');
+    return outputAmountWithoutZeroes;
 }

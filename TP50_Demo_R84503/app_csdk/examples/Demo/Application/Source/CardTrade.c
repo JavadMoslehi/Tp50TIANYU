@@ -406,7 +406,7 @@ short UIOnlineTrade_1(int iTimeout, unsigned long ulOpCode) {
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_TRADE_VALUE, "amount: %s", amount);
     transaction_setAmountTransaction(&transaction, amount);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_TRADE_VALUE, "transaction_getAmount(&transaction): %s", transaction_getAmount(&transaction));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_TRADE_VALUE, "transaction_getAmountTransaction(&transaction): %s", transaction_getAmountTransaction(&transaction));
     //====================================================================================================================
     DeviceSleepEnDisableSet(false);
     // TRACE("Start card detect!!!\r\n");
@@ -496,7 +496,7 @@ short UIOnlineTrade(int iTimeout, unsigned long ulOpCode) {
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_TRADE_VALUE, "amount: %s", amount);
     transaction_setAmountTransaction(&transaction, amount);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_TRADE_VALUE, "transaction_getAmount(&transaction): %s", transaction_getAmount(&transaction));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_CARD_TRADE_VALUE, "transaction_getAmountTransaction(&transaction): %s", transaction_getAmountTransaction(&transaction));
     //====================================================================================================================
 
     //====================================================================================================================

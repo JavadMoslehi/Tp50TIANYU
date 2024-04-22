@@ -1431,9 +1431,9 @@ int16_t userInterface_console_getPin1String_new(uint8_t *outputString, size_t us
 
     uint8_t messageFromat[100 + 1] = {0};
     sprintf(messageFromat, "%s %s %s",
-            systemLanguage_getString("مبلغ", "amount", "quantia"),
+            STRING_RESOURCE_AMOUNT,
             amountTransaction,
-            systemLanguage_getString("ریال", "Rials", "Rials"));
+            STRING_RESOURCE_RIALS);
 
     uint8_t *message1 = systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:");
     uint8_t *message2 = messageFromat;
@@ -1528,7 +1528,7 @@ int16_t userInterface_transaction_setAmountTransaction(Transaction *thisTransact
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "amount: %s", amount);
     transaction_setAmountTransaction(thisTransaction, amount);
-    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "transaction_getAmount(thisTransaction): %s", transaction_getAmount(thisTransaction));
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "transaction_getAmountTransaction(thisTransaction): %s", transaction_getAmountTransaction(thisTransaction));
     sRC = TY_OK;
     return (sRC);
 }
@@ -1962,11 +1962,20 @@ int16_t userInterface_transaction_initForBill(Transaction *thisTransaction, int8
     sRC = TY_OK;
     return sRC;
 }
-// bool userInterface_transaction_confirmBillAmount(Transaction *thisTransaction, int32_t timeout) {
-//         int32_t result = MessageBox(transaction_getBillName(thisTransaction), MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, /*2 TIMER_SECONDS*/timeout);
-//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %d", result);
-
-// }
+bool userInterface_transaction_confirmBillAmount(Transaction *thisTransaction, int32_t timeout) {
+    uint8_t string[200] = {0};
+    strcpy(string, transaction_getBillName(thisTransaction));
+    strcat(string, ":");
+    strcat(string, " ");
+    uint8_t outputAmountWithoutZeroes[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    transaction_getAmountWithoutLeftZeroes(outputAmountWithoutZeroes, ARRAY_LENGTH(outputAmountWithoutZeroes), transaction_getAmountTransaction(thisTransaction));
+    strcat(string, outputAmountWithoutZeroes);
+    strcat(string, " ");
+    strcat(string, STRING_RESOURCE_RIALS);
+    bool result = (MessageBox(string, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, timeout) == TY_OK);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %s", string_boolalpha(result));
+    return result ;
+}
 int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -1997,19 +2006,14 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     // }
 
     //====================================================================================================================
-
-    // uint8_t *p = NULL;
-    // if (p = transaction_getBillName(thisTransaction)) {
-    //     MessageBox(p, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER, 2 TIMER_SECONDS);
-    // }
-
-    int32_t result = MessageBox(transaction_getBillName(thisTransaction), MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, /*2 TIMER_SECONDS*/timeout);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %d", result);
+    if (!userInterface_transaction_confirmBillAmount(thisTransaction, timeout)) {
+        return TY_ERR;
+    }
     //====================================================================================================================
     DeviceSleepEnDisableSet(false);
     //====================================================================================================================
     if (string_hasContent(track2)) {
-        strcpy(thisTransaction->track2, track2);
+        transaction_setTrack2(thisTransaction, track2);
         eventManagement_magneticCard_resetTrack2();
     } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");

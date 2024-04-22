@@ -38,5 +38,9 @@ unsigned long long string_convertStringAsDecimalBaseToUnsignedLongLong(char* thi
 int8_t* const string_reverseFromIndexToIndex(int8_t* const inputString, const size_t startIndex, const size_t endIndex);
 int8_t* const string_reverseFromIndex(int8_t* const inputString, const size_t startIndex);
 int8_t* const string_reverse(int8_t* const inputString);
+uint8_t* string_removeLeftCharacters(const uint8_t* const __this__, uint8_t* outputString, const size_t outputStringTotalCapacity, const uint8_t leftPaddedCharacter) ;
+
+
+
 
 #endif

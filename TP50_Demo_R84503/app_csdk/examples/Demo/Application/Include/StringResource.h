@@ -73,6 +73,8 @@
 #define STRING_RESOURCE_TRACE_REFERENCE systemLanguage_getString("پیگیری/مرجع:", "Trace/Refrence:", "de rastreamento/de referência:")
 #define STRING_RESOURCE_BALANCE_RIALS systemLanguage_getString("موجودی (ریال):", "Balance(Rials):", "Equilíbrio(Riais):")
 #define STRING_RESOURCE_AMOUNT_RIALS systemLanguage_getString("مبلغ (ریال):", "Amount(Rials):", "Quantia(Riais):")
+#define STRING_RESOURCE_RIALS systemLanguage_getString("ریال", "Rials", "Riais")
+#define STRING_RESOURCE_AMOUNT systemLanguage_getString("مبلغ", "amount", "quantia")
 #define STRING_RESOURCE_WAGE_RIALS systemLanguage_getString("کارمزد (ریال):", "Wage(Rials):", "Remuneração(Riais):")
 #define STRING_RESOURCE_PAPER_RAN_OUT_OF systemLanguage_getString("کاغذ تمام شده", "Out of paper", "Fora do papel")
 #define STRING_RESOURCE_PUT_A_NEW_ROLL systemLanguage_getString("رول جدید بگذارید", "Add paper[Enter]", "Adicionar papel[Enter]")
@@ -195,6 +197,5 @@
 #define STRING_RESOURCE_INCORRECT_BILL_PAY_ID systemLanguage_getString("شناسه پرداخت نادرست", "Incorrect bill pay id", "ID de pagamento de conta incorreto")
 
 #define STRING_RESOURCE_PLEASE_SWIPE_CARD systemLanguage_getString("لطفا کارت بکشید", "Please swipe card", "Por favor, passe o cartão")
-
 
 #endif

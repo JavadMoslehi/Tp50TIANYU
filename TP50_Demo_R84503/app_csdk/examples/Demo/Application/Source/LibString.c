@@ -495,3 +495,17 @@ int8_t* const string_reverse(int8_t* const inputString) {
     return string_reverseFromIndexToIndex(inputString, 0,
                                           string_length(inputString) - 1);
 }
+uint8_t* string_removeLeftCharacters(const uint8_t* const __this__, uint8_t* outputString, const size_t outputStringTotalCapacity, const uint8_t leftPaddedCharacter) {
+    size_t __thisLength__ = string_length(__this__);
+    if (string_isEmpty(__this__) || !outputString || ((int64_t)outputStringTotalCapacity <= 0) || (outputStringTotalCapacity < __thisLength__) /*|| (leftPaddedCharacter == '\0')*/) {
+        return outputString ? outputString : NULL;
+    }
+    memset(outputString, 0, outputStringTotalCapacity);
+
+    uint8_t* p = (uint8_t*)__this__;
+    while (*p == leftPaddedCharacter) p++;
+    if (string_hasContent(p)) {
+        strncpy(outputString, p, string_length(p));
+    }
+    return outputString;
+}
