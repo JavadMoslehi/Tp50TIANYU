@@ -1420,22 +1420,15 @@ int16_t userInterface_console_getPin1String(uint8_t *outputString, size_t userIn
     return result;
 }
 int16_t userInterface_console_getPin1String_new(uint8_t *outputString, size_t userInputMaximumLength, uint8_t *amount, int32_t iTimeout) {
-    uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
-    // uint8_t *p = amount;
-    // while (*p == '0') {
-    //     p++;
-    // }
-    // strcpy(amountTransaction, (*p) ? p : "0");
-
-    transaction_getAmountWithoutLeftZeroes(amountTransaction, ARRAY_LENGTH(amountTransaction), amount);
-
     uint8_t messageFromat[100 + 1] = {0};
-    sprintf(messageFromat, "%s %s %s",
-            STRING_RESOURCE_AMOUNT,
-            amountTransaction,
-            STRING_RESOURCE_RIALS);
-
-
+    if (string_hasContent(amount)) {
+        uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        transaction_getAmountWithoutLeftZeroes(amountTransaction, ARRAY_LENGTH(amountTransaction), amount);
+        sprintf(messageFromat, "%s %s %s",
+                STRING_RESOURCE_AMOUNT,
+                amountTransaction,
+                STRING_RESOURCE_RIALS);
+    }
     int16_t result = userInterface_console_getDecimalNumericString_new(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, messageFromat, owner_getName(), true, true, false, 0, '\0', iTimeout);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
     return result;
@@ -1878,7 +1871,11 @@ int16_t userInterface_transaction_initForBalanceInquiery(Transaction *thisTransa
         return sRC;
     }
     //====================================================================================================================
-    if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
     }
@@ -1899,7 +1896,11 @@ int16_t userInterface_transaction_initForBalanceInquieryWithAmountAndTrack2(Tran
         return sRC;
     }
     //====================================================================================================================
-    if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
     }
@@ -1972,7 +1973,7 @@ bool userInterface_transaction_confirmBillAmount(Transaction *thisTransaction, i
     strcat(string, STRING_RESOURCE_RIALS);
     bool result = (MessageBox(string, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, timeout) == TY_OK);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %s", string_boolalpha(result));
-    return result ;
+    return result;
 }
 int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
