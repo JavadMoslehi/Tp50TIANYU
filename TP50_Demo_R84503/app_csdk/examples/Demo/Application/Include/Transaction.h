@@ -226,7 +226,7 @@ typedef struct {
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
         uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR + 1];
         uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
-        uint8_t pinCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
+        uint8_t pinCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];//chargeCode
     } voucher;
 
     //==============================================================================================
