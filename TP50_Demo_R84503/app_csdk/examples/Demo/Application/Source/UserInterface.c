@@ -1879,7 +1879,7 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
 // }
 
 int16_t menu_selectChargeAmount(int32_t timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
     Menu menu[] = {
         // MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, menu_selectAmount_0_010_000_RIALS, timeout),
         // MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, menu_selectAmount_0_020_000_RIALS, timeout),
@@ -1898,6 +1898,43 @@ int16_t menu_selectChargeAmount(int32_t timeout) {
     };
     return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_OPERATOR, (STMenu *)&menu, ARRAY_LENGTH(menu));
 }
+bool userInterface_transaction_getChargeAmount(uint8_t *outputAmount, size_t outputAmountTotalCapacity, int32_t timeout) {
+    bool result = false;
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+
+    if (!outputAmount || (((int64_t)outputAmountTotalCapacity - 1) <= TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT)) {
+        return result;
+    }
+    memset(outputAmount, 0, outputAmountTotalCapacity);
+    result = true;
+    switch (menu_selectChargeAmount(timeout)) {
+        case 0:
+            strcpy(outputAmount, "10000");
+            break;
+        case 1:
+            strcpy(outputAmount, "20000");
+            break;
+        case 2:
+            strcpy(outputAmount, "50000");
+            break;
+        case 3:
+            strcpy(outputAmount, "100000");
+            break;
+        case 4:
+            strcpy(outputAmount, "200000");
+            break;
+        case 5:
+            strcpy(outputAmount, "500000");
+            break;
+        case 6:
+            strcpy(outputAmount, "1000000");
+            break;
+        default:
+            result = false;
+            break;
+    }
+    return result;
+}
 int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     // select operator
@@ -1906,7 +1943,7 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     // Swiping card
     // geting pin 1
 
-    //UIManageMenu(timeout);
+    // UIManageMenu(timeout);
 
     int16_t result = menu_selectChargeAmount(timeout);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
@@ -1959,7 +1996,7 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     //     return sRC;
     // }
     // //====================================================================================================================
-    //sRC = TY_OK;
+    // sRC = TY_OK;
     return sRC;
 }
 //====================================================================================================================================================================================
