@@ -1382,6 +1382,52 @@ void transaction_setTopupOperator(Transaction* const __this__, const uint8_t* co
 uint8_t* transaction_getTopupOperator(const Transaction* const __this__) {
     return __this__ ? __this__->topup.operator: NULL;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+uint8_t* transaction_getTopupOperatorString(const Transaction* const __this__) {
+    uint8_t* p = transaction_getTopupOperator(__this__);
+    if (string_hasContent(p)) {
+        if (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0) {
+            p = STRING_RESOURCE_MCI;
+        } else if (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0) {
+            p = STRING_RESOURCE_MTN;
+        } else if (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0) {
+            p = STRING_RESOURCE_RIGHTEL;
+        } else {
+            p = STRING_RESOURCE_UNKNOWN;
+        }
+    }
+    return p;
+}
+bool transaction_isTopupOperatorMci(Transaction *__this__) {
+    uint8_t *p = transaction_getTopupOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0));
+}
+bool transaction_isTopupOperatorMtn(Transaction *__this__) {
+    uint8_t *p = transaction_getTopupOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0));
+}
+bool transaction_isTopupOperatorRightel(Transaction *__this__) {
+    uint8_t *p = transaction_getTopupOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0));
+}
+
+
+
+
+
+
 void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber) {
     if (!__this__ || !string_hasContent(mobileNumber) || (string_length(mobileNumber) > (sizeof(__this__->topup.mobileNumber) - 1))) {
         return;
