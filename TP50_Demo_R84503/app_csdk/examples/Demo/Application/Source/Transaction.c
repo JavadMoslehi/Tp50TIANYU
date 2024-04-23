@@ -1311,17 +1311,31 @@ uint8_t* transaction_getVoucherOperator(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.operator: NULL;
 }
 uint8_t* transaction_getVoucherOperatorString(const Transaction* const __this__) {
-        uint8_t *p = transaction_getVoucherOperator(__this__);
-    if (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0) {
-        p = STRING_RESOURCE_MCI;
-    } else if (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0) {
-        p = STRING_RESOURCE_MTN;
-    } else if (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0) {
-        p = STRING_RESOURCE_RIGHTEL;
-    } else {
-        p = STRING_RESOURCE_UNKNOWN;
+    uint8_t* p = transaction_getVoucherOperator(__this__);
+    if (string_hasContent(p)) {
+        if (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0) {
+            p = STRING_RESOURCE_MCI;
+        } else if (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0) {
+            p = STRING_RESOURCE_MTN;
+        } else if (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0) {
+            p = STRING_RESOURCE_RIGHTEL;
+        } else {
+            p = STRING_RESOURCE_UNKNOWN;
+        }
     }
     return p;
+}
+bool transaction_isVoucherOperatorMci(Transaction *__this__) {
+    uint8_t *p = transaction_getVoucherOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0));
+}
+bool transaction_isVoucherOperatorMtn(Transaction *__this__) {
+    uint8_t *p = transaction_getVoucherOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0));
+}
+bool transaction_isVoucherOperatorRightel(Transaction *__this__) {
+    uint8_t *p = transaction_getVoucherOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0));
 }
 void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode) {
     if (!__this__ || !string_hasContent(serialCode) || (string_length(serialCode) > (sizeof(__this__->voucher.serialCode) - 1))) {
@@ -1400,10 +1414,10 @@ uint8_t* transaction_getAmount(const Transaction* const __this__) {
                 p = transaction_getVoucherAmount(__this__);
                 break;
 
-                case isoTopupFinancial:
-                case isoTopupVerify:
-                case isoTopupReversal:
-                p= transaction_getTopupAmount(__this__);
+            case isoTopupFinancial:
+            case isoTopupVerify:
+            case isoTopupReversal:
+                p = transaction_getTopupAmount(__this__);
                 break;
 
             default:

@@ -1877,6 +1877,39 @@ int16_t menu_selectChargeAmount(int32_t timeout) {
     };
     return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_AMOUNT, (STMenu *)&menu, ARRAY_LENGTH(menu));
 }
+
+int16_t menu_selectChargeAmount_2_forTest(uint8_t *operator, int32_t timeout) {
+    if (string_isEmpty(operator)) {
+        return TY_ERR;
+    }
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+    Menu *menu = NULL;
+
+    Menu voucherMciAmountsMenu[] = {
+        MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_100_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_200_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_500_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_1_000_000_RIALS, NULL, timeout),
+    };
+
+    Menu voucherMtnAmountsMenu[] = {
+        MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_100_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_200_000_RIALS, NULL, timeout),
+    };
+
+    Menu voucherRightelAmountsMenu[] = {
+        MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_100_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_200_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_500_000_RIALS, NULL, timeout),
+    };
+    return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_AMOUNT, (STMenu *)&menu, ARRAY_LENGTH(menu));
+}
 bool userInterface_transaction_getChargeAmount(uint8_t *outputAmount, size_t outputAmountTotalCapacity, int32_t timeout) {
     bool result = false;
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
@@ -1963,6 +1996,7 @@ bool userInterface_transaction_getChargeOperator(uint8_t *outputOperator, size_t
     }
     return result;
 }
+
 int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     // select operator

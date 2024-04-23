@@ -123,6 +123,8 @@
 #define TRANSACTION_COMMUNICATION_ERROR_IN_PACKING_DATA (-109)
 #define TRANSACTION_COMMUNICATION_ERROR_IN_UNPACKING_DATA_BAD_FORMAT (-110)
 //===============================================================================================================================================================================
+
+//===============================================================================================================================================================================
 typedef struct {
     //==============================================================================================
     int8_t cIsoMsgType;
@@ -364,23 +366,26 @@ uint8_t* transaction_getAmountWithSeparator(uint8_t* outputAmountWithSepartor, s
 uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity, const uint8_t* const inputAmountWithZeroes);
 uint8_t* transaction_getAmountWithSeparatorWithoutLeftZeroes(uint8_t* outputString, size_t outputStringTotalCapacity, const uint8_t* const amountWithLeftZeroes);
 //=======================================================================================================================================
-void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount) ;
-uint8_t* transaction_getVoucherAmount(const Transaction* const __this__) ;
-void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* const operator) ;
-uint8_t* transaction_getVoucherOperator(const Transaction* const __this__) ;
-uint8_t* transaction_getVoucherOperatorString(const Transaction* const __this__) ;
-void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode) ;
-uint8_t* transaction_getVoucherSerialCode(const Transaction* const __this__) ;
-void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const chargeCode) ;
-uint8_t* transaction_getVoucherChargeCode(const Transaction* const __this__) ;
+void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount);
+uint8_t* transaction_getVoucherAmount(const Transaction* const __this__);
+void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* const operator);
+uint8_t* transaction_getVoucherOperator(const Transaction* const __this__);
+uint8_t* transaction_getVoucherOperatorString(const Transaction* const __this__);
+bool transaction_isVoucherOperatorMci(Transaction* __this__);
+bool transaction_isVoucherOperatorMtn(Transaction* __this__);
+bool transaction_isVoucherOperatorRightel(Transaction* __this__);
+void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode);
+uint8_t* transaction_getVoucherSerialCode(const Transaction* const __this__);
+void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const chargeCode);
+uint8_t* transaction_getVoucherChargeCode(const Transaction* const __this__);
 //=======================================================================================================================================
-void transaction_setTopupAmount(Transaction* const __this__, const uint8_t* const amount) ;
-uint8_t* transaction_getTopupAmount(const Transaction* const __this__) ;
-void transaction_setTopupOperator(Transaction* const __this__, const uint8_t* const operator) ;
-uint8_t* transaction_getTopupOperator(const Transaction* const __this__) ;
-void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber) ;
-uint8_t* transaction_getTopupMobileNumber(const Transaction* const __this__) ;
+void transaction_setTopupAmount(Transaction* const __this__, const uint8_t* const amount);
+uint8_t* transaction_getTopupAmount(const Transaction* const __this__);
+void transaction_setTopupOperator(Transaction* const __this__, const uint8_t* const operator);
+uint8_t* transaction_getTopupOperator(const Transaction* const __this__);
+void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber);
+uint8_t* transaction_getTopupMobileNumber(const Transaction* const __this__);
 //==============================================================================================================================================
-uint8_t* transaction_getAmount(const Transaction* const __this__) ;
+uint8_t* transaction_getAmount(const Transaction* const __this__);
 //==============================================================================================================================================
 #endif
