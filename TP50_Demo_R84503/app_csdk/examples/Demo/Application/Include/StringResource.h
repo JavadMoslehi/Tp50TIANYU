@@ -204,17 +204,25 @@
 #define STRING_RESOURCE_PLEASE_SWIPE_CARD systemLanguage_getString("لطفا کارت بکشید", "Please swipe card", "Por favor, passe o cartão")
 
 #define STRING_RESOURCE_0_010_000_RIALS systemLanguage_getString("10.000 ریال", "10.000 Rials", "10.000 Rials")
-#define STRING_RESOURCE_0_020_000_RIALS systemLanguage_getString("20.000 ریال", "20.000 Rials","20.000 Rials")
+#define STRING_RESOURCE_0_020_000_RIALS systemLanguage_getString("20.000 ریال", "20.000 Rials", "20.000 Rials")
 #define STRING_RESOURCE_0_050_000_RIALS systemLanguage_getString("50.000 ریال", "50.000 Rials", "50.000 Rials")
 #define STRING_RESOURCE_0_100_000_RIALS systemLanguage_getString("100.000 ریال", "100.000 Rials", "100.000 Rials")
 #define STRING_RESOURCE_0_200_000_RIALS systemLanguage_getString("200.000 ریال", "200.000 Rials", "200.000 Rials")
 #define STRING_RESOURCE_0_500_000_RIALS systemLanguage_getString("500.000 ریال", "500.000 Rials", "500.000 Rials")
 #define STRING_RESOURCE_1_000_000_RIALS systemLanguage_getString("1.000.000 ریال", "1.000.000 Rials", "1.000.000 Rials")
+
+#define STRING_RESOURCE_0_010_000 systemLanguage_getString("10000", "10000", "10000")
+#define STRING_RESOURCE_0_020_000 systemLanguage_getString("20000", "20000", "20000")
+#define STRING_RESOURCE_0_050_000 systemLanguage_getString("50000", "50000", "50000")
+#define STRING_RESOURCE_0_100_000 systemLanguage_getString("100000", "100000", "100000")
+#define STRING_RESOURCE_0_200_000 systemLanguage_getString("200000","200000","200000")
+#define STRING_RESOURCE_0_500_000 systemLanguage_getString("500000", "500000", "500000")
+#define STRING_RESOURCE_1_000_000 systemLanguage_getString("1000000", "1000000","1000000")
+
 #define STRING_RESOURCE_SELECTING_AMOUNT systemLanguage_getString("انتخاب مبلغ", "Selecting Amount", "Selecionando Valor")
 #define STRING_RESOURCE_SELECTING_OPERATOR systemLanguage_getString("انتخاب اپراتور", "Selecting operator", "Selecionando operador")
 #define STRING_RESOURCE_MCI systemLanguage_getString("همراه اول", "MCI", "MCI")
 #define STRING_RESOURCE_MTN systemLanguage_getString("ایرانسل", "MTN", "MTN")
 #define STRING_RESOURCE_RIGHTEL systemLanguage_getString("رایتل", "Rightel", "Rightel")
-
 
 #endif
