@@ -1861,33 +1861,48 @@ bool userInterface_transaction_getChargeAmount(uint8_t *outputAmount, size_t out
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
 
     if (!outputAmount || (((int64_t)outputAmountTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return result;
     }
     memset(outputAmount, 0, outputAmountTotalCapacity);
-    result = true;
     switch (menu_selectChargeAmount(timeout)) {
         case 0:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "10000");
+            result = true;
             break;
         case 1:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "20000");
+            result = true;
             break;
         case 2:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "50000");
+            result = true;
             break;
         case 3:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "100000");
+            result = true;
             break;
         case 4:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "200000");
+            result = true;
             break;
         case 5:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "500000");
+            result = true;
             break;
         case 6:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "1000000");
+            result = true;
             break;
         default:
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             result = false;
             break;
     }
@@ -1936,16 +1951,18 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     // geting pin 1
 
     // UIManageMenu(timeout);
-    uint8_t ammount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT+1] = { 0 };
-    if (! userInterface_transaction_getChargeAmount(ammount, ARRAY_LENGTH(ammount),timeout)) {
+    uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    if (!userInterface_transaction_getChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), timeout) || string_isEmpty(chargeAmount)) {
         return sRC;
     }
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "amount: %s",amount);
-    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR+1] = { 0 };
-    if (!userInterface_transaction_getChargeOperator(operator,ARRAY_LENGTH(operator), timeout)) {
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", chargeAmount);
+    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
+    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || string_isEmpty(operator)) {
         return sRC;
     }
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s",operator);
+
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", operator);
+
 
 
     // //====================================================================================================================
