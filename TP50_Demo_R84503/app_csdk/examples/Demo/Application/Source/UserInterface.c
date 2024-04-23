@@ -1238,9 +1238,15 @@ int16_t userInterface_console_getPin1String_new(uint8_t *outputString, size_t us
     if (string_hasContent(amount)) {
         uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
         transaction_getAmountWithoutLeftZeroes(amountTransaction, ARRAY_LENGTH(amountTransaction), amount);
+        uint8_t amountTransactionWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        string_separateIndexesByCharacter(amountTransactionWithSeparator, ARRAY_LENGTH(amountTransactionWithSeparator), amountTransaction, 3, ',');
+        // sprintf(messageFromat, "%s %s %s",
+        //         STRING_RESOURCE_AMOUNT,
+        //         amountTransaction,
+        //         STRING_RESOURCE_RIALS);
         sprintf(messageFromat, "%s %s %s",
                 STRING_RESOURCE_AMOUNT,
-                amountTransaction,
+                amountTransactionWithSeparator,
                 STRING_RESOURCE_RIALS);
     }
     int16_t result = userInterface_console_getDecimalNumericString_new(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, messageFromat, owner_getName(), true, true, false, 0, '\0', iTimeout);
@@ -1405,7 +1411,7 @@ int16_t userInterface_transaction_setPin1_new(Transaction *thisTransaction) {
         case isoPurchaseFinancial:
         case isoBalanceInquiry:
         case isoBillFinancial:
-            //amount = thisTransaction->amountTransaction;
+            // amount = thisTransaction->amountTransaction;
             amount = transaction_getAmountTransaction(thisTransaction);
             break;
         case isoVoucherFinancial:
