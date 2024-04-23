@@ -136,6 +136,8 @@
 
 #define LINE_INDEX_INVALID 0xFF  // ��Ч����
 
+typedef int16_t (*MenuFunction)(int32_t);
+
 typedef struct {
     char *title;             // ָ�����
     short (*MenuCall)(int);  // �˵�����

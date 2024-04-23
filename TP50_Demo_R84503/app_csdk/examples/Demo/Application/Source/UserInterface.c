@@ -1844,20 +1844,17 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
 }
 
 int16_t userInterface_transaction_select(int32_t timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
-
-    Menu menuList[] = {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    Menu menu[] = {
         MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, NULL, timeout),
-        
-        // {MENU_LOG_IN, UIOnlineLogon, timeout},
-        // {MENU_LOG_OUT, UIUnsupport, timeout},
-        // {MENU_PAY_QUERY, UIQueryMenu, timeout},
-        // {MENU_DEV_INFO, UIDevInfo, timeout},
-        // {MENU_VER_INFO, UIFwVer, timeout},
-        // {MENU_FW_OTA, UIEnterFwOta, timeout},
+        MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_100_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_200_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_0_500_000_RIALS, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_1_000_000_RIALS, NULL, timeout),
     };
-
-    // return UICreatSubMenu(timeout, MENU_MANAGE_TITLE, (STMenu *)&menuList, sizeof(menuList) / sizeof(STMenu));
+    return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_OPERATOR, (STMenu *)&menu, ARRAY_LENGTH(menu));
 }
 int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
