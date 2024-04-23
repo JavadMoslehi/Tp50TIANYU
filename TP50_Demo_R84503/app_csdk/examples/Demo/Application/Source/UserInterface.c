@@ -609,9 +609,6 @@ QUIT:
     //====================================================================================================================
 }
 
-
-
-
 short UIWireNetTcpRx_new(int socket, uint8_t *recv, uint16_t *recv_size, int timeout, uint8_t close_flag) {
     int ret;
     int len;
@@ -2419,7 +2416,10 @@ bool userInterface_transaction_checkResult(Transaction *thisTransaction, int64_t
 }
 
 int16_t userinterface_eventManagement_detectKeyPressed(uint8_t *outputObject, size_t outputObjectLength, void *inputObject, size_t inputObjectLength, int32_t timeout) {
-    return eventManagement_detectKeyPressed(outputObject, outputObjectLength, inputObject, inputObjectLength, timeout);
+    DeviceSleepEnDisableSet(false);
+    int16_t result = eventManagement_detectKeyPressed(outputObject, outputObjectLength, inputObject, inputObjectLength, timeout);
+    DeviceSleepEnDisableSet(true);
+    return result;
 }
 int16_t userinterface_eventManagement_detectSwipingMagneticCard(uint8_t *outputObject, size_t outputObjectLength, void *inputObject, size_t inputObjectLength, int32_t timeout) {
     return eventManagement_detectSwipingMagneticCard(outputObject, outputObjectLength, inputObject, inputObjectLength, timeout);
