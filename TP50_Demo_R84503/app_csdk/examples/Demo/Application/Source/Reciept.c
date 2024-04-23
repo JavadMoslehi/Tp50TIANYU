@@ -484,6 +484,41 @@ bool reciept_printBillPayIdTransaction(const Transaction *const thisTransaction,
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
 }
+bool reciept_printVoucherSerialCodeTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+    if (!thisTransaction || !recieptSetting) {
+        return false;
+    }
+    //=================================================================================================================================================
+    if (thisTransaction->cIsoMsgType != isoBillFinancial) {
+        return false;
+    }
+    //=================================================================================================================================================
+    uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(title, STRING_RESOURCE_BILL_PAY_ID);
+    //=================================================================================================================================================
+    uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(value, thisTransaction->bill.payId);
+    //=================================================================================================================================================
+    return reciept_printField(recieptSetting, title, value);
+}
+bool reciept_printVoucherChargeCodeTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+    if (!thisTransaction || !recieptSetting) {
+        return false;
+    }
+    //=================================================================================================================================================
+    if (thisTransaction->cIsoMsgType != isoBillFinancial) {
+        return false;
+    }
+    //=================================================================================================================================================
+    uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(title, STRING_RESOURCE_BILL_PAY_ID);
+    //=================================================================================================================================================
+    uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(value, thisTransaction->bill.payId);
+    //=================================================================================================================================================
+    return reciept_printField(recieptSetting, title, value);
+}
+
 bool reciept_printAmountTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
@@ -495,14 +530,21 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
     } else {
         strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
     }
-
     //=================================================================================================================================================
-    uint8_t valueWithoutSeparator[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    uint8_t *amount = thisTransaction->amountTransaction;
-    while (*amount == '0') amount++;
-    strcpy(valueWithoutSeparator, *amount ? amount : "0");
+    // uint8_t valueWithoutSeparator[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    // uint8_t *amount = thisTransaction->amountTransaction;
+    // while (*amount == '0') amount++;
+    // strcpy(valueWithoutSeparator, *amount ? amount : "0");
+    // uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    // string_separateIndexesByCharacter(value, ARRAY_LENGTH(value), valueWithoutSeparator, 3, ',');
+
+
+        
+    
+    uint8_t *amount = thisTransaction->amountTransaction;    
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    string_separateIndexesByCharacter(value, ARRAY_LENGTH(value), valueWithoutSeparator, 3, ',');
+    transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), amount);
+
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
 }
@@ -723,6 +765,41 @@ Again:
             break;
     }
 
+    //========================================================================================
+    // From here
+    switch (__this__->cIsoMsgType) {
+        case isoBillFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
+            if (!reciept_printBillIdTransaction(__this__, &recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    switch (__this__->cIsoMsgType) {
+        case isoBillFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
+            if (!reciept_printBillPayIdTransaction(__this__, &recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
     //========================================================================================
     switch (__this__->cIsoMsgType) {
         case isoGetTerminalInformation:

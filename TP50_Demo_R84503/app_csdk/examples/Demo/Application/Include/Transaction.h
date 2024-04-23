@@ -27,8 +27,10 @@
 #define TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT 12
 #define TRANSACTION_LENGTH_OF_PIN_1 4
 #define TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR 4
+#define TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_OPERATOR 4
 #define TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE 16
 #define TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE 19
+#define TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_MOBILE_NUMBER 11
 #define TRANSACTION_MAXIMUM_LENGTH_OF_BILL_ID 13
 #define TRANSACTION_MAXIMUM_LENGTH_OF_BILL_PAY_ID 13
 //===============================================================================================================================================================================
@@ -136,7 +138,7 @@ typedef struct {
     //     uint8_t cardholderBilling[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     //     uint8_t balance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     // } amount;
-    TODOVAR(must be compact each field in its transaction type and fields 5, 6,7,8,9 , ... no need to save )
+    TODOVAR(must be compact each field in its transaction type and fields 5, 6, 7, 8, 9, ... no need to save)
     uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t amountSettlement[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
@@ -226,9 +228,13 @@ typedef struct {
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
         uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR + 1];
         uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
-        //uint8_t pinCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
         uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
     } voucher;
+    struct {
+        uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+        uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_OPERATOR + 1];
+        uint8_t mobileNumber[TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_MOBILE_NUMBER + 1];
+    } topup;
 
     //==============================================================================================
     struct {
@@ -237,7 +243,7 @@ typedef struct {
     } bill;
 
     //==============================================================================================
-        TODOVAR(must be deleted from transaction object to decrease size of transaction object)
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     char szAutIdRes[6 + 1];
     bool bIsReversal;
     //================================================================================================
@@ -252,7 +258,7 @@ typedef struct {
     TODOVAR(must be deleted because it saves date and there is no need to this field)
     char field07[20];
     TODOVAR(must be deleted because it saves date and there is no need to this field)
-    //char field48[1024];
+    // char field48[1024];
     TODOVAR(must be deleted because it saves date and there is no need to this field)
     char field44[25 + 1];
     char field55[1024];
@@ -354,7 +360,10 @@ uint8_t* transaction_getStringOfCommunicationError(Transaction* __this__);
 uint8_t* transaction_getStringOfresponseCode(Transaction* __this__);
 
 bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1, size_t outputString1TotalCapacity, uint8_t* outputString2, size_t outputString2TotalCapacity);
+
+uint8_t* transaction_getAmountWithSeparator(uint8_t* outputAmountWithSepartor, size_t outputAmountWithSepartorTotalCapacity, const uint8_t* const amountWithoutSepartor);
 uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity, const uint8_t* const inputAmountWithZeroes);
+uint8_t* transaction_getAmountWithSeparatorWithoutLeftZeroes(uint8_t* outputString, size_t outputStringTotalCapacity, const uint8_t* const amountWithLeftZeroes);
 
 void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount);
 uint8_t* transaction_getVoucherAmount(Transaction* const __this__);

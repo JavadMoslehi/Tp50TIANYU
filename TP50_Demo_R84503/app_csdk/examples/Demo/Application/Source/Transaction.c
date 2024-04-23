@@ -698,8 +698,8 @@ bool transaction_isVerifyOrReversal(Transaction* __this__) {
             case isoVoucherReversal:
             case isoTopupVerify:
             case isoTopupReversal:
-            // case isoEmvVerify:
-            // case isoEmvReversal:
+                // case isoEmvVerify:
+                // case isoEmvReversal:
                 result = true;
                 break;
             default:
@@ -710,8 +710,6 @@ bool transaction_isVerifyOrReversal(Transaction* __this__) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "result: %s", string_boolalpha(result));
     return result;
 }
-
-
 
 bool transaction_isOk(Transaction* __this__) {
     bool result = false;
@@ -858,10 +856,10 @@ bool transaction_convertFinancialToVerify(Transaction* __this__, Transaction* ou
                 outputVerifyTransaction->cIsoMsgType = isoBillVerify;
                 break;
             case isoVoucherFinancial:
-            outputVerifyTransaction->cIsoMsgType = isoVoucherVerify;
+                outputVerifyTransaction->cIsoMsgType = isoVoucherVerify;
                 break;
             case isoTopupFinancial:
-            outputVerifyTransaction->cIsoMsgType = isoTopupVerify;
+                outputVerifyTransaction->cIsoMsgType = isoTopupVerify;
                 break;
             default:
                 result = false;
@@ -887,10 +885,10 @@ bool transaction_convertFinancialToReversal(Transaction* __this__, Transaction* 
                 outputReversalTransaction->cIsoMsgType = isoBillReversal;
                 break;
             case isoVoucherFinancial:
-                            outputReversalTransaction->cIsoMsgType = isoVoucherReversal;
+                outputReversalTransaction->cIsoMsgType = isoVoucherReversal;
                 break;
             case isoTopupFinancial:
-                            outputReversalTransaction->cIsoMsgType = isoTopupReversal;
+                outputReversalTransaction->cIsoMsgType = isoTopupReversal;
                 break;
             default:
                 result = false;
@@ -1265,12 +1263,27 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
     bool hasWotenCompletelyDescriptions = result1 && result2;
     return hasWotenCompletelyDescriptions;
 }
+uint8_t* transaction_getAmountWithSeparator(uint8_t* outputAmountWithSepartor, size_t outputAmountWithSepartorTotalCapacity, const uint8_t* const amountWithoutSepartor) {
+    if (!outputAmountWithSepartor || (((int64_t)outputAmountWithSepartorTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT) || string_isEmpty(amountWithoutSepartor)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputAmountWithSepartor, outputAmountWithSepartor, NULL);
+    }
+    return string_separateIndexesByCharacter(outputAmountWithSepartor, outputAmountWithSepartorTotalCapacity, amountWithoutSepartor, 3, ',');
+}
 uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity, const uint8_t* const inputAmountWithZeroes) {
     if (!inputAmountWithZeroes || !outputAmountWithoutZeroes || ((int64_t)outputAmountWithoutZeroesTotalCapacity <= 0)) {
         return outputAmountWithoutZeroes ? outputAmountWithoutZeroes : NULL;
     }
     string_removeLeftCharacters(inputAmountWithZeroes, outputAmountWithoutZeroes, outputAmountWithoutZeroesTotalCapacity, '0');
     return outputAmountWithoutZeroes;
+}
+uint8_t* transaction_getAmountWithSeparatorWithoutLeftZeroes(uint8_t* outputString, size_t outputStringTotalCapacity, const uint8_t* const amountWithLeftZeroes) {
+    if (!outputString || (((int64_t)outputStringTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT) || string_isEmpty(amountWithLeftZeroes)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
+    }
+    uint8_t amountWithoutLeftZeroes[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    transaction_getAmountWithoutLeftZeroes(amountWithoutLeftZeroes, ARRAY_LENGTH(amountWithoutLeftZeroes), amountWithLeftZeroes);
+    uint8_t amountWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    return transaction_getAmountWithSeparator(amountWithSeparator, ARRAY_LENGTH(amountWithSeparator), amountWithoutLeftZeroes);
 }
 
 void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount) {
@@ -1315,4 +1328,35 @@ void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t
 }
 uint8_t* transaction_getVoucherChargeCode(Transaction* const __this__) {
     return __this__ ? __this__->voucher.chargeCode : NULL;
+}
+
+
+
+
+uint8_t* transaction_getAmount(const Transaction* const __this__) {
+    uint8_t* p = NULL;
+    if (__this__) {
+        switch (__this__->cIsoMsgType) {
+            case isoBalanceInquiry:
+            case isoPurchaseFinancial:
+            case isoPurchaseVerify:
+            case isoPurchaseReversal:
+            case isoBillFinancial:
+            case isoBillVerify:
+            case isoBillReversal:
+
+                p = __this__->amountTransaction;
+                break;
+
+            case isoVoucherFinancial:
+            case isoVoucherVerify:
+            case isoVoucherReversal:
+                p = transaction_getVoucherAmount(__this__);
+                break;
+
+            default:
+                break;
+        }
+    }
+    return p;
 }
