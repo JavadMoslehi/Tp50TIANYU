@@ -226,8 +226,8 @@ typedef struct {
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
         uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR + 1];
         uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
-        uint8_t pinCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
-        //uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
+        //uint8_t pinCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
+        uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
     } voucher;
 
     //==============================================================================================
@@ -362,7 +362,7 @@ void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* 
 uint8_t* transaction_getVoucherOperator(Transaction* const __this__);
 void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode);
 uint8_t* transaction_getVoucherSerialCode(Transaction* const __this__);
-void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const pinCode);
+void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const chargeCode);
 uint8_t* transaction_getVoucherChargeCode(Transaction* const __this__);
 
 #endif

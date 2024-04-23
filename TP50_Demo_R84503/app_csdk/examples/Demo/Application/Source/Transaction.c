@@ -1306,13 +1306,13 @@ void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t
 uint8_t* transaction_getVoucherSerialCode(Transaction* const __this__) {
     return __this__ ? __this__->voucher.serialCode : NULL;
 }
-void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const pinCode) {
-    if (!__this__ || !string_hasContent(pinCode) || (string_length(pinCode) > (sizeof(__this__->voucher.pinCode) - 1))) {
+void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const chargeCode) {
+    if (!__this__ || !string_hasContent(chargeCode) || (string_length(chargeCode) > (sizeof(__this__->voucher.chargeCode) - 1))) {
         return;
     }
-    memset(__this__->voucher.pinCode, 0, sizeof(__this__->voucher.pinCode));
-    strncpy(__this__->voucher.pinCode, pinCode, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->voucher.pinCode, pinCode));
+    memset(__this__->voucher.chargeCode, 0, sizeof(__this__->voucher.chargeCode));
+    strncpy(__this__->voucher.chargeCode, chargeCode, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->voucher.chargeCode, chargeCode));
 }
 uint8_t* transaction_getVoucherChargeCode(Transaction* const __this__) {
-    return __this__ ? __this__->voucher.pinCode : NULL;
+    return __this__ ? __this__->voucher.chargeCode : NULL;
 }
