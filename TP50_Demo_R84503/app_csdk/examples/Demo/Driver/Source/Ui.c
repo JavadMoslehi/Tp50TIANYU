@@ -1685,7 +1685,7 @@ short UICreatSubMenu(int timeout, const char *const title, STMenu *menuList, uns
         selectInx = curPage * PAGE_MAX_SHOW_MENU_COUNT + ret - 1;
         if (menuList[selectInx].MenuCall != NULL) {
             menuList[selectInx].MenuCall(menuList[selectInx].para);
-        } else {
+        } else {//Added by Moslehi to handle null function
             ret = selectInx;
             break;
         }

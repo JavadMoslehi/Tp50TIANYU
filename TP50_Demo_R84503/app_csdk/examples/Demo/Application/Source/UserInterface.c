@@ -1842,41 +1842,41 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     sRC = TY_OK;
     return sRC;
 }
-int16_t menu_selectAmount_0_010_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    //return 1;
-    return TY_OK;
-}
-int16_t menu_selectAmount_0_020_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    //return 2;
-    return TY_OK;
-}
-int16_t menu_selectAmount_0_050_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    // return 3;
-    return TY_OK;
-}
-int16_t menu_selectAmount_0_100_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    // return 4;
-    return TY_OK;
-}
-int16_t menu_selectAmount_0_200_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    // return 5;
-    return TY_OK;
-}
-int16_t menu_selectAmount_0_500_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    // return 6;
-    return TY_OK;
-}
-int16_t menu_selectAmount_1_000_000_RIALS(int timeout) {
-    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-    //return 7;
-return TY_OK;
-}
+// int16_t menu_selectAmount_0_010_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     //return 1;
+//     return TY_OK;
+// }
+// int16_t menu_selectAmount_0_020_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     //return 2;
+//     return TY_OK;
+// }
+// int16_t menu_selectAmount_0_050_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     // return 3;
+//     return TY_OK;
+// }
+// int16_t menu_selectAmount_0_100_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     // return 4;
+//     return TY_OK;
+// }
+// int16_t menu_selectAmount_0_200_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     // return 5;
+//     return TY_OK;
+// }
+// int16_t menu_selectAmount_0_500_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     // return 6;
+//     return TY_OK;
+// }
+// int16_t menu_selectAmount_1_000_000_RIALS(int timeout) {
+//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+//     //return 7;
+// return TY_OK;
+// }
 
 int16_t menu_selectChargeAmount(int32_t timeout) {
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
