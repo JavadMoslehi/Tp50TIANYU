@@ -135,15 +135,22 @@ typedef struct {
     //     uint8_t cardholderBilling[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     //     uint8_t balance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     // } amount;
-
+    TODOVAR(must be compact each field in its transaction type and fields 5, 6,7,8,9 , ... no need to save )
     uint8_t amountTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t amountSettlement[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t amountCardholderBilling[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t balance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     //==============================================================================================
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t cardholderBillingFee[8 + 1];
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t amountCardholderBillingFee[8 + 1];
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t conversionRateSettlement[8 + 1];
+    TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     uint8_t conversionRateCardholderBilling[8 + 1];
     //==============================================================================================
     // unsigned long creditBalance;
@@ -228,6 +235,7 @@ typedef struct {
     } bill;
 
     //==============================================================================================
+        TODOVAR(must be deleted from transaction object to decrease size of transaction object)
     char szAutIdRes[6 + 1];
     bool bIsReversal;
     //================================================================================================
@@ -237,10 +245,13 @@ typedef struct {
     // char reserved[14 + 1];
     // short nShift;
     //================================================================================================
-
+    TODOVAR(must be deleted because it saves date and there is no need to this field)
     char field46[128];
+    TODOVAR(must be deleted because it saves date and there is no need to this field)
     char field07[20];
-    char field48[1024];
+    TODOVAR(must be deleted because it saves date and there is no need to this field)
+    //char field48[1024];
+    TODOVAR(must be deleted because it saves date and there is no need to this field)
     char field44[25 + 1];
     char field55[1024];
     char field56[255 + 1];

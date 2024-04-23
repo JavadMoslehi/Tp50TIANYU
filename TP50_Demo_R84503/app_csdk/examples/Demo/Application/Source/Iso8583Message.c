@@ -46,6 +46,7 @@
 #define _LEN_FIELD56 29
 #define _LEN_FIELD44 2
 #define _LEN_ans_999 999
+#define _LEN_FIELD48 999
 //==================================================================================================
 
 // TransactionUniqueData thisSendingTransactionUniqueData;
@@ -1052,22 +1053,27 @@ static int reqTpdu(Iso8583Message* thisIso8583Message) {
      * byte 1,2; destination nii
      * byte 3,4; source nii
      */
-    switch (m_trn) {
-        case isoPurchaseFinancial:
-        case isoPurchaseVerify:
-        case isoPurchaseReversal:
-        case isoBillFinancial:
-        case isoBillVerify:
-        case isoBillReversal:
 
-            memcpy(tpdu, defaultTpdu, sizeof(defaultTpdu));
-            break;
-        case isoGetTerminalInformation:
-        case isoGetTerminalKey:
-        case isoBalanceInquiry:
-            memcpy(tpdu, (uint8_t[]){0x60, 0x01, 0x29, 0x01, 0x29}, 5);
-            break;
+    // switch (m_trn) {
+    //     case isoPurchaseFinancial:
+    //     case isoPurchaseVerify:
+    //     case isoPurchaseReversal:
+    //     case isoBillFinancial:
+    //     case isoBillVerify:
+    //     case isoBillReversal:
+    //         memcpy(tpdu, defaultTpdu, sizeof(defaultTpdu));
+    //         break;
+    //     case isoGetTerminalInformation:
+    //     case isoGetTerminalKey:
+    //     case isoBalanceInquiry:
+    //         memcpy(tpdu, (uint8_t[]){0x60, 0x01, 0x29, 0x01, 0x29}, 5);
+    //         break;
+    //     default:
+    //         break;
+    // }
+    switch (m_trn) {
         default:
+            memcpy(tpdu, (uint8_t[]){0x60, 0x01, 0x29, 0x01, 0x29}, 5);
             break;
     }
 
@@ -1429,20 +1435,26 @@ static int reqNii(Iso8583Message* thisIso8583Message) {
     nii[0] = defaultTpdu[1];
     nii[1] = defaultTpdu[2];
 
+    // switch (m_trn) {
+    //     case isoGetTerminalInformation:
+    //     case isoGetTerminalKey:
+    //     case isoBalanceInquiry:
+    //     case isoPurchaseFinancial:
+    //     case isoPurchaseVerify:
+    //     case isoPurchaseReversal:
+    //     case isoBillFinancial:
+    //     case isoBillVerify:
+    //     case isoBillReversal:
+    //         nii[0] = defaultTpdu[1];
+    //         nii[1] = defaultTpdu[2];
+    //         break;
+    //     default:
+    //         break;
+    // }
     switch (m_trn) {
-        case isoGetTerminalInformation:
-        case isoGetTerminalKey:
-        case isoBalanceInquiry:
-        case isoPurchaseFinancial:
-        case isoPurchaseVerify:
-        case isoPurchaseReversal:
-        case isoBillFinancial:
-        case isoBillVerify:
-        case isoBillReversal:
+        default:
             nii[0] = defaultTpdu[1];
             nii[1] = defaultTpdu[2];
-            break;
-        default:
             break;
     }
 
@@ -1533,7 +1545,7 @@ static int reqTrack2_1(Iso8583Message* thisIso8583Message, const Transaction* co
     ret = iso8583Message_append(thisIso8583Message, track2Binary, track2BinaryLength);
     return (ret >= 0) ? 0 : -1;
 }
-//with only 37 as llvar
+// with only 37 as llvar
 static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
     if (!thisIso8583Message || !transaction) return -1;
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction->track2: %s", transaction->track2);
@@ -1543,7 +1555,7 @@ static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* cons
     int track2AsciiLength = strlen(track2Ascii);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2AsciiLength: %d", track2AsciiLength);
-    track2AsciiLength = 37;//field 35 must be 37 characters that is padded
+    track2AsciiLength = 37;  // field 35 must be 37 characters that is padded
     fmtPad(track2Ascii, track2AsciiLength + track2AsciiLength % 2, '0');
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2AsciiLength: %d", track2AsciiLength);
@@ -1647,6 +1659,12 @@ static int reqTerminalID(Iso8583Message* thisIso8583Message, const Transaction* 
         case isoBillFinancial:
         case isoBillVerify:
         case isoBillReversal:
+        case isoVoucherFinancial:
+        case isoVoucherVerify:
+        case isoVoucherReversal:
+        case isoTopupFinancial:
+        case isoTopupVerify:
+        case isoTopupReversal:
             strcpy(terminalId, transaction->terminalId);
             break;
 
@@ -1672,6 +1690,8 @@ static int reqMerchantID(Iso8583Message* thisIso8583Message, const Transaction* 
     switch (transaction->cIsoMsgType) {
         case isoPurchaseFinancial:
         case isoBillFinancial:
+        case isoVoucherFinancial:
+        case isoTopupFinancial:
             strcpy(merchantId, transaction->merchantId);
             break;
         default:
@@ -2076,6 +2096,119 @@ static int reqPriData48(Iso8583Message* thisIso8583Message, const Transaction* c
 
         } break;
 
+        case isoVoucherFinancial: {
+            SimpleTlv ecdTlvArray[20];
+            size_t ecdTlvArrayLength = 0;
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x40, string_length("02"), "02");
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x01, string_length("00"), "00");
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x08, string_length(transaction_getVoucherOperator(transaction)), transaction_getVoucherOperator(transaction));
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t applicationInformation[100] = {0};
+                {
+                    uint8_t* applicationName = "BPS";      //"TP50";
+                    uint8_t* applicationVersion = "3.18";  //"1.0.0";
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationName);
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationVersion);
+                }
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x43, string_length(applicationInformation), applicationInformation);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6d, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t terrminalIp[15 + 1] = {0};
+                strcpy(terrminalIp, "192.168.43.157");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x35, string_length(terrminalIp), terrminalIp);
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t deviceInformation[100 + 1] = {0};
+                // strcpy(deviceInformation, "0039Tianyu Tp50");
+                strcpy(deviceInformation, "0021Nexgo N5");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x44, string_length(deviceInformation), deviceInformation);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6c, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            simpleTlvArray_toString(ecdTlvArray, ecdTlvArrayLength, field48, sizeof field48);
+
+        } break;
+
+        case isoVoucherVerify:
+        case isoVoucherReversal: {
+            SimpleTlv ecdTlvArray[20];
+            size_t ecdTlvArrayLength = 0;
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x40, string_length("02"), "02");
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x01, string_length("00"), "00");
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t stringOfGregorianDateTime[14 + 1] = {0};
+                dateTime_toStringInFormatYyyyMmDdHhMmSs(transaction_getGregorianDateTime(transaction), stringOfGregorianDateTime, ARRAY_LENGTH(stringOfGregorianDateTime));
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "stringOfGregorianDateTime: %s", stringOfGregorianDateTime);
+                uint8_t stringOfGregorianDate[(4 + 2 + 2) + 1] = {0};
+                strncpy(stringOfGregorianDate, stringOfGregorianDateTime, (sizeof(stringOfGregorianDate) - 1));
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "stringOfGregorianDate: %s", stringOfGregorianDate);
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x24, string_length(stringOfGregorianDate), stringOfGregorianDate);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x08, string_length(transaction_getVoucherOperator(transaction)), transaction_getVoucherOperator(transaction));
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t applicationInformation[100] = {0};
+                {
+                    uint8_t* applicationName = "BPS";      //"TP50";
+                    uint8_t* applicationVersion = "3.18";  //"1.0.0";
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationName);
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationVersion);
+                }
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x43, string_length(applicationInformation), applicationInformation);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6d, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t terrminalIp[15 + 1] = {0};
+                strcpy(terrminalIp, "192.168.43.157");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x35, string_length(terrminalIp), terrminalIp);
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t deviceInformation[100 + 1] = {0};
+                // strcpy(deviceInformation, "0039Tianyu Tp50");
+                strcpy(deviceInformation, "0021Nexgo N5");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x44, string_length(deviceInformation), deviceInformation);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6c, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            simpleTlvArray_toString(ecdTlvArray, ecdTlvArrayLength, field48, sizeof field48);
+
+        } break;
+
         default:
             break;
     }
@@ -2095,20 +2228,25 @@ static int reqPriData48(Iso8583Message* thisIso8583Message, const Transaction* c
 static int reqField49CurrencyCode(Iso8583Message* thisIso8583Message, Transaction* transaction) {
     if (!thisIso8583Message || !transaction) return -1;
     uint8_t currencyCodeString[(_LEN_CURRENCY_CODE_TRANSACTION) + 1] = {0};
+    // switch (m_trn) {
+    //     case isoBalanceInquiry:
+    //     case isoPurchaseFinancial:
+    //     case isoPurchaseVerify:
+    //     case isoPurchaseReversal:
+    //     case isoBillFinancial:
+    //     case isoBillVerify:
+    //     case isoBillReversal:
+    //         strcpy(currencyCodeString, "364");
+    //         break;
+    //     case isoGetTerminalInformation:
+    //     case isoGetTerminalKey:
+    //         break;
+    //     default:
+    //         break;
+    // }
     switch (m_trn) {
-        case isoBalanceInquiry:
-        case isoPurchaseFinancial:
-        case isoPurchaseVerify:
-        case isoPurchaseReversal:
-        case isoBillFinancial:
-        case isoBillVerify:
-        case isoBillReversal:
-            strcpy(currencyCodeString, "364");
-            break;
-        case isoGetTerminalInformation:
-        case isoGetTerminalKey:
-            break;
         default:
+            strcpy(currencyCodeString, "364");
             break;
     }
         // fmtPad(currencyCodeString, _LEN_CURRENCY_CODE_TRANSACTION, ' ');
@@ -2405,6 +2543,46 @@ static int reqPriData62(Iso8583Message* thisIso8583Message, const Transaction* c
             strcpy(field62 + string_length(field62), serialNumber);
         } break;
         case isoBillReversal: {
+            uint8_t posCode[2 + 1] = "14";
+            strcpy(field62 + string_length(field62), posCode);
+            // uint8_t functionCode[3 + 1] = "995";
+            uint8_t functionCode[3 + 1] = {0};
+            strcpy(functionCode, "400");
+            strcpy(field62 + string_length(field62), functionCode);
+            uint8_t serialNumber[12 + 1] = {0};
+            // strcpy(serialNumber, "010959425498");
+            strcpy(serialNumber, "0N500W400929");
+            fmtPad((char*)serialNumber, -(int)(sizeof(serialNumber) - 1), '0' /*0x30*/);
+            strcpy(field62 + string_length(field62), serialNumber);
+        } break;
+
+        case isoVoucherFinancial: {
+            uint8_t posCode[2 + 1] = "14";
+            strcpy(field62 + string_length(field62), posCode);
+            // uint8_t functionCode[3 + 1] = "995";
+            uint8_t functionCode[3 + 1] = {0};
+            strcpy(functionCode, "282");
+            strcpy(field62 + string_length(field62), functionCode);
+            uint8_t serialNumber[12 + 1] = {0};
+            // strcpy(serialNumber, "010959425498");
+            strcpy(serialNumber, "0N500W400929");
+            fmtPad((char*)serialNumber, -(int)(sizeof(serialNumber) - 1), '0' /*0x30*/);
+            strcpy(field62 + string_length(field62), serialNumber);
+        } break;
+        case isoVoucherVerify: {
+            uint8_t posCode[2 + 1] = "14";
+            strcpy(field62 + string_length(field62), posCode);
+            // uint8_t functionCode[3 + 1] = "995";
+            uint8_t functionCode[3 + 1] = {0};
+            strcpy(functionCode, "215");
+            strcpy(field62 + string_length(field62), functionCode);
+            uint8_t serialNumber[12 + 1] = {0};
+            // strcpy(serialNumber, "010959425498");
+            strcpy(serialNumber, "0N500W400929");
+            fmtPad((char*)serialNumber, -(int)(sizeof(serialNumber) - 1), '0' /*0x30*/);
+            strcpy(field62 + string_length(field62), serialNumber);
+        } break;
+        case isoVoucherReversal: {
             uint8_t posCode[2 + 1] = "14";
             strcpy(field62 + string_length(field62), posCode);
             // uint8_t functionCode[3 + 1] = "995";
@@ -2785,14 +2963,28 @@ int iso8583Message_pack(Iso8583Message* iso8583Message, Transaction* transaction
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "set processing code", NULL);
                     break;
 
-                case 4:  //<! Amount, Trans.
-                    ret = reqAmount(iso8583Message, transaction->amountTransaction);
+                case 4: {  //<! Amount, Trans.
+                    uint8_t* p;
+                    switch (transaction->cIsoMsgType) {
+                        case isoPurchaseFinancial:
+                        case isoBillFinancial:
+                            p = transaction->amountTransaction;
+                            break;
+                        case isoVoucherFinancial:
+                            p = transaction_getVoucherAmount(transaction);
+                            break;
+
+                        default:
+                            break;
+                    }
+                    // ret = reqAmount(iso8583Message, transaction->amountTransaction);
+                    ret = reqAmount(iso8583Message, p);
                     if (ret < 0) {
                         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "not set amount transaction", NULL);
                         return -1;
                     }
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "set amount  transaction", NULL);
-                    break;
+                } break;
 
                 case 7:
                     ret = reqCurrentDateTime(iso8583Message, transaction);
@@ -3275,11 +3467,8 @@ static int resSequenceNumber(const uint8_t* res, unsigned long traceNumber) {
 static int resCurrentTime(const uint8_t* res, Transaction* pti) {
     if (!res || !pti) return -1;
     enum { size = 3 };
-    switch (m_trn) {
-        case isoPurchaseVerify:
-        case isoPurchaseReversal:
-        case isoVoucherReversal:
-            return size;
+    if (transaction_isVerifyOrReversal(pti)) {
+        return size;
     }
     // terminal_getDateTime(&dt);
     DateTime dt;
@@ -3322,11 +3511,8 @@ static int resCurrentDate(const uint8_t* res, Transaction* pti) {
     if (!pti) return -1;
 
     enum { size = 2 };
-    switch (m_trn) {
-        case isoPurchaseVerify:
-        case isoPurchaseReversal:
-        case isoVoucherReversal:
-            return size;
+    if (transaction_isVerifyOrReversal(pti)) {
+        return size;
     }
 
     uint8_t date[(size * 2) + 1] = {0};
@@ -3613,7 +3799,7 @@ static void parseField48ResponseToGetKeys_1(uint8_t* hexString) {
     }
 }
 
-static void parseField48ResponseToGetKeys(uint8_t* hexString) {
+static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outputTransaction) {
     switch (m_trn) {
         case isoGetTerminalKey: {
             //=================================================================================
@@ -3627,7 +3813,7 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString) {
             //================================================================================================================================
             int64_t foundIndex;
 
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getTestKey(): %s", terminalConfig_security_getTestKey());
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getTestKey(): %s", terminalConfig_security_getTestKey());
             for (size_t i = 0; i < thisEcdTlvArrayLength; i++) {
                 if ((foundIndex = simpleTlvArray_findSimpleTlvByTagHexString(thisEcdTlvArray, thisEcdTlvArrayLength, inputHexStringTag[i])) >= 0) {
                     uint8_t valueHexString[SIMPLE_TLV_MAXIMUM_LENGTH_OF_VALUE + 1];
@@ -3685,9 +3871,42 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString) {
             // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getMacKey(): %s", terminalConfig_security_getMacKey());
             // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getPinKey(): %s", terminalConfig_security_getPinKey());
             // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getDataKey(): %s", terminalConfig_security_getDataKey());
-        }
+        } break;
+        case isoVoucherFinancial: {
+            //=================================================================================
+            uint8_t* inputHexStringTag[] = {"70", "71"};
+            //=================================================================================
+            // uint8_t* hexString = "3435343644394638304433443235424638463037463243433046373532454339333743412C4B43563A2031464331453939353045343239314336384644344337313133384231323130383436343637393436373037334130413038314442383138433031314342304238393545332C4B43563A2041393936463932394631453333323930343142454535354632313735323331303437343630453435454132373130394546353742324533423045394633334130453834442C4B43563A20303034444535303346353544314431383437353142323245363130383332334500173134393936304E35303030374135323731";
+            SimpleTlv thisEcdTlvArray[2] = {0};
+            size_t thisEcdTlvArrayTotalCapacity = ARRAY_LENGTH(thisEcdTlvArray);
+            //================================================================================================================================
+            size_t thisEcdTlvArrayLength = simpleTlvArray_parseAsciiStringOfSimpleTlvByTagHexStringArray(thisEcdTlvArray, ARRAY_LENGTH(thisEcdTlvArray), hexString, inputHexStringTag, ARRAY_LENGTH(inputHexStringTag));
+            //================================================================================================================================
+            int64_t foundIndex;
+            for (size_t i = 0; i < thisEcdTlvArrayLength; i++) {
+                if ((foundIndex = simpleTlvArray_findSimpleTlvByTagHexString(thisEcdTlvArray, thisEcdTlvArrayLength, inputHexStringTag[i])) >= 0) {
+                    uint8_t valueHexString[SIMPLE_TLV_MAXIMUM_LENGTH_OF_VALUE + 1];
+                    simpleTlv_getValue(&thisEcdTlvArray[foundIndex], valueHexString, ARRAY_LENGTH(valueHexString));
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "valueHexString: %s", valueHexString);
+                    if (strcmp(inputHexStringTag[i], "70") == 0) {
+                        uint8_t voucherSerialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1] = {0};
+                        strncpy(voucherSerialCode, valueHexString, sizeof(voucherSerialCode) - 1);
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "voucherSerialCode: %s", voucherSerialCode);
+                    }
+                    if (strcmp(inputHexStringTag[i], "71") == 0) {
+                        uint8_t voucherChargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1] = {0};
+                        strncpy(voucherChargeCode, valueHexString, sizeof(voucherChargeCode) - 1);
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "voucherChargeCode: %s", voucherChargeCode);
+                    }
+                }
+            }
+            terminalConfig_security_setStatusOfGettingKey(true);
+            terminalConfig_save();
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getMacKey(): %s", terminalConfig_security_getMacKey());
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getPinKey(): %s", terminalConfig_security_getPinKey());
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getDataKey(): %s", terminalConfig_security_getDataKey());
 
-        break;
+        } break;
 
         default:
             break;
@@ -3705,13 +3924,13 @@ static int resPriData48(const uint8_t* res, uint8_t* field48) {
 
     memcpy(field48, res + 2, len);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field48: %s", field48);
-    switch (m_trn) {
-        case isoGetTerminalKey:
-            parseField48ResponseToGetKeys(field48);
-            break;
-        default:
-            break;
-    }
+    // switch (m_trn) {
+    //     case isoGetTerminalKey:
+    //         parseField48ResponseToGetKeys(field48);
+    //         break;
+    //     default:
+    //         break;
+    // }
 
     return len + _LEN_LLVAR;
 }
@@ -4025,7 +4244,11 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                         case isoBillFinancial:
                             ret = resAmountTransaction(thisByteArray, outputTransaction->amountTransaction);
                             break;
-                        case isoVoucherFinancial:
+                        case isoVoucherFinancial: {
+                            uint8_t voucherAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+                            ret = resAmountTransaction(thisByteArray, voucherAmount);
+                            transaction_setVoucherAmount(outputTransaction, voucherAmount);
+                        } break;
                         case isoTopupFinancial:
                             strcpy(outputTransaction->balance, outputTransaction->amountTransaction);
                             ret = resAmountTransaction(thisByteArray, outputTransaction->amountTransaction);
@@ -4048,10 +4271,9 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                         case isoBalanceInquiry:
                         case isoPurchaseFinancial:
                         case isoBillFinancial:
-                            ret = resAmountSettlement(thisByteArray, outputTransaction->amountSettlement);
-                            break;
                         case isoVoucherFinancial:
                         case isoTopupFinancial:
+                            ret = resAmountSettlement(thisByteArray, outputTransaction->amountSettlement);
                             break;
                         default:
                             ret = _LEN_AMOUNT_SETTLEMENT / 2;
@@ -4069,13 +4291,10 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                     }
                     switch (m_trn) {
                         case isoBalanceInquiry:
-                        case isoPurchaseFinancial:  // Added Today
+                        case isoPurchaseFinancial:
                         case isoBillFinancial:
-                            ret = resAmountCardholderBilling(thisByteArray, outputTransaction->amountCardholderBilling);
-                            break;
                         case isoVoucherFinancial:
                         case isoTopupFinancial:
-                            strcpy(outputTransaction->balance, outputTransaction->amountCardholderBilling);
                             ret = resAmountCardholderBilling(thisByteArray, outputTransaction->amountCardholderBilling);
                             break;
                         default:
@@ -4106,10 +4325,9 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                         case isoBalanceInquiry:
                         case isoPurchaseFinancial:  // Added Today
                         case isoBillFinancial:
-                            ret = resAmountCardholderBillingFee(thisByteArray, outputTransaction->amountCardholderBillingFee);
-                            break;
                         case isoVoucherFinancial:
                         case isoTopupFinancial:
+                            ret = resAmountCardholderBillingFee(thisByteArray, outputTransaction->amountCardholderBillingFee);
                             break;
                         default:
                             ret = _LEN_AMOUNT_CARDHOLDER_BILLING_FEE / 2;
@@ -4130,10 +4348,9 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                         case isoBalanceInquiry:
                         case isoPurchaseFinancial:  // Added Today
                         case isoBillFinancial:
-                            ret = resConversionRateSettlement(thisByteArray, outputTransaction->conversionRateSettlement);
-                            break;
                         case isoVoucherFinancial:
                         case isoTopupFinancial:
+                            ret = resConversionRateSettlement(thisByteArray, outputTransaction->conversionRateSettlement);
                             break;
                         default:
                             ret = _LEN_CONVERSION_RATE_SETLLEMENT / 2;
@@ -4154,10 +4371,10 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                         case isoBalanceInquiry:
                         case isoPurchaseFinancial:  // Added Today
                         case isoBillFinancial:
-                            ret = resConversionRateCardholderBilling(thisByteArray, outputTransaction->conversionRateCardholderBilling);
-                            break;
                         case isoVoucherFinancial:
                         case isoTopupFinancial:
+                            ret = resConversionRateCardholderBilling(thisByteArray, outputTransaction->conversionRateCardholderBilling);
+                            break;
                             break;
                         default:
                             ret = _LEN_CONVERSION_RATE_CARDHOLDER_BILLING / 2;
@@ -4342,21 +4559,25 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 46");
                     break;
 
-                case 48:
+                case 48: {
                     // switch (outputTransaction->cIsoMsgType) {
                     //     default:
                     //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "");
                     //         ret = resPriData48(thisByteArray, outputTransaction->field48);
                     //         break;
                     // }
-                    ret = resPriData48(thisByteArray, outputTransaction->field48);
+
+                    char field48[_LEN_FIELD48 + 1] = {0};
+                    // ret = resPriData48(thisByteArray, outputTransaction->field48);
+                    ret = resPriData48(thisByteArray, field48);
                     if (ret < 0) {
                         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "");
                         return -1;
                     }
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 48");
-                    break;
 
+                    parseField48ResponseToGetKeys(field48, outputTransaction);
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 48");
+                } break;
                 case 49: {
                     uint8_t currencyCodeTransaction[_LEN_CURRENCY_CODE_TRANSACTION + 1] = {0};
                     ret = iso8583Message_field049_parseCurrencyCodeTransaction(thisByteArray, currencyCodeTransaction);
