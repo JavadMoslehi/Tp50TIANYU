@@ -1864,7 +1864,7 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     return sRC;
 }
 
-int16_t menu_selectChargeAmount(int32_t timeout) {
+int16_t menu_selectVoucherChargeAmount( int32_t timeout) {
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
     Menu menu[] = {
         MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, NULL, timeout),
@@ -1878,7 +1878,7 @@ int16_t menu_selectChargeAmount(int32_t timeout) {
     return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_AMOUNT, (STMenu *)&menu, ARRAY_LENGTH(menu));
 }
 
-int16_t menu_selectChargeAmount_2_forTest(uint8_t *operator, int32_t timeout) {
+int16_t menu_selectVoucherChargeAmount_2_forTest(uint8_t *operator, int32_t timeout) {
     if (string_isEmpty(operator)) {
         return TY_ERR;
     }
@@ -1919,7 +1919,7 @@ bool userInterface_transaction_getChargeAmount(uint8_t *outputAmount, size_t out
         return result;
     }
     memset(outputAmount, 0, outputAmountTotalCapacity);
-    switch (menu_selectChargeAmount(timeout)) {
+    switch (menu_selectVoucherChargeAmount(timeout)) {
         case 0:
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
             strcpy(outputAmount, "10000");
