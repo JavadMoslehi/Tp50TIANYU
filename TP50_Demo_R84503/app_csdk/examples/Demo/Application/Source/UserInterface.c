@@ -1952,18 +1952,18 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
 
     // UIManageMenu(timeout);
     uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
-    if (!userInterface_transaction_getChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), timeout) || string_isEmpty(chargeAmount)) {
+    if (!userInterface_transaction_getChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), timeout) || !string_hasContent(chargeAmount)) {
         return sRC;
     }
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", chargeAmount);
+    transaction_setVoucherAmount(thisTransaction, chargeAmount);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getVoucherAmount(thisTransaction));
+    //====================================================================================================================
     uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
-    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || string_isEmpty(operator)) {
+    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
         return sRC;
     }
-
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", operator);
-
-
+    transaction_setVoucherOperator(thisTransaction, operator);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getVoucherOperator(thisTransaction));
 
     // //====================================================================================================================
     // if ((sRC = userInterface_transaction_setBillId(thisTransaction)) != TY_OK) {
@@ -1998,22 +1998,22 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     // }
     // //====================================================================================================================
     // DeviceSleepEnDisableSet(false);
-    // //====================================================================================================================
-    // if (string_hasContent(track2)) {
-    //     transaction_setTrack2(thisTransaction, track2);
-    //     eventManagement_magneticCard_resetTrack2();
-    // } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-    //     return sRC;
-    // }
-    // //====================================================================================================================
-    // // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
-    // if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-    //     return sRC;
-    // }
-    // //====================================================================================================================
-    // sRC = TY_OK;
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        transaction_setTrack2(thisTransaction, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
     return sRC;
 }
 //====================================================================================================================================================================================

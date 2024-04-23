@@ -215,11 +215,11 @@ typedef struct {
 
     //==============================================================================================
     struct {
+        uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
         uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_OPERATOR + 1];
-        uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
         uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
-    //} normalCharge;
-    }voucher;
+        uint8_t pinCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
+    } voucher;
 
     //==============================================================================================
     struct {
@@ -250,7 +250,7 @@ typedef struct {
     // char posId[12 + 1];
 } Transaction;
 Transaction* const transaction_init(Transaction* const __this__, int8_t transactionIsoType);
-Transaction* const transaction_initWithAmountAndTrack2(Transaction* const __this__, int8_t transactionIsoType, uint8_t* amount, uint8_t* track2) ;
+Transaction* const transaction_initWithAmountAndTrack2(Transaction* const __this__, int8_t transactionIsoType, uint8_t* amount, uint8_t* track2);
 Transaction* const transaction_getSampleTerminalInformation(Transaction* const __this__);
 Transaction* const transaction_reset(Transaction* const __this__);
 void transaction_setTransactionType(Transaction* const __this__, int32_t transactionType);
@@ -341,13 +341,15 @@ uint8_t* transaction_getStringOfCommunicationError(Transaction* __this__);
 uint8_t* transaction_getStringOfresponseCode(Transaction* __this__);
 
 bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1, size_t outputString1TotalCapacity, uint8_t* outputString2, size_t outputString2TotalCapacity);
-uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity ,const uint8_t* const inputAmountWithZeroes) ;
+uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZeroes, size_t outputAmountWithoutZeroesTotalCapacity, const uint8_t* const inputAmountWithZeroes);
 
-
-
-
-
-
-
+void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount);
+uint8_t* transaction_getVoucherAmount(Transaction* const __this__);
+void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* const operator);
+uint8_t* transaction_getVoucherOperator(Transaction* const __this__);
+void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode);
+uint8_t* transaction_getVoucherSerialCode(Transaction* const __this__);
+void transaction_setVoucherPinCode(Transaction* const __this__, const uint8_t* const pinCode);
+uint8_t* transaction_getVoucherPinCode(Transaction* const __this__);
 
 #endif

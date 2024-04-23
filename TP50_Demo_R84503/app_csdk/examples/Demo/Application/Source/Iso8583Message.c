@@ -3860,7 +3860,7 @@ static int resPriData60(const uint8_t* res, Transaction* pti) {
     tmp[lenPin] = 0;
 
     // BUGGY: if charge PIN needed to be saved , do it now
-    strcpy(pti->voucher.chargeCode, (char*)tmp);
+    strcpy(pti->voucher.pinCode, (char*)tmp);
     return len + _LEN_LLLVAR - 1;
 }
 static int resPriData61(const uint8_t* res) {
