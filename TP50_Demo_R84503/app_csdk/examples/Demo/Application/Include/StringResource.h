@@ -211,13 +211,20 @@
 #define STRING_RESOURCE_0_500_000_RIALS systemLanguage_getString("500.000 ریال", "500.000 Rials", "500.000 Rials")
 #define STRING_RESOURCE_1_000_000_RIALS systemLanguage_getString("1.000.000 ریال", "1.000.000 Rials", "1.000.000 Rials")
 
-#define STRING_RESOURCE_0_010_000 systemLanguage_getString("10000", "10000", "10000")
-#define STRING_RESOURCE_0_020_000 systemLanguage_getString("20000", "20000", "20000")
-#define STRING_RESOURCE_0_050_000 systemLanguage_getString("50000", "50000", "50000")
-#define STRING_RESOURCE_0_100_000 systemLanguage_getString("100000", "100000", "100000")
-#define STRING_RESOURCE_0_200_000 systemLanguage_getString("200000","200000","200000")
-#define STRING_RESOURCE_0_500_000 systemLanguage_getString("500000", "500000", "500000")
-#define STRING_RESOURCE_1_000_000 systemLanguage_getString("1000000", "1000000","1000000")
+// #define STRING_RESOURCE_0_010_000 systemLanguage_getString("10000", "10000", "10000")
+// #define STRING_RESOURCE_0_020_000 systemLanguage_getString("20000", "20000", "20000")
+// #define STRING_RESOURCE_0_050_000 systemLanguage_getString("50000", "50000", "50000")
+// #define STRING_RESOURCE_0_100_000 systemLanguage_getString("100000", "100000", "100000")
+// #define STRING_RESOURCE_0_200_000 systemLanguage_getString("200000","200000","200000")
+// #define STRING_RESOURCE_0_500_000 systemLanguage_getString("500000", "500000", "500000")
+// #define STRING_RESOURCE_1_000_000 systemLanguage_getString("1000000", "1000000","1000000")
+#define STRING_RESOURCE_0_010_000 "10000" 
+#define STRING_RESOURCE_0_020_000 "20000" 
+#define STRING_RESOURCE_0_050_000 "50000" 
+#define STRING_RESOURCE_0_100_000 "100000"
+#define STRING_RESOURCE_0_200_000 "200000"
+#define STRING_RESOURCE_0_500_000 "500000"
+#define STRING_RESOURCE_1_000_000 "1000000"
 
 #define STRING_RESOURCE_SELECTING_AMOUNT systemLanguage_getString("انتخاب مبلغ", "Selecting Amount", "Selecionando Valor")
 #define STRING_RESOURCE_SELECTING_OPERATOR systemLanguage_getString("انتخاب اپراتور", "Selecting operator", "Selecionando operador")

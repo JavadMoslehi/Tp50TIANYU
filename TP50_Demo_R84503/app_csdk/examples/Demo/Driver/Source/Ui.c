@@ -1664,6 +1664,9 @@ short UICreatSubMenu(int timeout, const char *const title, STMenu *menuList, uns
 
         for (i = 0; i < PAGE_MAX_SHOW_MENU_COUNT; i++) {
             menuName[i] = menuList[curPage * PAGE_MAX_SHOW_MENU_COUNT + i].title;
+
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, " menuList[%d]: %s", i, menuList[curPage * PAGE_MAX_SHOW_MENU_COUNT + i].title);
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, " menuName[%d]: %s", i, menuName[i]);
         }
 
         memset(dispBuff, 0, sizeof(dispBuff));
@@ -1685,7 +1688,7 @@ short UICreatSubMenu(int timeout, const char *const title, STMenu *menuList, uns
         selectInx = curPage * PAGE_MAX_SHOW_MENU_COUNT + ret - 1;
         if (menuList[selectInx].MenuCall != NULL) {
             menuList[selectInx].MenuCall(menuList[selectInx].para);
-        } else {//Added by Moslehi to handle null function
+        } else {  // Added by Moslehi to handle null function
             ret = selectInx;
             break;
         }
