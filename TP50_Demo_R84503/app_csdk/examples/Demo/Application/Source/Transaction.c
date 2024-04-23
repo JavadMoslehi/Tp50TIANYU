@@ -1263,6 +1263,7 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
     bool hasWotenCompletelyDescriptions = result1 && result2;
     return hasWotenCompletelyDescriptions;
 }
+//=======================================================================================================================================
 uint8_t* transaction_getAmountWithSeparator(uint8_t* outputAmountWithSepartor, size_t outputAmountWithSepartorTotalCapacity, const uint8_t* const amountWithoutSepartor) {
     if (!outputAmountWithSepartor || (((int64_t)outputAmountWithSepartorTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT) || string_isEmpty(amountWithoutSepartor)) {
         return OPERATOR_TERNARY_CONDITIONAL(outputAmountWithSepartor, outputAmountWithSepartor, NULL);
@@ -1285,7 +1286,7 @@ uint8_t* transaction_getAmountWithSeparatorWithoutLeftZeroes(uint8_t* outputStri
     uint8_t amountWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     return transaction_getAmountWithSeparator(amountWithSeparator, ARRAY_LENGTH(amountWithSeparator), amountWithoutLeftZeroes);
 }
-
+//=======================================================================================================================================
 void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount) {
     if (!__this__ || !string_hasContent(amount) || (string_length(amount) > (sizeof(__this__->voucher.amount) - 1))) {
         return;
@@ -1296,7 +1297,7 @@ void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* co
         memcpy(__this__->voucher.amount + (12 - amountLength), amount, amountLength);
     }
 }
-uint8_t* transaction_getVoucherAmount(Transaction* const __this__) {
+uint8_t* transaction_getVoucherAmount(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.amount : NULL;
 }
 void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* const operator) {
@@ -1306,7 +1307,7 @@ void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* 
     memset(__this__->voucher.operator, 0, sizeof(__this__->voucher.operator));
     strncpy(__this__->voucher.operator, operator, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->voucher.operator, operator));
 }
-uint8_t* transaction_getVoucherOperator(Transaction* const __this__) {
+uint8_t* transaction_getVoucherOperator(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.operator: NULL;
 }
 void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode) {
@@ -1316,7 +1317,7 @@ void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t
     memset(__this__->voucher.serialCode, 0, sizeof(__this__->voucher.serialCode));
     strncpy(__this__->voucher.serialCode, serialCode, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->voucher.serialCode, serialCode));
 }
-uint8_t* transaction_getVoucherSerialCode(Transaction* const __this__) {
+uint8_t* transaction_getVoucherSerialCode(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.serialCode : NULL;
 }
 void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const chargeCode) {
@@ -1326,36 +1327,10 @@ void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t
     memset(__this__->voucher.chargeCode, 0, sizeof(__this__->voucher.chargeCode));
     strncpy(__this__->voucher.chargeCode, chargeCode, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->voucher.chargeCode, chargeCode));
 }
-uint8_t* transaction_getVoucherChargeCode(Transaction* const __this__) {
+uint8_t* transaction_getVoucherChargeCode(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.chargeCode : NULL;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//=======================================================================================================================================
 void transaction_setTopupAmount(Transaction* const __this__, const uint8_t* const amount) {
     if (!__this__ || !string_hasContent(amount) || (string_length(amount) > (sizeof(__this__->topup.amount) - 1))) {
         return;
@@ -1366,7 +1341,7 @@ void transaction_setTopupAmount(Transaction* const __this__, const uint8_t* cons
         memcpy(__this__->topup.amount + (12 - amountLength), amount, amountLength);
     }
 }
-uint8_t* transaction_getTopupAmount(Transaction* const __this__) {
+uint8_t* transaction_getTopupAmount(const Transaction* const __this__) {
     return __this__ ? __this__->topup.amount : NULL;
 }
 void transaction_setTopupOperator(Transaction* const __this__, const uint8_t* const operator) {
@@ -1376,7 +1351,7 @@ void transaction_setTopupOperator(Transaction* const __this__, const uint8_t* co
     memset(__this__->topup.operator, 0, sizeof(__this__->topup.operator));
     strncpy(__this__->topup.operator, operator, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->topup.operator, operator));
 }
-uint8_t* transaction_getTopupOperator(Transaction* const __this__) {
+uint8_t* transaction_getTopupOperator(const Transaction* const __this__) {
     return __this__ ? __this__->topup.operator: NULL;
 }
 void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber) {
@@ -1386,12 +1361,10 @@ void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t
     memset(__this__->topup.mobileNumber, 0, sizeof(__this__->topup.mobileNumber));
     strncpy(__this__->topup.mobileNumber, mobileNumber, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->topup.mobileNumber, mobileNumber));
 }
-uint8_t* transaction_getTopupMobileNumber(Transaction* const __this__) {
+uint8_t* transaction_getTopupMobileNumber(const Transaction* const __this__) {
     return __this__ ? __this__->topup.mobileNumber : NULL;
 }
-
-
-
+//==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__) {
     uint8_t* p = NULL;
     if (__this__) {

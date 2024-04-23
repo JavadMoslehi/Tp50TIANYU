@@ -791,13 +791,13 @@ Discarded input sections
                 0x00000000      0x1da examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .rodata.WKTest.str1.1
                 0x00000000       0x11 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
- .rodata.__FUNCTION__.11106
+ .rodata.__FUNCTION__.11123
                 0x00000000        0x8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
- .rodata.__FUNCTION__.11125
+ .rodata.__FUNCTION__.11142
                 0x00000000        0x8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
- .rodata.__FUNCTION__.11187
+ .rodata.__FUNCTION__.11204
                 0x00000000       0x27 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
- .rodata.__func__.11195
+ .rodata.__func__.11212
                 0x00000000       0x24 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .rodata.cryptoTest_calculateMackWithApi.str1.1
                 0x00000000      0x18c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
@@ -1058,7 +1058,7 @@ Discarded input sections
  .bss           0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj
  .text.eventManagement_detectSwipingMagneticCard
                 0x00000000       0xc0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj
- .rodata.__FUNCTION__.12860
+ .rodata.__FUNCTION__.12877
                 0x00000000       0x2a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj
  .rodata.eventManagement_detectSwipingMagneticCard.str1.1
                 0x00000000      0x1b4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj
@@ -1324,9 +1324,9 @@ Discarded input sections
                 0x00000000       0xd8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
  .text.keyboard_getKeyWithTimeout_3
                 0x00000000      0x100 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
- .rodata.__FUNCTION__.12843
+ .rodata.__FUNCTION__.12860
                 0x00000000       0x1d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
- .rodata.__FUNCTION__.12849
+ .rodata.__FUNCTION__.12866
                 0x00000000       0x1d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
  .text          0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageProcess.c.obj
  .data          0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageProcess.c.obj
@@ -1523,7 +1523,7 @@ Discarded input sections
                 0x00000000       0xe8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .text.UIICCardPayMenu_2
                 0x00000000       0xf0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .bss.printGrade.13449
+ .bss.printGrade.13466
                 0x00000000        0x1 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.QueryListShow.str1.1
                 0x00000000       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
@@ -1531,7 +1531,7 @@ Discarded input sections
                 0x00000000       0x25 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.UIFwVer.str1.1
                 0x00000000       0x1e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .rodata.__FUNCTION__.13085
+ .rodata.__FUNCTION__.13102
                 0x00000000        0xf examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  COMMON         0x00000000      0x800 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .text          0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
@@ -1683,7 +1683,7 @@ Discarded input sections
                 0x00000000       0x25 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .rodata.UISetUpApLink.str1.1
                 0x00000000        0xf examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
- .rodata.__FUNCTION__.13037
+ .rodata.__FUNCTION__.13054
                 0x00000000       0x11 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .rodata.caucTestInitBuffer
                 0x00000000       0x36 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
@@ -1727,17 +1727,17 @@ Discarded input sections
                 0x00000000      0x198 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .text.ped_injectDataKeyByteArrayWithApiCrypto
                 0x00000000      0x198 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
- .rodata.__FUNCTION__.11097
+ .rodata.__FUNCTION__.11114
                 0x00000000       0x1a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
- .rodata.__FUNCTION__.11107
+ .rodata.__FUNCTION__.11124
                 0x00000000       0x1a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
- .rodata.__FUNCTION__.11116
+ .rodata.__FUNCTION__.11133
                 0x00000000       0x1b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
- .rodata.__FUNCTION__.11125
-                0x00000000       0x27 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .rodata.__FUNCTION__.11142
                 0x00000000       0x27 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .rodata.__FUNCTION__.11159
+                0x00000000       0x27 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
+ .rodata.__FUNCTION__.11176
                 0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .rodata.ped_injectDataKeyByteArrayWithApiCrypto.str1.1
                 0x00000000       0xd7 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
@@ -2130,7 +2130,7 @@ Discarded input sections
                 0x00000000        0xc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj
  .text.terminalConfig_netSetting_getSslStatus
                 0x00000000        0xc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj
- .bss.gprsSocket.11013
+ .bss.gprsSocket.11030
                 0x00000000       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj
  .rodata.CSWTCH.52
                 0x00000000       0x50 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj
@@ -2819,7 +2819,7 @@ Discarded input sections
                 0x00000000        0x8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
  .text.transaction_getAmount
                 0x00000000       0x36 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
- .rodata.__FUNCTION__.11014
+ .rodata.__FUNCTION__.11031
                 0x00000000       0x16 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
  .rodata.transaction_prepareGetTerminalInformation.str1.1
                 0x00000000       0x2e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
@@ -2888,37 +2888,37 @@ Discarded input sections
  .text.userinterface_eventManagement_detectSwipingMagneticCard
                 0x00000000        0x4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
  .rodata        0x00000000        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12841
-                0x00000000       0x1e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
  .rodata.__FUNCTION__.12858
+                0x00000000       0x1e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
+ .rodata.__FUNCTION__.12875
                 0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12881
+ .rodata.__FUNCTION__.12898
                 0x00000000       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12896
+ .rodata.__FUNCTION__.12913
                 0x00000000       0x24 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13170
+ .rodata.__FUNCTION__.13187
                 0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13183
+ .rodata.__FUNCTION__.13200
                 0x00000000       0x22 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13217
+ .rodata.__FUNCTION__.13234
                 0x00000000       0x1f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13252
+ .rodata.__FUNCTION__.13269
                 0x00000000       0x2a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13270
+ .rodata.__FUNCTION__.13287
                 0x00000000       0x31 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13288
+ .rodata.__FUNCTION__.13305
                 0x00000000       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13362
+ .rodata.__FUNCTION__.13379
                 0x00000000       0x1d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13398
+ .rodata.__FUNCTION__.13415
                 0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13408
+ .rodata.__FUNCTION__.13425
                 0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13416
+ .rodata.__FUNCTION__.13433
                 0x00000000       0x31 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__func__.13228
+ .rodata.__func__.13245
                 0x00000000       0x1f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__func__.13368
+ .rodata.__func__.13385
                 0x00000000       0x1d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
  .rodata.userInterface_cardReader_transmitData_1.str1.1
                 0x00000000       0x87 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
@@ -8270,7 +8270,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .data.aucPosParaDefault
                 0x80f6047d       0x9d examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
                 0x80f6047d                aucPosParaDefault
- .data.isForce.12934
+ .data.isForce.12951
                 0x80f6051a        0x1 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
  *fill*         0x80f6051b        0x1 
  .data.s_pacKey0Map
@@ -8505,10 +8505,10 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  COMMON         0x80f61cac     0x2804 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
                 0x80f61cac                m_trn
                 0x80f61cb0                _F63
- .bss.ucApn.12916
+ .bss.ucApn.12933
                 0x80f644b0       0x99 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  *fill*         0x80f64549        0x3 
- .bss.ulUiRefreshTime.12904
+ .bss.ulUiRefreshTime.12921
                 0x80f6454c        0x4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .bss._network_socket
                 0x80f64550        0x4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj
@@ -9208,7 +9208,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
                 0x601c1644                QrCamScan
  .rodata.QrCamScan.str1.1
                 0x601c1760       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
- .rodata.__FUNCTION__.12857
+ .rodata.__FUNCTION__.12874
                 0x601c17df        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
  *fill*         0x601c17ed        0x1 
  .text.businessId_setTerminalId
@@ -9517,53 +9517,53 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .rodata        0x601c6950       0x54 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
  .rodata.Asc2Hex.str1.1
                 0x601c69a4        0x5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11415
+ .rodata.__FUNCTION__.11432
                 0x601c69a9       0x2b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11421
+ .rodata.__FUNCTION__.11438
                 0x601c69d4       0x2f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11503
+ .rodata.__FUNCTION__.11520
                 0x601c6a03        0xf examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11514
+ .rodata.__FUNCTION__.11531
                 0x601c6a12        0xf examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11567
+ .rodata.__FUNCTION__.11584
                 0x601c6a21        0xa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11730
+ .rodata.__FUNCTION__.11747
                 0x601c6a2b        0xd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11922
+ .rodata.__FUNCTION__.11939
                 0x601c6a38        0x7 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11946
+ .rodata.__FUNCTION__.11963
                 0x601c6a3f       0x1b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.11954
+ .rodata.__FUNCTION__.11971
                 0x601c6a5a       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12008
+ .rodata.__FUNCTION__.12025
                 0x601c6a6e       0x2b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12135
+ .rodata.__FUNCTION__.12152
                 0x601c6a99        0xd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12147
+ .rodata.__FUNCTION__.12164
                 0x601c6aa6        0xa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12154
-                0x601c6ab0        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12162
-                0x601c6abe        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
  .rodata.__FUNCTION__.12171
+                0x601c6ab0        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
+ .rodata.__FUNCTION__.12179
+                0x601c6abe        0xe examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
+ .rodata.__FUNCTION__.12188
                 0x601c6acc        0xd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12208
+ .rodata.__FUNCTION__.12225
                 0x601c6ad9       0x1e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12240
+ .rodata.__FUNCTION__.12257
                 0x601c6af7        0xd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12247
+ .rodata.__FUNCTION__.12264
                 0x601c6b04       0x35 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12255
+ .rodata.__FUNCTION__.12272
                 0x601c6b39       0x34 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12263
+ .rodata.__FUNCTION__.12280
                 0x601c6b6d       0x37 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12332
+ .rodata.__FUNCTION__.12349
                 0x601c6ba4       0x16 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__FUNCTION__.12431
+ .rodata.__FUNCTION__.12448
                 0x601c6bba       0x2d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__func__.12101
+ .rodata.__func__.12118
                 0x601c6be7        0xf examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
- .rodata.__func__.12114
+ .rodata.__func__.12131
                 0x601c6bf6        0xf examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
  *fill*         0x601c6c05        0x3 
  .rodata.dftPmf
@@ -9582,7 +9582,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .rodata.reqPriData48.str1.1
                 0x601c9632      0x102 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
                                 0x10c (size before relaxing)
- .rodata.s.11366
+ .rodata.s.11383
                 0x601c9734      0x100 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
  .rodata.str1.1
                 0x601c9834      0x413 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
@@ -9594,9 +9594,9 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .text.keyboard_waitForPressingKey
                 0x601c9cdc       0xb8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
                 0x601c9cdc                keyboard_waitForPressingKey
- .rodata.__FUNCTION__.12862
+ .rodata.__FUNCTION__.12879
                 0x601c9d94       0x1b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
- .rodata.__FUNCTION__.12874
+ .rodata.__FUNCTION__.12891
                 0x601c9daf       0x1c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
  .rodata.keyboard_getKeyWithTimeout_2.str1.1
                 0x601c9dcb      0x11b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
@@ -9898,15 +9898,15 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
                                   0x3 (size before relaxing)
  .rodata.UITmsModuleParaCfg.str1.1
                 0x601cdcdd        0xb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .rodata.__FUNCTION__.13504
+ .rodata.__FUNCTION__.13521
                 0x601cdce8       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .rodata.__FUNCTION__.13528
+ .rodata.__FUNCTION__.13545
                 0x601cdcf8       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .rodata.aUiFun.13218
+ .rodata.aUiFun.13235
                 0x601cdd08       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .rodata.aUiFun.13233
+ .rodata.aUiFun.13250
                 0x601cdd28       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
- .rodata.aUiFun.13248
+ .rodata.aUiFun.13265
                 0x601cdd48        0x8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
  .rodata.menu_selectItem.str1.1
                 0x601cdd50       0x4f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
@@ -9970,7 +9970,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
                 0x601cdeac                network_reset
  .rodata.CSWTCH.19
                 0x601cdeb0       0x1c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj
- .rodata.__FUNCTION__.11193
+ .rodata.__FUNCTION__.11210
                 0x601cdecc       0x25 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj
  .rodata.network_valueOfSocketStatus_toString.str1.1
                 0x601cdef1       0x64 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj
@@ -10536,7 +10536,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .text.transaction_getVoucherChargeCode
                 0x601d1ad4        0x8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
                 0x601d1ad4                transaction_getVoucherChargeCode
- .rodata.__func__.11288
+ .rodata.__func__.11305
                 0x601d1adc       0x22 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
  .rodata.transaction_bill_calculateAmount.str1.1
                 0x601d1afe       0x12 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
@@ -10717,59 +10717,59 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .rodata.CheckCardForTradeInDefaultUI2.str1.1
                 0x601d5d02       0x82 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
                                  0x8d (size before relaxing)
- .rodata.__FUNCTION__.12871
+ .rodata.__FUNCTION__.12888
                 0x601d5d84       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12920
+ .rodata.__FUNCTION__.12937
                 0x601d5daa       0x22 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12958
+ .rodata.__FUNCTION__.12975
                 0x601d5dcc       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12986
+ .rodata.__FUNCTION__.13003
                 0x601d5df2       0x1e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.12995
+ .rodata.__FUNCTION__.13012
                 0x601d5e10       0x1e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13057
+ .rodata.__FUNCTION__.13074
                 0x601d5e2e       0x2e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13086
+ .rodata.__FUNCTION__.13103
                 0x601d5e5c       0x32 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13131
+ .rodata.__FUNCTION__.13148
                 0x601d5e8e       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13163
+ .rodata.__FUNCTION__.13180
                 0x601d5eb6       0x2f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13177
+ .rodata.__FUNCTION__.13194
                 0x601d5ee5       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13196
+ .rodata.__FUNCTION__.13213
                 0x601d5f0b       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13202
+ .rodata.__FUNCTION__.13219
                 0x601d5f31       0x24 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13208
+ .rodata.__FUNCTION__.13225
                 0x601d5f55       0x27 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13262
+ .rodata.__FUNCTION__.13279
                 0x601d5f7c       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13280
-                0x601d5fb9       0x44 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
  .rodata.__FUNCTION__.13297
+                0x601d5fb9       0x44 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
+ .rodata.__FUNCTION__.13314
                 0x601d5ffd       0x2c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13307
+ .rodata.__FUNCTION__.13324
                 0x601d6029       0x39 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13318
+ .rodata.__FUNCTION__.13335
                 0x601d6062       0x2a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13353
+ .rodata.__FUNCTION__.13370
                 0x601d608c       0x3c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13378
+ .rodata.__FUNCTION__.13395
                 0x601d60c8       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13431
+ .rodata.__FUNCTION__.13448
                 0x601d60f8       0x25 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13438
+ .rodata.__FUNCTION__.13455
                 0x601d611d       0x27 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13450
+ .rodata.__FUNCTION__.13467
                 0x601d6144       0x2e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13457
+ .rodata.__FUNCTION__.13474
                 0x601d6172       0x35 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__FUNCTION__.13487
+ .rodata.__FUNCTION__.13504
                 0x601d61a7       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__func__.12952
+ .rodata.__func__.12969
                 0x601d61cd       0x26 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .rodata.__func__.13385
+ .rodata.__func__.13402
                 0x601d61f3       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
  .rodata.menu_selectChargeAmount.str1.1
                 0x601d6223      0x111 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
@@ -11271,7 +11271,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  .rodata.UITimeZoneSet.str1.1
                 0x601dce55      0x186 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
                                 0x19a (size before relaxing)
- .rodata.__FUNCTION__.12943
+ .rodata.__FUNCTION__.12960
                 0x601dcfdb       0x14 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
  *fill*         0x601dcfef        0x1 
  .rodata.s_timeZoneTable
