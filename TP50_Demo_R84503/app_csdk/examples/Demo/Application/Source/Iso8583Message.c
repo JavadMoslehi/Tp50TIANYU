@@ -3877,7 +3877,7 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outpu
             uint8_t* inputHexStringTag[] = {"70", "71"};
             //=================================================================================
             // uint8_t* hexString = "3435343644394638304433443235424638463037463243433046373532454339333743412C4B43563A2031464331453939353045343239314336384644344337313133384231323130383436343637393436373037334130413038314442383138433031314342304238393545332C4B43563A2041393936463932394631453333323930343142454535354632313735323331303437343630453435454132373130394546353742324533423045394633334130453834442C4B43563A20303034444535303346353544314431383437353142323245363130383332334500173134393936304E35303030374135323731";
-            SimpleTlv thisEcdTlvArray[2] = {0};
+            SimpleTlv thisEcdTlvArray[ARRAY_LENGTH(inputHexStringTag)] = {0};
             size_t thisEcdTlvArrayTotalCapacity = ARRAY_LENGTH(thisEcdTlvArray);
             //================================================================================================================================
             size_t thisEcdTlvArrayLength = simpleTlvArray_parseAsciiStringOfSimpleTlvByTagHexStringArray(thisEcdTlvArray, ARRAY_LENGTH(thisEcdTlvArray), hexString, inputHexStringTag, ARRAY_LENGTH(inputHexStringTag));
@@ -3900,12 +3900,6 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outpu
                     }
                 }
             }
-            terminalConfig_security_setStatusOfGettingKey(true);
-            terminalConfig_save();
-            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getMacKey(): %s", terminalConfig_security_getMacKey());
-            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getPinKey(): %s", terminalConfig_security_getPinKey());
-            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getDataKey(): %s", terminalConfig_security_getDataKey());
-
         } break;
 
         default:

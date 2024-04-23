@@ -1397,9 +1397,24 @@ int16_t userInterface_transaction_setPin1(Transaction *thisTransaction) {
 }
 int16_t userInterface_transaction_setPin1_new(Transaction *thisTransaction) {
     int16_t sRC = TY_ERR;
-    uint8_t pin1[4 + 1] = {0};
-    // sRC = userInterface_getPin1FromUser(pin1, ARRAY_LENGTH(pin1));
-    sRC = userInterface_getPin1FromUser_new(pin1, ARRAY_LENGTH(pin1), thisTransaction->amountTransaction);
+    uint8_t pin1[TRANSACTION_LENGTH_OF_PIN_1 + 1] = {0};
+    // // sRC = userInterface_getPin1FromUser(pin1, ARRAY_LENGTH(pin1));
+    // sRC = userInterface_getPin1FromUser_new(pin1, ARRAY_LENGTH(pin1), thisTransaction->amountTransaction);
+    uint8_t *amount = NULL;
+    switch (thisTransaction->cIsoMsgType) {
+        case isoPurchaseFinancial:
+        case isoBalanceInquiry:
+        case isoBillFinancial:
+            //amount = thisTransaction->amountTransaction;
+            amount = transaction_getAmountTransaction(thisTransaction);
+            break;
+        case isoVoucherFinancial:
+            amount = transaction_getVoucherAmount(thisTransaction);
+            break;
+        default:
+            break;
+    }
+    sRC = userInterface_getPin1FromUser_new(pin1, ARRAY_LENGTH(pin1), amount);
 
     if (sRC != TY_OK || string_isEmpty(pin1)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
