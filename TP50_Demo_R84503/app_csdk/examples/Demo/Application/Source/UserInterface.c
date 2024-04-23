@@ -1842,10 +1842,52 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     sRC = TY_OK;
     return sRC;
 }
+int16_t menu_selectAmount_0_010_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    //return 1;
+    return TY_OK;
+}
+int16_t menu_selectAmount_0_020_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    //return 2;
+    return TY_OK;
+}
+int16_t menu_selectAmount_0_050_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    // return 3;
+    return TY_OK;
+}
+int16_t menu_selectAmount_0_100_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    // return 4;
+    return TY_OK;
+}
+int16_t menu_selectAmount_0_200_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    // return 5;
+    return TY_OK;
+}
+int16_t menu_selectAmount_0_500_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    // return 6;
+    return TY_OK;
+}
+int16_t menu_selectAmount_1_000_000_RIALS(int timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
+    //return 7;
+return TY_OK;
+}
 
-int16_t userInterface_transaction_select(int32_t timeout) {
+int16_t menu_selectChargeAmount(int32_t timeout) {
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
     Menu menu[] = {
+        // MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, menu_selectAmount_0_010_000_RIALS, timeout),
+        // MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, menu_selectAmount_0_020_000_RIALS, timeout),
+        // MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, menu_selectAmount_0_050_000_RIALS, timeout),
+        // MENU_INIT(STRING_RESOURCE_0_100_000_RIALS, menu_selectAmount_0_100_000_RIALS, timeout),
+        // MENU_INIT(STRING_RESOURCE_0_200_000_RIALS, menu_selectAmount_0_200_000_RIALS, timeout),
+        // MENU_INIT(STRING_RESOURCE_0_500_000_RIALS, menu_selectAmount_0_500_000_RIALS, timeout),
+        // MENU_INIT(STRING_RESOURCE_1_000_000_RIALS, menu_selectAmount_1_000_000_RIALS, timeout),
         MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, NULL, timeout),
         MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, NULL, timeout),
         MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, NULL, timeout),
@@ -1858,8 +1900,16 @@ int16_t userInterface_transaction_select(int32_t timeout) {
 }
 int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
+    // select operator
+    // select amount
+    // select wanted charge count
+    // Swiping card
+    // geting pin 1
 
-    UIManageMenu(timeout);
+    //UIManageMenu(timeout);
+
+    int16_t result = menu_selectChargeAmount(timeout);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
 
     // //====================================================================================================================
     // if ((sRC = userInterface_transaction_setBillId(thisTransaction)) != TY_OK) {
@@ -1909,7 +1959,7 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     //     return sRC;
     // }
     // //====================================================================================================================
-    sRC = TY_OK;
+    //sRC = TY_OK;
     return sRC;
 }
 //====================================================================================================================================================================================

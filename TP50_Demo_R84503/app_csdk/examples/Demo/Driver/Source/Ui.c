@@ -679,7 +679,7 @@ short UIInput(unsigned char ucX, unsigned char ucY,
 
 void UILabelShopTime(char *pText) {
     uint16_t *pBuf;
-    uint32_t Bufsize = 0x5000;//20480 = 20k
+    uint32_t Bufsize = 0x5000;  // 20480 = 20k
     pBuf = (uint16_t *)Lib_malloc(Bufsize);
     if (pBuf == NULL) {
         return;
@@ -770,10 +770,10 @@ void TimeHook(unsigned char ucMode) {
 
             uint8_t asciiString[14 + 1] = {0};  //"20240708010203";
             dateTime_toStringInFormatYyyyMmDdHhMmSs(&persian, asciiString, ARRAY_LENGTH(asciiString));
-            //debug_sendToCoolWatcher(true, "asciiString: %s", asciiString);
+            // debug_sendToCoolWatcher(true, "asciiString: %s", asciiString);
             uint8_t bcdString[7 + 1] = {0};
             AscToBcd(asciiString, bcdString, string_length(asciiString));
-            //debug_uint8Array_sendToCoolWatcher(true, "bcdString:", bcdString, 8);
+            // debug_uint8Array_sendToCoolWatcher(true, "bcdString:", bcdString, 8);
 
             memcpy(aucRtc, bcdString + 1, 6);
             memset(acDispBuffer, 0, sizeof(acDispBuffer));
@@ -981,9 +981,10 @@ void ShowUiMenuDefault(char *titleString, const char **menuTitleStringArray, uns
         menuWidget.Align = ALIGN_M;
         menuWidget.pText = (uint8_t *)(*ppStr);
         menuWidget.TextLen = strlen((const char *)menuWidget.pText);
-        menuWidget.FontSeq = FONT_8X16;//FONT_6X12;;//FONT_10X20;
-        menuWidget.FontTextEn =FONT_8X16;//FONT_6X12;//FONT_10X20;
-        menuWidget.FontTextCn = FONT_8X16;;//FONT_6X12;//FONT_20X20;
+        menuWidget.FontSeq = FONT_8X16;     // FONT_6X12;;//FONT_10X20;
+        menuWidget.FontTextEn = FONT_8X16;  // FONT_6X12;//FONT_10X20;
+        menuWidget.FontTextCn = FONT_8X16;
+        ;  // FONT_6X12;//FONT_20X20;
         menuWidget.ForegroundColorSeq = FORE565_MENU1;
         menuWidget.BackgroundColorSeq = BACK565_MENU1;
         menuWidget.ForegroundColorText = FORE565_MENU2;
@@ -1039,15 +1040,14 @@ void UIDefaultComposition(int id, uint16_t *pBuf, uint16_t w, uint16_t h) {
 }
 
 short UIMenuSelect(int iTimeout) {
-    short sRC;
-    short Selected;
-    unsigned char ucCurPage = 0;
+    int16_t sRC;
+    int16_t Selected;
+    uint8_t ucCurPage = 0;
 
     /* ��ʾ�˵���ȴ����� */
     while (true) {
         /* �ȴ�����ѡ�� */
         sRC = UIWaitKey(iTimeout, true);
-        
 
         if (UI_INPUT_TIMEOUT == sRC) {
             return UI_INPUT_TIMEOUT;
@@ -1655,7 +1655,7 @@ short UICreatSubMenu(int timeout, const char *const title, STMenu *menuList, uns
     // һҳֻ����ʾ4���˵�
     maxPage = (menuSize - 1) / PAGE_MAX_SHOW_MENU_COUNT;
 
-    while (1) {
+    while (true) {
         // Ĭ����ʾ4���˵�
         curShowSize = PAGE_MAX_SHOW_MENU_COUNT;
         if (curPage >= maxPage && (menuSize % PAGE_MAX_SHOW_MENU_COUNT)) {
@@ -1685,6 +1685,9 @@ short UICreatSubMenu(int timeout, const char *const title, STMenu *menuList, uns
         selectInx = curPage * PAGE_MAX_SHOW_MENU_COUNT + ret - 1;
         if (menuList[selectInx].MenuCall != NULL) {
             menuList[selectInx].MenuCall(menuList[selectInx].para);
+        } else {
+            ret = selectInx;
+            break;
         }
     }
     return ret;
