@@ -3899,8 +3899,8 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outpu
                         uint8_t voucherChargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1] = {0};
                         strncpy(voucherChargeCode, valueHexString, sizeof(voucherChargeCode) - 1);
                         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "voucherChargeCode: %s", voucherChargeCode);
-                        transaction_setVoucherPinCode(outputTransaction, voucherChargeCode);
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction_getVoucherPinCode(outputTransaction): %s", transaction_getVoucherPinCode(outputTransaction));
+                        transaction_setVoucherChargeCode(outputTransaction, voucherChargeCode);
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction_getVoucherChargeCode(outputTransaction): %s", transaction_getVoucherChargeCode(outputTransaction));
                     }
                 }
             }
