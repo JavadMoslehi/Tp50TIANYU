@@ -181,7 +181,7 @@
 #define STRING_RESOURCE_YES systemLanguage_getString("بله", "Yes", "Sim")
 #define STRING_RESOURCE_NO systemLanguage_getString("خیر", "No", "Não")
 #define STRING_RESOURCE_COMPAN_INDUSTRIAL_YAS_ARGHAVANI systemLanguage_getString("شرکت صنایع یاس ارغوانی", "Yas Arghavani Industries Co", "Yas Arghavani Indústrias Co.")
-#define STRING_RESOURCE_ENTER_PIN_1  systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:")
+#define STRING_RESOURCE_ENTER_PIN_1 systemLanguage_getString("رمز را وارد کنید:", "Enter Pin 1:", "Insira o Pino 1:")
 #define STRING_RESOURCE_ENTER_AMOUNT systemLanguage_getString("مبلغ را وارد کنید:", "Enter amount:", "Insira o valor:")
 #define STRING_RESOURCE_ENTER_BILL_ID systemLanguage_getString("شناسه قبض را وارد کنید:", "Enter Bill Id:", "Insira o ID da fatura:")
 #define STRING_RESOURCE_ENTER_BILL_PAY_ID systemLanguage_getString("شناسه پرداخت را وارد کنید:", "Enter Pay Id:", "Insira o ID de pagamento:")
@@ -199,7 +199,20 @@
 #define STRING_RESOURCE_CONFIGRATION_HAS_NOT_BEEN_COMPLETED systemLanguage_getString("پیکره بندی کامل انجام نشده است", "Uncompleted getting config", "Configuração de obtenção incompleta")
 #define STRING_RESOURCE_INCORRECT_BILL_ID systemLanguage_getString("شناسه قبض نادرست", "Incorrect bill id", "ID da fatura incorreto")
 #define STRING_RESOURCE_INCORRECT_BILL_PAY_ID systemLanguage_getString("شناسه پرداخت نادرست", "Incorrect bill pay id", "ID de pagamento de conta incorreto")
-
 #define STRING_RESOURCE_PLEASE_SWIPE_CARD systemLanguage_getString("لطفا کارت بکشید", "Please swipe card", "Por favor, passe o cartão")
+
+#define STRING_RESOURCE_0_010_000_RIALS systemLanguage_getString("10،000 ریال", "10,000 Rials", "10,000 Rials")
+#define STRING_RESOURCE_0_020_000_RIALS systemLanguage_getString("20،000 ریال", "20,000 Rials", "20,000 Rials")
+#define STRING_RESOURCE_0_050_000_RIALS systemLanguage_getString("50،000 ریال", "50,000 Rials", "50,000 Rials")
+#define STRING_RESOURCE_0_100_000_RIALS systemLanguage_getString("100،000 ریال", "100,000 Rials", "100,000 Rials")
+#define STRING_RESOURCE_0_200_000_RIALS systemLanguage_getString("200،000 ریال", "200,000 Rials", "200,000 Rials")
+#define STRING_RESOURCE_0_500_000_RIALS systemLanguage_getString("500،000 ریال", "500,000 Rials", "500,000 Rials")
+#define STRING_RESOURCE_1_000_000_RIALS systemLanguage_getString("1،000،000 ریال", "1,000,000 Rials", "1,000,000 Rials")
+
+
+#define STRING_RESOURCE_MCI systemLanguage_getString("همراه اول", "MCI", "MCI")
+#define STRING_RESOURCE_MTN systemLanguage_getString("ایرانسل", "MTN", "MTN")
+#define STRING_RESOURCE_RIGHTEL systemLanguage_getString("رایتل", "Rightel", "Rightel")
+
 
 #endif

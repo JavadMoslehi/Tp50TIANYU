@@ -144,6 +144,9 @@ typedef struct {
 
 typedef STMenu Menu;
 
+//#define MENU_INIT(title, menuCall, parameter)   {.title = title, .MenuCall = menuCall, .para = parameter}
+#define MENU_INIT(title, menuCall, parameter)   { title, menuCall,  parameter}
+
 typedef enum {
     THEME_COLOR_BLUE,
     THEME_COLOR_ORANGE,

@@ -1845,16 +1845,17 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
 
 int16_t userInterface_transaction_select(int32_t timeout) {
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
-    
-    // STMenu menuList[] =
-    //     {
-    //         {MENU_LOG_IN, UIOnlineLogon, timeout},
-    //         {MENU_LOG_OUT, UIUnsupport, timeout},
-    //         {MENU_PAY_QUERY, UIQueryMenu, timeout},
-    //         {MENU_DEV_INFO, UIDevInfo, timeout},
-    //         {MENU_VER_INFO, UIFwVer, timeout},
-    //         {MENU_FW_OTA, UIEnterFwOta, timeout},
-    //     };
+
+    Menu menuList[] = {
+        MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, NULL, timeout),
+        
+        // {MENU_LOG_IN, UIOnlineLogon, timeout},
+        // {MENU_LOG_OUT, UIUnsupport, timeout},
+        // {MENU_PAY_QUERY, UIQueryMenu, timeout},
+        // {MENU_DEV_INFO, UIDevInfo, timeout},
+        // {MENU_VER_INFO, UIFwVer, timeout},
+        // {MENU_FW_OTA, UIEnterFwOta, timeout},
+    };
 
     // return UICreatSubMenu(timeout, MENU_MANAGE_TITLE, (STMenu *)&menuList, sizeof(menuList) / sizeof(STMenu));
 }
