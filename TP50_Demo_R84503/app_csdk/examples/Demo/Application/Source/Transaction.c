@@ -1333,6 +1333,65 @@ uint8_t* transaction_getVoucherChargeCode(Transaction* const __this__) {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void transaction_setTopupAmount(Transaction* const __this__, const uint8_t* const amount) {
+    if (!__this__ || !string_hasContent(amount) || (string_length(amount) > (sizeof(__this__->topup.amount) - 1))) {
+        return;
+    }
+    size_t amountLength = string_length(amount);
+    if (amountLength > 0) {
+        strcpy(__this__->topup.amount, "000000000000");
+        memcpy(__this__->topup.amount + (12 - amountLength), amount, amountLength);
+    }
+}
+uint8_t* transaction_getTopupAmount(Transaction* const __this__) {
+    return __this__ ? __this__->topup.amount : NULL;
+}
+void transaction_setTopupOperator(Transaction* const __this__, const uint8_t* const operator) {
+    if (!__this__ || !string_hasContent(operator) || (string_length(operator) > (sizeof(__this__->topup.operator) - 1))) {
+        return;
+    }
+    memset(__this__->topup.operator, 0, sizeof(__this__->topup.operator));
+    strncpy(__this__->topup.operator, operator, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->topup.operator, operator));
+}
+uint8_t* transaction_getTopupOperator(Transaction* const __this__) {
+    return __this__ ? __this__->topup.operator: NULL;
+}
+void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber) {
+    if (!__this__ || !string_hasContent(mobileNumber) || (string_length(mobileNumber) > (sizeof(__this__->topup.mobileNumber) - 1))) {
+        return;
+    }
+    memset(__this__->topup.mobileNumber, 0, sizeof(__this__->topup.mobileNumber));
+    strncpy(__this__->topup.mobileNumber, mobileNumber, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->topup.mobileNumber, mobileNumber));
+}
+uint8_t* transaction_getTopupMobileNumber(Transaction* const __this__) {
+    return __this__ ? __this__->topup.mobileNumber : NULL;
+}
+
+
+
 uint8_t* transaction_getAmount(const Transaction* const __this__) {
     uint8_t* p = NULL;
     if (__this__) {
@@ -1352,6 +1411,12 @@ uint8_t* transaction_getAmount(const Transaction* const __this__) {
             case isoVoucherVerify:
             case isoVoucherReversal:
                 p = transaction_getVoucherAmount(__this__);
+                break;
+
+                case isoTopupFinancial:
+                case isoTopupVerify:
+                case isoTopupReversal:
+                p= transaction_getTopupAmount(__this__);
                 break;
 
             default:
