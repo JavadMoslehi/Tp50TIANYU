@@ -142,6 +142,8 @@ typedef struct {
     int para;                // �˵�����
 } STMenu;
 
+typedef STMenu Menu;
+
 typedef enum {
     THEME_COLOR_BLUE,
     THEME_COLOR_ORANGE,

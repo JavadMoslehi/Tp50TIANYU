@@ -1843,6 +1843,77 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     return sRC;
 }
 
+int16_t userInterface_transaction_select(int32_t timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
+    
+    // STMenu menuList[] =
+    //     {
+    //         {MENU_LOG_IN, UIOnlineLogon, timeout},
+    //         {MENU_LOG_OUT, UIUnsupport, timeout},
+    //         {MENU_PAY_QUERY, UIQueryMenu, timeout},
+    //         {MENU_DEV_INFO, UIDevInfo, timeout},
+    //         {MENU_VER_INFO, UIFwVer, timeout},
+    //         {MENU_FW_OTA, UIEnterFwOta, timeout},
+    //     };
+
+    // return UICreatSubMenu(timeout, MENU_MANAGE_TITLE, (STMenu *)&menuList, sizeof(menuList) / sizeof(STMenu));
+}
+int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+
+    UIManageMenu(timeout);
+
+    // //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setBillId(thisTransaction)) != TY_OK) {
+    //     return sRC;
+    // }
+    // if (!transaction_checkBillId(thisTransaction)) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
+    //     MessageBox(STRING_RESOURCE_INCORRECT_BILL_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+    //     return TY_ERR;
+    // }
+    // //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setBillPayId(thisTransaction)) != TY_OK) {
+    //     return sRC;
+    // }
+    // if (!transaction_checkBillPayId(thisTransaction)) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
+    //     MessageBox(STRING_RESOURCE_INCORRECT_BILL_PAY_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+    //     return TY_ERR;
+    // }
+    // //====================================================================================================================
+    // if (!transaction_calculateBillAmountFromPayId(thisTransaction)) {
+    //     return TY_ERR;
+    // }
+    // // if ((sRC = userInterface_transaction_setAmountTransaction(thisTransaction)) != TY_OK) {
+    // //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "set amount failed");
+    // //     return sRC;
+    // // }
+    //
+    // //====================================================================================================================
+    // if (!userInterface_transaction_confirmBillAmount(thisTransaction, timeout)) {
+    //     return TY_ERR;
+    // }
+    // //====================================================================================================================
+    // DeviceSleepEnDisableSet(false);
+    // //====================================================================================================================
+    // if (string_hasContent(track2)) {
+    //     transaction_setTrack2(thisTransaction, track2);
+    //     eventManagement_magneticCard_resetTrack2();
+    // } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
+    // //====================================================================================================================
+    // // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    // if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
+    // //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
 //====================================================================================================================================================================================
 int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
@@ -1920,6 +1991,9 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
         case isoBillFinancial:
             // sRC = userInterface_transaction_initForBill(&transaction, transactionType, timeout, ulOpCode);
             sRC = userInterface_transaction_initForBillWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
+            break;
+        case isoVoucherFinancial:
+            sRC = userInterface_transaction_initForVoucherWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         default:
             sRC = TY_ERR;

@@ -3212,6 +3212,7 @@ short UIICCardPayMenu(int timeout) {
                     // for (size_t i = 0; i < 5; i++) {
                     //     reciept_print(&transaction, /*RECIEPT_OWNER_MERCHANT*/ RECIEPT_OWNER_CUSTOMER);
                     // }
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoVoucherFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
 
                     DisplayDisEnbleIC();
                 } break;
@@ -3314,7 +3315,7 @@ short UIICCardPayMenu(int timeout) {
             }
             //================================================================================================================================================================
         }  // end of second while
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of first while");
-    }      // end of first while
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of first while");
+    }  // end of first while
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of second while");
 }
