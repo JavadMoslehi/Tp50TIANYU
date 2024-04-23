@@ -484,20 +484,21 @@ bool reciept_printBillPayIdTransaction(const Transaction *const thisTransaction,
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
 }
+
 bool reciept_printVoucherSerialCodeTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
     }
     //=================================================================================================================================================
-    if (thisTransaction->cIsoMsgType != isoBillFinancial) {
+    if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
         return false;
     }
     //=================================================================================================================================================
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    strcpy(title, STRING_RESOURCE_BILL_PAY_ID);
+    strcpy(title, STRING_RESOURCE_VOUCHER_CHARGE_SERIAL);
     //=================================================================================================================================================
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    strcpy(value, thisTransaction->bill.payId);
+    strcpy(value, transaction_getVoucherSerialCode(thisTransaction));
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
 }
@@ -506,18 +507,104 @@ bool reciept_printVoucherChargeCodeTransaction(const Transaction *const thisTran
         return false;
     }
     //=================================================================================================================================================
-    if (thisTransaction->cIsoMsgType != isoBillFinancial) {
+    if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
         return false;
     }
     //=================================================================================================================================================
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    strcpy(title, STRING_RESOURCE_BILL_PAY_ID);
+    strcpy(title, STRING_RESOURCE_VOUCHER_CHARGE_CODE);
     //=================================================================================================================================================
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    strcpy(value, thisTransaction->bill.payId);
+    strcpy(value, transaction_getVoucherChargeCode(thisTransaction));
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
 }
+bool reciept_printVoucherOperatorTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+    if (!thisTransaction || !recieptSetting) {
+        return false;
+    }
+    //=================================================================================================================================================
+    if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+        return false;
+    }
+    //=================================================================================================================================================
+    uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(title, STRING_RESOURCE_NORMAL_CHARGE);
+    //=================================================================================================================================================
+    uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(value, transaction_getVoucherOperatorString(thisTransaction));
+    //=================================================================================================================================================
+    return reciept_printField(recieptSetting, title, value);
+}
+
+// bool reciept_printTopupSerialCodeTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+//     if (!thisTransaction || !recieptSetting) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(title, STRING_RESOURCE_VOUCHER_CHARGE_SERIAL);
+//     //=================================================================================================================================================
+//     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(value, transaction_getVoucherSerialCode(thisTransaction));
+//     //=================================================================================================================================================
+//     return reciept_printField(recieptSetting, title, value);
+// }
+// bool reciept_printTopupChargeCodeTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+//     if (!thisTransaction || !recieptSetting) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(title, STRING_RESOURCE_VOUCHER_CHARGE_CODE);
+//     //=================================================================================================================================================
+//     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(value, transaction_getVoucherChargeCode(thisTransaction));
+//     //=================================================================================================================================================
+//     return reciept_printField(recieptSetting, title, value);
+// }
+// bool reciept_printTopupOperatorTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+//     if (!thisTransaction || !recieptSetting) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(title, STRING_RESOURCE_NORMAL_CHARGE);
+//     //=================================================================================================================================================
+//     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(value, transaction_getVoucherOperatorString(thisTransaction));
+//     //=================================================================================================================================================
+//     return reciept_printField(recieptSetting, title, value);
+// }
+// bool reciept_printTopupMobileNumberTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+//     if (!thisTransaction || !recieptSetting) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+//         return false;
+//     }
+//     //=================================================================================================================================================
+//     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(title, STRING_RESOURCE_NORMAL_CHARGE);
+//     //=================================================================================================================================================
+//     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+//     strcpy(value, transaction_getVoucherOperatorString(thisTransaction));
+//     //=================================================================================================================================================
+//     return reciept_printField(recieptSetting, title, value);
+// }
 
 bool reciept_printAmountTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
@@ -537,13 +624,8 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
     // strcpy(valueWithoutSeparator, *amount ? amount : "0");
     // uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     // string_separateIndexesByCharacter(value, ARRAY_LENGTH(value), valueWithoutSeparator, 3, ',');
-
-
-        
-    
-    uint8_t *amount = thisTransaction->amountTransaction;    
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), amount);
+    transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), transaction_getAmount(thisTransaction) /*thisTransaction->amountTransaction*/);
 
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
@@ -768,14 +850,14 @@ Again:
     //========================================================================================
     // From here
     switch (__this__->cIsoMsgType) {
-        case isoBillFinancial:
+        case isoVoucherFinancial:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
             }
             recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
-            if (!reciept_printBillIdTransaction(__this__, &recieptSetting)) {
+            if (!reciept_printVoucherSerialCodeTransaction(__this__, &recieptSetting)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
@@ -785,14 +867,14 @@ Again:
     }
 
     switch (__this__->cIsoMsgType) {
-        case isoBillFinancial:
+        case isoVoucherFinancial:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
             }
             recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
-            if (!reciept_printBillPayIdTransaction(__this__, &recieptSetting)) {
+            if (!reciept_printVoucherChargeCodeTransaction(__this__, &recieptSetting)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
@@ -800,6 +882,23 @@ Again:
         default:
             break;
     }
+    switch (__this__->cIsoMsgType) {
+        case isoVoucherFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
+            if (!reciept_printVoucherOperatorTransaction(__this__, &recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
     //========================================================================================
     switch (__this__->cIsoMsgType) {
         case isoGetTerminalInformation:

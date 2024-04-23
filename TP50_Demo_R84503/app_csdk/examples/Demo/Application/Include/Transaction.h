@@ -368,6 +368,7 @@ void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* co
 uint8_t* transaction_getVoucherAmount(const Transaction* const __this__) ;
 void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* const operator) ;
 uint8_t* transaction_getVoucherOperator(const Transaction* const __this__) ;
+uint8_t* transaction_getVoucherOperatorString(const Transaction* const __this__) ;
 void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode) ;
 uint8_t* transaction_getVoucherSerialCode(const Transaction* const __this__) ;
 void transaction_setVoucherChargeCode(Transaction* const __this__, const uint8_t* const chargeCode) ;

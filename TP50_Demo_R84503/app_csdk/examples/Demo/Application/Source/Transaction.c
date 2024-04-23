@@ -1310,6 +1310,19 @@ void transaction_setVoucherOperator(Transaction* const __this__, const uint8_t* 
 uint8_t* transaction_getVoucherOperator(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.operator: NULL;
 }
+uint8_t* transaction_getVoucherOperatorString(const Transaction* const __this__) {
+        uint8_t *p = transaction_getVoucherOperator(__this__);
+    if (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0) {
+        p = STRING_RESOURCE_MCI;
+    } else if (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0) {
+        p = STRING_RESOURCE_MTN;
+    } else if (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0) {
+        p = STRING_RESOURCE_RIGHTEL;
+    } else {
+        p = STRING_RESOURCE_UNKNOWN;
+    }
+    return p;
+}
 void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode) {
     if (!__this__ || !string_hasContent(serialCode) || (string_length(serialCode) > (sizeof(__this__->voucher.serialCode) - 1))) {
         return;
@@ -1317,6 +1330,7 @@ void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t
     memset(__this__->voucher.serialCode, 0, sizeof(__this__->voucher.serialCode));
     strncpy(__this__->voucher.serialCode, serialCode, STRING_GET_TOTAL_CAPACITY_CAN_BE_WRITTEN(__this__->voucher.serialCode, serialCode));
 }
+
 uint8_t* transaction_getVoucherSerialCode(const Transaction* const __this__) {
     return __this__ ? __this__->voucher.serialCode : NULL;
 }

@@ -108,6 +108,8 @@
 #define STRING_RESOURCE_ERROR_IN_UNPACKING_DATA_BAD_FORMAT systemLanguage_getString("اشکال در داده دریافت شده", "Error in received data", "Erro nos dados recebidos")
 #define STRING_RESOURCE_BILL_PAY_ID systemLanguage_getString("شناسه پرداخت:", "Bill pay id:", "ID de pagamento da conta:")
 #define STRING_RESOURCE_BILL_ID systemLanguage_getString("شناسه قبض:", "Bill id:", "ID da conta:")
+#define STRING_RESOURCE_VOUCHER_CHARGE_SERIAL systemLanguage_getString("سریال شارژ:", "Charge serial:", "Série de cobrança:")
+#define STRING_RESOURCE_VOUCHER_CHARGE_CODE systemLanguage_getString("کد شارژ:", "Charge code:", "Código de cobrança:")
 
 //========================================================================================================================================================================================================================================
 //========================================================================================================================================================================================================================================
