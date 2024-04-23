@@ -208,7 +208,7 @@
 #define STRING_RESOURCE_0_200_000_RIALS systemLanguage_getString("200.000 ریال", "200.000 Rials", "200.000 Rials")
 #define STRING_RESOURCE_0_500_000_RIALS systemLanguage_getString("500.000 ریال", "500.000 Rials", "500.000 Rials")
 #define STRING_RESOURCE_1_000_000_RIALS systemLanguage_getString("1.000.000 ریال", "1.000.000 Rials", "1.000.000 Rials")
-
+#define STRING_RESOURCE_SELECTING_AMOUNT systemLanguage_getString("انتخاب مبلغ", "Selecting Amount", "Selecionando Valor")
 #define STRING_RESOURCE_SELECTING_OPERATOR systemLanguage_getString("انتخاب اپراتور", "Selecting operator", "Selecionando operador")
 #define STRING_RESOURCE_MCI systemLanguage_getString("همراه اول", "MCI", "MCI")
 #define STRING_RESOURCE_MTN systemLanguage_getString("ایرانسل", "MTN", "MTN")

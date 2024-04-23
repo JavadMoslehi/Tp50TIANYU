@@ -1842,52 +1842,10 @@ int16_t userInterface_transaction_initForBillWithAmountAndTrack2(Transaction *th
     sRC = TY_OK;
     return sRC;
 }
-// int16_t menu_selectAmount_0_010_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     //return 1;
-//     return TY_OK;
-// }
-// int16_t menu_selectAmount_0_020_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     //return 2;
-//     return TY_OK;
-// }
-// int16_t menu_selectAmount_0_050_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     // return 3;
-//     return TY_OK;
-// }
-// int16_t menu_selectAmount_0_100_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     // return 4;
-//     return TY_OK;
-// }
-// int16_t menu_selectAmount_0_200_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     // return 5;
-//     return TY_OK;
-// }
-// int16_t menu_selectAmount_0_500_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     // return 6;
-//     return TY_OK;
-// }
-// int16_t menu_selectAmount_1_000_000_RIALS(int timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 1 TIMER_MINUTES, timeout);
-//     //return 7;
-// return TY_OK;
-// }
 
 int16_t menu_selectChargeAmount(int32_t timeout) {
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
     Menu menu[] = {
-        // MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, menu_selectAmount_0_010_000_RIALS, timeout),
-        // MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, menu_selectAmount_0_020_000_RIALS, timeout),
-        // MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, menu_selectAmount_0_050_000_RIALS, timeout),
-        // MENU_INIT(STRING_RESOURCE_0_100_000_RIALS, menu_selectAmount_0_100_000_RIALS, timeout),
-        // MENU_INIT(STRING_RESOURCE_0_200_000_RIALS, menu_selectAmount_0_200_000_RIALS, timeout),
-        // MENU_INIT(STRING_RESOURCE_0_500_000_RIALS, menu_selectAmount_0_500_000_RIALS, timeout),
-        // MENU_INIT(STRING_RESOURCE_1_000_000_RIALS, menu_selectAmount_1_000_000_RIALS, timeout),
         MENU_INIT(STRING_RESOURCE_0_010_000_RIALS, NULL, timeout),
         MENU_INIT(STRING_RESOURCE_0_020_000_RIALS, NULL, timeout),
         MENU_INIT(STRING_RESOURCE_0_050_000_RIALS, NULL, timeout),
@@ -1896,13 +1854,13 @@ int16_t menu_selectChargeAmount(int32_t timeout) {
         MENU_INIT(STRING_RESOURCE_0_500_000_RIALS, NULL, timeout),
         MENU_INIT(STRING_RESOURCE_1_000_000_RIALS, NULL, timeout),
     };
-    return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_OPERATOR, (STMenu *)&menu, ARRAY_LENGTH(menu));
+    return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_AMOUNT, (STMenu *)&menu, ARRAY_LENGTH(menu));
 }
 bool userInterface_transaction_getChargeAmount(uint8_t *outputAmount, size_t outputAmountTotalCapacity, int32_t timeout) {
     bool result = false;
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
 
-    if (!outputAmount || (((int64_t)outputAmountTotalCapacity - 1) <= TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT)) {
+    if (!outputAmount || (((int64_t)outputAmountTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT)) {
         return result;
     }
     memset(outputAmount, 0, outputAmountTotalCapacity);
@@ -1935,6 +1893,40 @@ bool userInterface_transaction_getChargeAmount(uint8_t *outputAmount, size_t out
     }
     return result;
 }
+int16_t menu_selectChargeOperator(int32_t timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+    Menu menu[] = {
+        MENU_INIT(STRING_RESOURCE_MCI, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_MTN, NULL, timeout),
+        MENU_INIT(STRING_RESOURCE_RIGHTEL, NULL, timeout),
+    };
+    return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_OPERATOR, (STMenu *)&menu, ARRAY_LENGTH(menu));
+}
+bool userInterface_transaction_getChargeOperator(uint8_t *outputOperator, size_t outputOperatorTotalCapacity, int32_t timeout) {
+    bool result = false;
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+
+    if (!outputOperator || (((int64_t)outputOperatorTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR)) {
+        return result;
+    }
+    memset(outputOperator, 0, outputOperatorTotalCapacity);
+    result = true;
+    switch (menu_selectChargeOperator(timeout)) {
+        case 0:
+            strcpy(outputOperator, TRANSACTION_OPERATOR_MCI);
+            break;
+        case 1:
+            strcpy(outputOperator, TRANSACTION_OPERATOR_MTN);
+            break;
+        case 2:
+            strcpy(outputOperator, TRANSACTION_OPERATOR_RIGHTEL);
+            break;
+        default:
+            result = false;
+            break;
+    }
+    return result;
+}
 int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     // select operator
@@ -1944,9 +1936,17 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     // geting pin 1
 
     // UIManageMenu(timeout);
+    uint8_t ammount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT+1] = { 0 };
+    if (! userInterface_transaction_getChargeAmount(ammount, ARRAY_LENGTH(ammount),timeout)) {
+        return sRC;
+    }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "amount: %s",amount);
+    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR+1] = { 0 };
+    if (!userInterface_transaction_getChargeOperator(operator,ARRAY_LENGTH(operator), timeout)) {
+        return sRC;
+    }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s",operator);
 
-    int16_t result = menu_selectChargeAmount(timeout);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %hd", result);
 
     // //====================================================================================================================
     // if ((sRC = userInterface_transaction_setBillId(thisTransaction)) != TY_OK) {

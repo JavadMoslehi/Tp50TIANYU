@@ -31,6 +31,11 @@
 #define TRANSACTION_MAXIMUM_LENGTH_OF_BILL_ID 13
 #define TRANSACTION_MAXIMUM_LENGTH_OF_BILL_PAY_ID 13
 //===============================================================================================================================================================================
+#define TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR 4
+#define TRANSACTION_OPERATOR_MCI "0091"
+#define TRANSACTION_OPERATOR_MTN "0935"
+#define TRANSACTION_OPERATOR_RIGHTEL "0921"
+//===============================================================================================================================================================================
 #define TRANSACTION_RESPONSE_CODE_00 0
 #define TRANSACTION_RESPONSE_CODE_01 1
 #define TRANSACTION_RESPONSE_CODE_03 3
