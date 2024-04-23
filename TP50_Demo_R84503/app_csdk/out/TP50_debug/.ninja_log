@@ -200,3 +200,9 @@
 1348	1754	7355761887087274	hex/mainapp_flash.img	c0312cc35b17663e
 1348	1754	7355761887087274	hex/mainapp_flash.map	c0312cc35b17663e
 1755	1921	7355761888756866	hex/mainapp_flash.pac	392392238acb7592
+9	525	7355767539431183	examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj	46e5f68dde8709c3
+2	1451	7355767548712746	examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj	c8f1ca7365781f83
+1845	2196	7355767556167428	hex/mainapp_flash.elf	c0312cc35b17663e
+1845	2196	7355767556167428	hex/mainapp_flash.img	c0312cc35b17663e
+1845	2196	7355767556167428	hex/mainapp_flash.map	c0312cc35b17663e
+2196	2387	7355767558057427	hex/mainapp_flash.pac	392392238acb7592
