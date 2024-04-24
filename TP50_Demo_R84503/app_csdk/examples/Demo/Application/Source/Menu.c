@@ -3322,3 +3322,50 @@ short UIICCardPayMenu(int timeout) {
     }  // end of first while
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "out of second while");
 }
+//=================================================================================================================================================================================================================
+Menu *menu_reset(Menu *__this__) {
+    if (__this__) {
+        __this__->title = NULL;
+        __this__->MenuCall = NULL;
+        __this__->para = 0;
+    }
+    return __this__;
+}
+
+void menu_setTitle(Menu *__this__, uint8_t *title) {
+    OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->title = title, NULL);
+}
+uint8_t *menu_getTitle(Menu *__this__) {
+    return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->title, NULL);
+}
+void menu_setMenuFunction(Menu *__this__, MenuFunction menuFunction) {
+    OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->MenuCall = menuFunction, NULL);
+}
+MenuFunction *menu_getMenuFunction(Menu *__this__) {
+    return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->MenuCall, NULL);
+}
+void menu_setMenuFunctionParameter(Menu *__this__, int32_t parameter) {
+    OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->para = parameter, NULL);
+}
+int32_t menu_getMenuFunctionParameter(Menu *__this__) {
+    return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->para, NULL);
+}
+Menu *menu_menu(Menu *__this__, uint8_t *title, MenuFunction *menuFunction, int32_t parameter) {
+    if (__this__) {
+        menu_setTitle(__this__, title);
+        menu_setMenuFunction(__this__, menuFunction);
+        menu_setMenuFunctionParameter(__this__, parameter);
+    }
+    return __this__;
+}
+//=================================================================================================================================================================================================================
+Menu *menuArray_reset(Menu __thisArray__[], size_t __thisArrayLength__) {
+    if (!__thisArray__ || ((int64_t)__thisArrayLength__ <= 0)) {
+        return OPERATOR_TERNARY_CONDITIONAL(__thisArray__, __thisArray__, NULL);
+    }
+    for (size_t i = 0; i < __thisArray__; i++) {
+        menu_reset(&__thisArray__[i]);
+    }
+    return __thisArray__;
+}
+//=================================================================================================================================================================================================================
