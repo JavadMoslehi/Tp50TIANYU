@@ -3369,41 +3369,21 @@ Menu *menuArray_reset(Menu __thisArray__[], size_t __thisArrayLength__) {
     return __thisArray__;
 }
 
-// int16_t menu_selectVoucherChargeAmount2222(uint8_t *stringArray[], size_t stringArrayLength, int32_t timeout) {
-//     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
 
-//     Menu menu[20] = {0};
-//     menuArray_reset(menu, ARRAY_LENGTH(menu));
-//     size_t menuLength = stringArrayLength;
-//     for (size_t i = 0; i < stringArrayLength; i++) {
-//         menu_menu(&menu[i], stringArray[i], NULL, timeout);
-//     }
-//     return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_AMOUNT, menu, menuLength);
-// }
 
-// Menu *menuArray_menuArray(
-//     Menu __thisMenuArray__[], size_t __thisMenuArrayLength__,
-//     uint8_t *titleStringArray[], size_t titleStringArrayLength,
-//     MenuFunction menuFunctionArray[], size_t menuFunctionArrayLength,
-//     int32_t parameterArray[], size_t parameterArrayLength) {
-//         if (
-//             (!__thisMenuArray__ || ((int64_t)__thisMenuArrayLength__ <= 0))
-//             ||
-//             (!titleStringArray || ((int64_t)   titleStringArrayLength <= 0))
-//             ||
-//             (!menuFunctionArray || ((int64_t)   menuFunctionArrayLength <= 0))
-//             ||
-//             (!parameterArray || ((int64_t) parameterArrayLength <= 0))
-//             ||
-//             (
-//                 (__thisMenuArrayLength__ < titleStringArrayLength)
-//                 ||
-//                 (__thisMenuArrayLength__  < menuFunctionArrayLength)
-//                 ||
-//                 (__thisMenuArrayLength__ < parameterArrayLength)
-//             )
-//         ) {
-//         }
-// }
+Menu *menuArray_menuArray(Menu __thisMenuArray__[], size_t __thisMenuArrayLength__, uint8_t *titleStringArray[], size_t titleStringArrayLength, MenuFunction menuFunctionArray[], size_t menuFunctionArrayLength, int32_t parameterArray[], size_t parameterArrayLength) {
+    if ((!__thisMenuArray__ || ((int64_t)__thisMenuArrayLength__ <= 0)) || (!titleStringArray || ((int64_t)titleStringArrayLength <= 0)) || (!menuFunctionArray || ((int64_t)menuFunctionArrayLength <= 0)) || (!parameterArray || ((int64_t)parameterArrayLength <= 0)) || (!OPERATOR_EQUALITY_3_ARGUMENTS(titleStringArrayLength, menuFunctionArrayLength, parameterArrayLength)) || ((__thisMenuArrayLength__ < titleStringArrayLength)
+                                                                                                                                                                                                                                                                                                                                                                                        // ||
+                                                                                                                                                                                                                                                                                                                                                                                        // (__thisMenuArrayLength__  < menuFunctionArrayLength)
+                                                                                                                                                                                                                                                                                                                                                                                        // ||
+                                                                                                                                                                                                                                                                                                                                                                                        // (__thisMenuArrayLength__ < parameterArrayLength)
+                                                                                                                                                                                                                                                                                                                                                                                        )) {
+        return OPERATOR_TERNARY_CONDITIONAL(__thisMenuArray__, __thisMenuArray__, NULL);
+    }
+    for (size_t i = 0; i < __thisMenuArrayLength__; i++) {
+        menu_menu(&__thisMenuArray__[i], titleStringArray[i], menuFunctionArray[i], parameterArray[i]);
+    }
+    return __thisMenuArray__;
+}
 
 //=================================================================================================================================================================================================================
