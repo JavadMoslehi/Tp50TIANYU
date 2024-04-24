@@ -2099,7 +2099,7 @@ bool userInterface_transaction_getVoucherChargeAmountForTest(uint8_t *outputAmou
     uint8_t *p = NULL;
     int16_t index = menu_selectVoucherChargeAmountForTest(stringArray, stringArrayLength, timeout);
     if (0 <= index && index < stringArrayLength) {
-        p = numericStringArray[ index];
+        p = numericStringArray[index];
     }
     if (string_hasContent(p)) {
         memset(outputAmount, 0, outputAmountTotalCapacity);
@@ -2174,9 +2174,95 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getVoucherAmount(thisTransaction));
     // //====================================================================================================================
 
+    // uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    // {
+    //     uint8_t *stringArray[] = {
+    //         STRING_RESOURCE_0_010_000_RIALS,
+    //         STRING_RESOURCE_0_020_000_RIALS,
+    //         STRING_RESOURCE_0_050_000_RIALS,
+    //         STRING_RESOURCE_0_100_000_RIALS,
+    //         STRING_RESOURCE_0_200_000_RIALS,
+    //         STRING_RESOURCE_0_500_000_RIALS,
+    //         STRING_RESOURCE_1_000_000_RIALS,
+    //     };
+    //     size_t stringArrayLength = ARRAY_LENGTH(stringArray);
+    //     uint8_t *numericStringArray[] = {
+    //         STRING_RESOURCE_0_010_000,
+    //         STRING_RESOURCE_0_020_000,
+    //         STRING_RESOURCE_0_050_000,
+    //         STRING_RESOURCE_0_100_000,
+    //         STRING_RESOURCE_0_200_000,
+    //         STRING_RESOURCE_0_500_000,
+    //         STRING_RESOURCE_1_000_000,
+    //     };
+    //     size_t numericStringArrayLength = ARRAY_LENGTH(numericStringArray);
+    //
+    //     if (transaction_isVoucherOperatorMci(thisTransaction)) {
+    //         uint8_t *stringArray[] = {
+    //             STRING_RESOURCE_0_050_000_RIALS,
+    //             STRING_RESOURCE_0_100_000_RIALS,
+    //             STRING_RESOURCE_0_200_000_RIALS,
+    //             STRING_RESOURCE_0_500_000_RIALS,
+    //             STRING_RESOURCE_1_000_000_RIALS,
+    //         };
+    //         uint8_t *numericStringArray[] = {
+    //             STRING_RESOURCE_0_050_000,
+    //             STRING_RESOURCE_0_100_000,
+    //             STRING_RESOURCE_0_200_000,
+    //             STRING_RESOURCE_0_500_000,
+    //             STRING_RESOURCE_1_000_000,
+    //         };
+    //         if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), stringArray, ARRAY_LENGTH(stringArray), numericStringArray, ARRAY_LENGTH(numericStringArray), timeout) || !string_hasContent(chargeAmount)) {
+    //             return sRC;
+    //         }
+    //     } else if (transaction_isVoucherOperatorMtn(thisTransaction)) {
+    //         uint8_t *stringArray[] = {
+    //             STRING_RESOURCE_0_050_000_RIALS,
+    //             STRING_RESOURCE_0_100_000_RIALS,
+    //             STRING_RESOURCE_0_200_000_RIALS,
+    //             STRING_RESOURCE_0_500_000_RIALS,
+    //             STRING_RESOURCE_1_000_000_RIALS,
+    //         };
+    //         uint8_t *numericStringArray[] = {
+    //             STRING_RESOURCE_0_050_000,
+    //             STRING_RESOURCE_0_100_000,
+    //             STRING_RESOURCE_0_200_000,
+    //             STRING_RESOURCE_0_500_000,
+    //             STRING_RESOURCE_1_000_000,
+    //         };
+    //         if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), stringArray, ARRAY_LENGTH(stringArray), numericStringArray, ARRAY_LENGTH(numericStringArray), timeout) || !string_hasContent(chargeAmount)) {
+    //             return sRC;
+    //         }
+    //     } else if (transaction_isVoucherOperatorRightel(thisTransaction)) {
+    //         uint8_t *stringArray[] = {
+    //             STRING_RESOURCE_0_050_000_RIALS,
+    //             STRING_RESOURCE_0_100_000_RIALS,
+    //             STRING_RESOURCE_0_200_000_RIALS,
+    //             STRING_RESOURCE_0_500_000_RIALS,
+    //             STRING_RESOURCE_1_000_000_RIALS,
+    //         };
+    //         uint8_t *numericStringArray[] = {
+    //             STRING_RESOURCE_0_050_000,
+    //             STRING_RESOURCE_0_100_000,
+    //             STRING_RESOURCE_0_200_000,
+    //             STRING_RESOURCE_0_500_000,
+    //             STRING_RESOURCE_1_000_000,
+    //         };
+    //         if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), stringArray, ARRAY_LENGTH(stringArray), numericStringArray, ARRAY_LENGTH(numericStringArray), timeout) || !string_hasContent(chargeAmount)) {
+    //             return sRC;
+    //         }
+    //     } else {
+    //         return sRC;
+    //     }
+    // }
+    // transaction_setVoucherAmount(thisTransaction, chargeAmount);
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getVoucherAmount(thisTransaction));
+
     uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
-    if (transaction_isVoucherOperatorMci(thisTransaction)) {
+    {
         uint8_t *stringArray[] = {
+            STRING_RESOURCE_0_010_000_RIALS,
+            STRING_RESOURCE_0_020_000_RIALS,
             STRING_RESOURCE_0_050_000_RIALS,
             STRING_RESOURCE_0_100_000_RIALS,
             STRING_RESOURCE_0_200_000_RIALS,
@@ -2184,85 +2270,50 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
             STRING_RESOURCE_1_000_000_RIALS,
         };
         uint8_t *numericStringArray[] = {
+            STRING_RESOURCE_0_010_000,
+            STRING_RESOURCE_0_020_000,
             STRING_RESOURCE_0_050_000,
             STRING_RESOURCE_0_100_000,
             STRING_RESOURCE_0_200_000,
             STRING_RESOURCE_0_500_000,
             STRING_RESOURCE_1_000_000,
         };
-        if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), stringArray, ARRAY_LENGTH(stringArray), numericStringArray, ARRAY_LENGTH(numericStringArray), timeout) || !string_hasContent(chargeAmount)) {
+        size_t fromIndex = 0;
+        if (transaction_isVoucherOperatorMci(thisTransaction)) {
+            fromIndex = 2;
+            uint8_t **mciStringArray = stringArray + fromIndex;
+            size_t mciStringArrayLength = 3;//ARRAY_LENGTH(stringArray) - fromIndex;
+            uint8_t **mciNumericStringArray = numericStringArray + fromIndex;
+            size_t mciNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
+            if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), mciStringArray, mciStringArrayLength, mciNumericStringArray, mciNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
+                return sRC;
+            }
+        } else if (transaction_isVoucherOperatorMtn(thisTransaction)) {
+            fromIndex = 3;
+            uint8_t **mtnStringArray = stringArray + fromIndex;
+            size_t mtnStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
+            uint8_t **mtnNumericStringArray = numericStringArray + fromIndex;
+            size_t mtnNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
+            if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), mtnStringArray, mtnStringArrayLength, mtnNumericStringArray, mtnNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
+                return sRC;
+            }
+        } else if (transaction_isVoucherOperatorRightel(thisTransaction)) {
+            fromIndex = 1;
+            uint8_t **rightelStringArray = stringArray + fromIndex;
+            size_t rightelStringArrayLength = 5;//ARRAY_LENGTH(stringArray) - fromIndex;
+            uint8_t **rightelNumericStringArray = numericStringArray + fromIndex;
+            size_t rightelNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
+            if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), rightelStringArray, rightelStringArrayLength, rightelNumericStringArray, rightelNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
+                return sRC;
+            }
+        } else {
             return sRC;
         }
-    } else if (transaction_isVoucherOperatorMtn(thisTransaction)) {
-        uint8_t *stringArray[] = {
-            STRING_RESOURCE_0_050_000_RIALS,
-            STRING_RESOURCE_0_100_000_RIALS,
-            STRING_RESOURCE_0_200_000_RIALS,
-        };
-        uint8_t *numericStringArray[] = {
-
-            STRING_RESOURCE_0_050_000,
-            STRING_RESOURCE_0_100_000,
-            STRING_RESOURCE_0_200_000,
-        };
-        if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), stringArray, ARRAY_LENGTH(stringArray), numericStringArray, ARRAY_LENGTH(numericStringArray), timeout) || !string_hasContent(chargeAmount)) {
-            return sRC;
-        }
-    } else if (transaction_isVoucherOperatorRightel(thisTransaction)) {
-        uint8_t *stringArray[] = {
-            STRING_RESOURCE_0_050_000_RIALS,
-            STRING_RESOURCE_0_100_000_RIALS,
-            STRING_RESOURCE_0_200_000_RIALS,
-            STRING_RESOURCE_0_500_000_RIALS,
-        };
-        uint8_t *numericStringArray[] = {
-            STRING_RESOURCE_0_050_000,
-            STRING_RESOURCE_0_100_000,
-            STRING_RESOURCE_0_200_000,
-            STRING_RESOURCE_0_500_000,
-        };
-        if (!userInterface_transaction_getVoucherChargeAmountForTest(chargeAmount, ARRAY_LENGTH(chargeAmount), stringArray, ARRAY_LENGTH(stringArray), numericStringArray, ARRAY_LENGTH(numericStringArray), timeout) || !string_hasContent(chargeAmount)) {
-            return sRC;
-        }
-    } else {
-        return sRC;
     }
     transaction_setVoucherAmount(thisTransaction, chargeAmount);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getVoucherAmount(thisTransaction));
-
-    // //====================================================================================================================
-    // if ((sRC = userInterface_transaction_setBillId(thisTransaction)) != TY_OK) {
-    //     return sRC;
-    // }
-    // if (!transaction_checkBillId(thisTransaction)) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
-    //     MessageBox(STRING_RESOURCE_INCORRECT_BILL_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
-    //     return TY_ERR;
-    // }
-    // //====================================================================================================================
-    // if ((sRC = userInterface_transaction_setBillPayId(thisTransaction)) != TY_OK) {
-    //     return sRC;
-    // }
-    // if (!transaction_checkBillPayId(thisTransaction)) {
-    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "bill chack id is false");
-    //     MessageBox(STRING_RESOURCE_INCORRECT_BILL_PAY_ID, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
-    //     return TY_ERR;
-    // }
-    // //====================================================================================================================
-    // if (!transaction_calculateBillAmountFromPayId(thisTransaction)) {
-    //     return TY_ERR;
-    // }
-    // // if ((sRC = userInterface_transaction_setAmountTransaction(thisTransaction)) != TY_OK) {
-    // //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "set amount failed");
-    // //     return sRC;
-    // // }
-    //
-    // //====================================================================================================================
-    // if (!userInterface_transaction_confirmBillAmount(thisTransaction, timeout)) {
-    //     return TY_ERR;
-    // }
-    // //====================================================================================================================
-    // DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
     //====================================================================================================================
     if (string_hasContent(track2)) {
         transaction_setTrack2(thisTransaction, track2);
