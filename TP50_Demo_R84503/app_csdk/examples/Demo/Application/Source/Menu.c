@@ -3363,7 +3363,7 @@ Menu *menuArray_reset(Menu __thisArray__[], size_t __thisArrayLength__) {
     if (!__thisArray__ || ((int64_t)__thisArrayLength__ <= 0)) {
         return OPERATOR_TERNARY_CONDITIONAL(__thisArray__, __thisArray__, NULL);
     }
-    for (size_t i = 0; i < __thisArray__; i++) {
+    for (size_t i = 0; i < __thisArrayLength__; i++) {
         menu_reset(&__thisArray__[i]);
     }
     return __thisArray__;
