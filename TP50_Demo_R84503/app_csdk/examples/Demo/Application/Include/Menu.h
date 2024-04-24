@@ -80,15 +80,15 @@ short UISetHostAddr(char *pInT, unsigned char ucBitMap, int iTimeout);
 short UIManageMenu(int timeout);
 
 //=================================================================================================================================================================================================================
-Menu *menu_reset(Menu *__this__);
-void menu_setTitle(Menu *__this__, uint8_t *title);
-uint8_t *menu_getTitle(Menu *__this__);
-void menu_setMenuFunction(Menu *__this__, MenuFunction menuFunction);
-MenuFunction *menu_getMenuFunction(Menu *__this__);
-void menu_setMenuFunctionParameter(Menu *__this__, int32_t parameter);
+Menu *menu_reset(Menu *__this__) ;
+void menu_setTitle(Menu *__this__, uint8_t *title) ;
+uint8_t *menu_getTitle(Menu *__this__) ;
+void menu_setMenuFunction(Menu *__this__, MenuFunction menuFunction) ;
+MenuFunction menu_getMenuFunction(Menu *__this__) ;
+void menu_setMenuFunctionParameter(Menu *__this__, int32_t parameter) ;
 int32_t menu_getMenuFunctionParameter(Menu *__this__);
-Menu *menu_menu(Menu *__this__, uint8_t *title, MenuFunction *menuFunction, int32_t parameter);
+Menu *menu_menu(Menu *__this__, uint8_t *title, MenuFunction menuFunction, int32_t parameter) ;
 //=================================================================================================================================================================================================================
-Menu *menuArray_reset(Menu __thisArray__[], size_t __thisArrayLength__);
+Menu *menuArray_reset(Menu __thisArray__[], size_t __thisArrayLength__) ;
 //=================================================================================================================================================================================================================
 #endif /*__ONLINE_QRCODE_TRADE_H__*/

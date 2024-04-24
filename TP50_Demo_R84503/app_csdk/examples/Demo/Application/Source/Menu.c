@@ -3341,7 +3341,7 @@ uint8_t *menu_getTitle(Menu *__this__) {
 void menu_setMenuFunction(Menu *__this__, MenuFunction menuFunction) {
     OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->MenuCall = menuFunction, NULL);
 }
-MenuFunction *menu_getMenuFunction(Menu *__this__) {
+MenuFunction menu_getMenuFunction(Menu *__this__) {
     return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->MenuCall, NULL);
 }
 void menu_setMenuFunctionParameter(Menu *__this__, int32_t parameter) {
@@ -3350,7 +3350,7 @@ void menu_setMenuFunctionParameter(Menu *__this__, int32_t parameter) {
 int32_t menu_getMenuFunctionParameter(Menu *__this__) {
     return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->para, NULL);
 }
-Menu *menu_menu(Menu *__this__, uint8_t *title, MenuFunction *menuFunction, int32_t parameter) {
+Menu *menu_menu(Menu *__this__, uint8_t *title, MenuFunction menuFunction, int32_t parameter) {
     if (__this__) {
         menu_setTitle(__this__, title);
         menu_setMenuFunction(__this__, menuFunction);

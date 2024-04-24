@@ -2081,9 +2081,10 @@ int16_t menu_selectVoucherChargeAmount(uint8_t *stringArray[], size_t stringArra
     for (size_t i = 0; i < stringArrayLength; i++) {
         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "stringArray[%d]: %s", i,stringArray[i]);
         {
-            menu[i].title = stringArray[i];
-            menu[i].MenuCall = NULL;
-            menu[i].para = timeout;
+            // menu[i].title = stringArray[i];
+            // menu[i].MenuCall = NULL;
+            // menu[i].para = timeout;
+            menu_menu(&menu[i], stringArray[i], NULL, timeout);
         }
         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "menu[%d].title: %s", i,menu[i].title);
     }
