@@ -1230,6 +1230,10 @@ int16_t userInterface_console_getPayIdString(uint8_t *outputString, size_t userI
     return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_BILL_PAY_ID, owner_getName(), true, false, false, 0, '\0', iTimeout);
 }
 //====================================================================================================================================================================================
+int16_t userInterface_console_getMobileNumberString(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
+    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_MOBILE_NUMBER, owner_getName(), true, false, false, 0, '\0', iTimeout);
+}
+//====================================================================================================================================================================================
 int16_t userInterface_console_getPin1String(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
     return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_PIN_1, owner_getName(), true, true, false, 0, '\0', iTimeout);
 }
@@ -1290,6 +1294,20 @@ int16_t userInterface_getPayIdFromUser(uint8_t *thisPayIdString, int64_t thisPay
     memset(thisPayIdString, 0, thisPayIdStringTotalCapacity);
     DispMainTimeSet(true);
     if ((result = userInterface_console_getPayIdString(thisPayIdString, thisPayIdStringTotalCapacity - 1, timer_getTimeout(&userInterfaceTimer))) != TY_OK) {
+        DispMainTimeSet(false);
+        return result;
+    }
+    DispMainTimeSet(false);
+    return result;
+}
+int16_t userInterface_getMobileNumberFromUser(uint8_t *thisMobileString, int64_t thisMobileStringTotalCapacity) {
+    int16_t result = TY_ERR;
+    if (!thisMobileString || thisMobileStringTotalCapacity <= 0) {
+        return result;
+    }
+    memset(thisMobileString, 0, thisMobileStringTotalCapacity);
+    DispMainTimeSet(true);
+    if ((result = userInterface_console_getMobileNumberString(thisMobileString, thisMobileStringTotalCapacity - 1, timer_getTimeout(&userInterfaceTimer))) != TY_OK) {
         DispMainTimeSet(false);
         return result;
     }
@@ -1407,19 +1425,20 @@ int16_t userInterface_transaction_setPin1_new(Transaction *thisTransaction) {
     // // sRC = userInterface_getPin1FromUser(pin1, ARRAY_LENGTH(pin1));
     // sRC = userInterface_getPin1FromUser_new(pin1, ARRAY_LENGTH(pin1), thisTransaction->amountTransaction);
     uint8_t *amount = NULL;
-    switch (thisTransaction->cIsoMsgType) {
-        case isoPurchaseFinancial:
-        case isoBalanceInquiry:
-        case isoBillFinancial:
-            // amount = thisTransaction->amountTransaction;
-            amount = transaction_getAmountTransaction(thisTransaction);
-            break;
-        case isoVoucherFinancial:
-            amount = transaction_getVoucherAmount(thisTransaction);
-            break;
-        default:
-            break;
-    }
+    // switch (thisTransaction->cIsoMsgType) {
+    //     case isoPurchaseFinancial:
+    //     case isoBalanceInquiry:
+    //     case isoBillFinancial:
+    //         // amount = thisTransaction->amountTransaction;
+    //         amount = transaction_getAmountTransaction(thisTransaction);
+    //         break;
+    //     case isoVoucherFinancial:
+    //         amount = transaction_getVoucherAmount(thisTransaction);
+    //         break;
+    //     default:
+    //         break;
+    // }
+    amount = transaction_getAmount(thisTransaction);    
     sRC = userInterface_getPin1FromUser_new(pin1, ARRAY_LENGTH(pin1), amount);
 
     if (sRC != TY_OK || string_isEmpty(pin1)) {
