@@ -1873,7 +1873,7 @@ int16_t menu_selectChargeOperator(int32_t timeout) {
     };
     return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_OPERATOR, (STMenu *)&menu, ARRAY_LENGTH(menu));
 }
-bool userInterface_transaction_getVoucherChargeOperator(uint8_t *outputOperator, size_t outputOperatorTotalCapacity, int32_t timeout) {
+bool userInterface_transaction_getChargeOperator(uint8_t *outputOperator, size_t outputOperatorTotalCapacity, int32_t timeout) {
     bool result = false;
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
 
@@ -1898,6 +1898,8 @@ bool userInterface_transaction_getVoucherChargeOperator(uint8_t *outputOperator,
     }
     return result;
 }
+//===============================================================================================================================================================================================
+
 //=================================================================================================================================
 int16_t menu_selectVoucherChargeAmount(uint8_t *stringArray[], size_t stringArrayLength, int32_t timeout) {
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
@@ -1991,13 +1993,142 @@ int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction 
     int16_t sRC = TY_ERR;
     //====================================================================================================================
     uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
-    if (!userInterface_transaction_getVoucherChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
+    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
         return sRC;
     }
     transaction_setVoucherOperator(thisTransaction, operator);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getVoucherOperator(thisTransaction));
     //====================================================================================================================
     if (!userInterface_transaction_selectVoucherChargeAmount(thisTransaction, timeout)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        transaction_setTrack2(thisTransaction, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
+//===============================================================================================================================================================================================
+
+//=======================================================================================================================================================================================================================
+int16_t menu_selectTopupChargeAmount(uint8_t *stringArray[], size_t stringArrayLength, int32_t timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+    Menu menu[20] = {0};
+    menuArray_reset(menu, ARRAY_LENGTH(menu));
+    size_t menuLength = stringArrayLength;
+    for (size_t i = 0; i < stringArrayLength; i++) {
+        menu_menu(&menu[i], stringArray[i], NULL, timeout);
+    }
+    return UICreatSubMenu(timeout, STRING_RESOURCE_SELECTING_AMOUNT, menu, menuLength);
+}
+bool userInterface_transaction_getTopupChargeAmount(uint8_t *outputAmount, size_t outputAmountTotalCapacity, uint8_t *stringArray[], size_t stringArrayLength, uint8_t *numericStringArray[], size_t numericSringArrayLength, int32_t timeout) {
+    bool result = false;
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+    if (!outputAmount || (((int64_t)outputAmountTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return result;
+    }
+    uint8_t *p = NULL;
+    int16_t index = menu_selectTopupChargeAmount(stringArray, stringArrayLength, timeout);
+    if (0 <= index && index < stringArrayLength) {
+        p = numericStringArray[index];
+    }
+    if (string_hasContent(p)) {
+        memset(outputAmount, 0, outputAmountTotalCapacity);
+        strcpy(outputAmount, p);
+        result = true;
+    }
+    return result;
+}
+bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransaction, int32_t timeout) {
+    timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
+    bool result = false;
+    uint8_t *stringArray[] = {
+        STRING_RESOURCE_0_010_000_RIALS,
+        STRING_RESOURCE_0_020_000_RIALS,
+        STRING_RESOURCE_0_050_000_RIALS,
+        STRING_RESOURCE_0_100_000_RIALS,
+        STRING_RESOURCE_0_200_000_RIALS,
+        STRING_RESOURCE_0_500_000_RIALS,
+        STRING_RESOURCE_1_000_000_RIALS,
+    };
+    uint8_t *numericStringArray[] = {
+        STRING_RESOURCE_0_010_000,
+        STRING_RESOURCE_0_020_000,
+        STRING_RESOURCE_0_050_000,
+        STRING_RESOURCE_0_100_000,
+        STRING_RESOURCE_0_200_000,
+        STRING_RESOURCE_0_500_000,
+        STRING_RESOURCE_1_000_000,
+    };
+    size_t fromIndex = 0;
+    uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    if (transaction_isTopupOperatorMci(thisTransaction)) {
+        fromIndex = 2;
+        uint8_t **mciStringArray = stringArray + fromIndex;
+        size_t mciStringArrayLength = 3;  // ARRAY_LENGTH(stringArray) - fromIndex;
+        uint8_t **mciNumericStringArray = numericStringArray + fromIndex;
+        size_t mciNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
+        if (!userInterface_transaction_getTopupChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), mciStringArray, mciStringArrayLength, mciNumericStringArray, mciNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
+            return result;
+        }
+    } else if (transaction_isTopupOperatorMtn(thisTransaction)) {
+        fromIndex = 3;
+        uint8_t **mtnStringArray = stringArray + fromIndex;
+        size_t mtnStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
+        uint8_t **mtnNumericStringArray = numericStringArray + fromIndex;
+        size_t mtnNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
+        if (!userInterface_transaction_getTopupChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), mtnStringArray, mtnStringArrayLength, mtnNumericStringArray, mtnNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
+            return result;
+        }
+    } else if (transaction_isTopupOperatorRightel(thisTransaction)) {
+        fromIndex = 1;
+        uint8_t **rightelStringArray = stringArray + fromIndex;
+        size_t rightelStringArrayLength = 5;  // ARRAY_LENGTH(stringArray) - fromIndex;
+        uint8_t **rightelNumericStringArray = numericStringArray + fromIndex;
+        size_t rightelNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
+        if (!userInterface_transaction_getTopupChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), rightelStringArray, rightelStringArrayLength, rightelNumericStringArray, rightelNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
+            return result;
+        }
+    } else {
+        return result;
+    }
+    result = true;
+    transaction_setTopupAmount(thisTransaction, chargeAmount);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getVoucherAmount(thisTransaction));
+    return result;
+}
+
+
+//=======================================================================================================================================================================================================================
+
+
+int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
+    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
+        return sRC;
+    }
+    transaction_setTopupOperator(thisTransaction, operator);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getVoucherOperator(thisTransaction));
+    //====================================================================================================================
+    if (!userInterface_transaction_selectTopupChargeAmount(thisTransaction, timeout)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
     }
@@ -2101,6 +2232,9 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
             break;
         case isoVoucherFinancial:
             sRC = userInterface_transaction_initForVoucherWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
+            break;
+        case isoTopupFinancial:
+            sRC = userInterface_transaction_initForTopupWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         default:
             sRC = TY_ERR;

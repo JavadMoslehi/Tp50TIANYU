@@ -1279,18 +1279,18 @@ uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZero
 }
 uint8_t* transaction_getAmountWithSeparatorWithoutLeftZeroes(uint8_t* outputString, size_t outputStringTotalCapacity, const uint8_t* const amountWithLeftZeroes) {
     if (!outputString || (((int64_t)outputStringTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT) || string_isEmpty(amountWithLeftZeroes)) {
-        //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
         return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
     }
-    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithLeftZeroes: %s", amountWithLeftZeroes);
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithLeftZeroes: %s", amountWithLeftZeroes);
     uint8_t amountWithoutLeftZeroes[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     transaction_getAmountWithoutLeftZeroes(amountWithoutLeftZeroes, ARRAY_LENGTH(amountWithoutLeftZeroes), amountWithLeftZeroes);
-    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithoutLeftZeroes: %s", amountWithoutLeftZeroes);
-    uint8_t amountWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 4/*for maxinimum separators*/ + 1] = {0};
-     transaction_getAmountWithSeparator(amountWithSeparator, ARRAY_LENGTH(amountWithSeparator), amountWithoutLeftZeroes);
-    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithSeparator: %s", amountWithSeparator);
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithoutLeftZeroes: %s", amountWithoutLeftZeroes);
+    uint8_t amountWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 4 /*for maxinimum separators*/ + 1] = {0};
+    transaction_getAmountWithSeparator(amountWithSeparator, ARRAY_LENGTH(amountWithSeparator), amountWithoutLeftZeroes);
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithSeparator: %s", amountWithSeparator);
     strcpy(outputString, amountWithSeparator);
-    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "outputString: %s", outputString);
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "outputString: %s", outputString);
     return outputString;
 }
 //=======================================================================================================================================
@@ -1332,16 +1332,16 @@ uint8_t* transaction_getVoucherOperatorString(const Transaction* const __this__)
     }
     return p;
 }
-bool transaction_isVoucherOperatorMci(Transaction *__this__) {
-    uint8_t *p = transaction_getVoucherOperator(__this__);
+bool transaction_isVoucherOperatorMci(Transaction* __this__) {
+    uint8_t* p = transaction_getVoucherOperator(__this__);
     return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0));
 }
-bool transaction_isVoucherOperatorMtn(Transaction *__this__) {
-    uint8_t *p = transaction_getVoucherOperator(__this__);
+bool transaction_isVoucherOperatorMtn(Transaction* __this__) {
+    uint8_t* p = transaction_getVoucherOperator(__this__);
     return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0));
 }
-bool transaction_isVoucherOperatorRightel(Transaction *__this__) {
-    uint8_t *p = transaction_getVoucherOperator(__this__);
+bool transaction_isVoucherOperatorRightel(Transaction* __this__) {
+    uint8_t* p = transaction_getVoucherOperator(__this__);
     return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0));
 }
 void transaction_setVoucherSerialCode(Transaction* const __this__, const uint8_t* const serialCode) {
@@ -1390,18 +1390,6 @@ uint8_t* transaction_getTopupOperator(const Transaction* const __this__) {
     return __this__ ? __this__->topup.operator: NULL;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 uint8_t* transaction_getTopupOperatorString(const Transaction* const __this__) {
     uint8_t* p = transaction_getTopupOperator(__this__);
     if (string_hasContent(p)) {
@@ -1417,22 +1405,6 @@ uint8_t* transaction_getTopupOperatorString(const Transaction* const __this__) {
     }
     return p;
 }
-bool transaction_isTopupOperatorMci(Transaction *__this__) {
-    uint8_t *p = transaction_getTopupOperator(__this__);
-    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0));
-}
-bool transaction_isTopupOperatorMtn(Transaction *__this__) {
-    uint8_t *p = transaction_getTopupOperator(__this__);
-    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0));
-}
-bool transaction_isTopupOperatorRightel(Transaction *__this__) {
-    uint8_t *p = transaction_getTopupOperator(__this__);
-    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0));
-}
-
-
-
-
 
 
 void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber) {
@@ -1445,6 +1417,20 @@ void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t
 uint8_t* transaction_getTopupMobileNumber(const Transaction* const __this__) {
     return __this__ ? __this__->topup.mobileNumber : NULL;
 }
+
+bool transaction_isTopupOperatorMci(Transaction* __this__) {
+    uint8_t* p = transaction_getTopupOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MCI, p) == 0));
+}
+bool transaction_isTopupOperatorMtn(Transaction* __this__) {
+    uint8_t* p = transaction_getTopupOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_MTN, p) == 0));
+}
+bool transaction_isTopupOperatorRightel(Transaction* __this__) {
+    uint8_t* p = transaction_getTopupOperator(__this__);
+    return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0));
+}
+
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__) {
     uint8_t* p = NULL;

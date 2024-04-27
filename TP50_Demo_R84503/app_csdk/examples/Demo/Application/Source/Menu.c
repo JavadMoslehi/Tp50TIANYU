@@ -3221,6 +3221,8 @@ short UIICCardPayMenu(int timeout) {
                 } break;
                 case 0x05:
                     // sRC = UIFunTestMenu(timeout);
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoTopupFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
+
                     DisplayDisEnbleIC();
                     break;
                 case 0x06:
@@ -3368,8 +3370,6 @@ Menu *menuArray_reset(Menu __thisArray__[], size_t __thisArrayLength__) {
     }
     return __thisArray__;
 }
-
-
 
 Menu *menuArray_menuArray(Menu __thisMenuArray__[], size_t __thisMenuArrayLength__, uint8_t *titleStringArray[], size_t titleStringArrayLength, MenuFunction menuFunctionArray[], size_t menuFunctionArrayLength, int32_t parameterArray[], size_t parameterArrayLength) {
     if ((!__thisMenuArray__ || ((int64_t)__thisMenuArrayLength__ <= 0)) || (!titleStringArray || ((int64_t)titleStringArrayLength <= 0)) || (!menuFunctionArray || ((int64_t)menuFunctionArrayLength <= 0)) || (!parameterArray || ((int64_t)parameterArrayLength <= 0)) || (!OPERATOR_EQUALITY_3_ARGUMENTS(titleStringArrayLength, menuFunctionArrayLength, parameterArrayLength)) || ((__thisMenuArrayLength__ < titleStringArrayLength)

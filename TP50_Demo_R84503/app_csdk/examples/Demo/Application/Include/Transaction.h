@@ -389,6 +389,9 @@ bool transaction_isTopupOperatorMtn(Transaction* __this__);
 bool transaction_isTopupOperatorRightel(Transaction* __this__);
 void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber);
 uint8_t* transaction_getTopupMobileNumber(const Transaction* const __this__);
+bool transaction_isTopupOperatorMci(Transaction* __this__) ;
+bool transaction_isTopupOperatorMtn(Transaction* __this__) ;
+bool transaction_isTopupOperatorRightel(Transaction* __this__) ;
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__);
 //==============================================================================================================================================

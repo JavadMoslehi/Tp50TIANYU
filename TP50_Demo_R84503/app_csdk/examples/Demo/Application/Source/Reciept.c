@@ -696,13 +696,13 @@ bool reciept_showPaperHasRanOutOfAndGetApprovalByUser(int32_t timeout) {
     memset(displayBuffer, 0, sizeof(displayBuffer));
     // sprintf((char *)displayBuffer, "%s\n %s", TIP_PRN_PAPER_OUT, TIP_PRN_PAPER_ADD);
     sprintf((uint8_t *)displayBuffer, "%s\n%s", STRING_RESOURCE_PAPER_RAN_OUT_OF, STRING_RESOURCE_PUT_A_NEW_ROLL);
-    int32_t iRc = MessageBox(displayBuffer, MB_COLOR_YELLOW | MB_CENTER | MB_ICONQUESTION, timeout);
-    if (iRc == UI_INPUT_ENTER) {
+    int32_t result = MessageBox(displayBuffer, MB_COLOR_YELLOW | MB_CENTER | MB_ICONQUESTION, timeout);
+    if (result== UI_INPUT_ENTER) {
         UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
         // UITextAlign(ALIGN_M, LCD_OP_Y_S, DISP_MODE_NORMAL, TIP_PRINTING);
         UITextAlign(ALIGN_M, LCD_OP_Y_S, DISP_MODE_NORMAL, STRING_RESOURCE_PRINTING);
     }
-    return (iRc == UI_INPUT_ENTER);
+    return (result == UI_INPUT_ENTER);
 }
 bool reciept_checkPaper(int32_t timeout) {
     if ((printer_getPaperStatus() == PRINTER_PAPER_STATUS_RAN_OUT_OF_PAPER)) {
