@@ -1231,7 +1231,7 @@ int16_t userInterface_console_getPayIdString(uint8_t *outputString, size_t userI
 }
 //====================================================================================================================================================================================
 int16_t userInterface_console_getMobileNumberString(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
-    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_MOBILE_NUMBER, owner_getName(), true, false, false, 0, '\0', iTimeout);
+    return userInterface_console_getDecimalNumericString(outputString, NULL, userInputMaximumLength, STRING_RESOURCE_ENTER_MOBILE_NUMBER, owner_getName(), false, true, false, 0, '\0', iTimeout);
 }
 //====================================================================================================================================================================================
 int16_t userInterface_console_getPin1String(uint8_t *outputString, size_t userInputMaximumLength, int32_t iTimeout) {
@@ -1438,7 +1438,7 @@ int16_t userInterface_transaction_setPin1_new(Transaction *thisTransaction) {
     //     default:
     //         break;
     // }
-    amount = transaction_getAmount(thisTransaction);    
+    amount = transaction_getAmount(thisTransaction);
     sRC = userInterface_getPin1FromUser_new(pin1, ARRAY_LENGTH(pin1), amount);
 
     if (sRC != TY_OK || string_isEmpty(pin1)) {
@@ -1477,6 +1477,18 @@ int16_t userInterface_transaction_setBillPayId(Transaction *thisTransaction) {
     }
     transaction_setBillPayId(thisTransaction, billPayId);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "transaction_getBillPayId(thisTransaction): %s", transaction_getBillPayId(thisTransaction));
+    sRC = TY_OK;
+    return sRC;
+}
+int16_t userInterface_transaction_setTopupMobileNumber(Transaction *thisTransaction) {
+    uint8_t topupMobilenumber[TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_MOBILE_NUMBER + 1] = {0};
+    int16_t sRC = userInterface_getMobileNumberFromUser(topupMobilenumber, ARRAY_LENGTH(topupMobilenumber));
+    if (sRC != TY_OK || string_isEmpty(topupMobilenumber)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "sRC: %hd", sRC);
+        return sRC;
+    }
+    transaction_setTopupMobileNumber(thisTransaction, topupMobilenumber);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "transaction_getTopupMobileNumber(thisTransaction): %s", transaction_getTopupMobileNumber(thisTransaction));
     sRC = TY_OK;
     return sRC;
 }
@@ -1895,7 +1907,6 @@ int16_t menu_selectChargeOperator(int32_t timeout) {
 bool userInterface_transaction_getChargeOperator(uint8_t *outputOperator, size_t outputOperatorTotalCapacity, int32_t timeout) {
     bool result = false;
     timeout = OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, TIMER_TIMEOUT_DEFAULT, timeout);
-
     if (!outputOperator || (((int64_t)outputOperatorTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR)) {
         return result;
     }
@@ -2129,13 +2140,11 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
     }
     result = true;
     transaction_setTopupAmount(thisTransaction, chargeAmount);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getVoucherAmount(thisTransaction));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "chargeAmount: %s", transaction_getTopupAmount(thisTransaction));
     return result;
 }
 
-
 //=======================================================================================================================================================================================================================
-
 
 int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
@@ -2145,10 +2154,14 @@ int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *t
         return sRC;
     }
     transaction_setTopupOperator(thisTransaction, operator);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getVoucherOperator(thisTransaction));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getTopupOperator(thisTransaction));
     //====================================================================================================================
     if (!userInterface_transaction_selectTopupChargeAmount(thisTransaction, timeout)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    if ((sRC = userInterface_transaction_setTopupMobileNumber(thisTransaction)) != TY_OK) {
         return sRC;
     }
     //====================================================================================================================
