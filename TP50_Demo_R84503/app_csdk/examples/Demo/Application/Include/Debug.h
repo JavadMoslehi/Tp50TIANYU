@@ -69,12 +69,15 @@
 // #define DEBUG_LEVEL_ON_CRYPTO
 //#define DEBUG_LEVEL_ON_PRINTER
 //#define DEBUG_LEVEL_ON_PRINTER_FONT
-//#define DEBUG_LEVEL_ON_RECIEPT
 
-#define DEBUG_LEVEL_ON_ISO8583
-#define DEBUG_LEVEL_ON_MENU
-#define DEBUG_LEVEL_ON_USER_INTERFACE
-#define DEBUG_LEVEL_ON_KEYBOARD
+
+
+#define DEBUG_LEVEL_ON_RECIEPT
+
+// #define DEBUG_LEVEL_ON_ISO8583
+// #define DEBUG_LEVEL_ON_MENU
+// #define DEBUG_LEVEL_ON_USER_INTERFACE
+// #define DEBUG_LEVEL_ON_KEYBOARD
 
 #endif
 //=======================================================================================================================================

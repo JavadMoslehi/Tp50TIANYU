@@ -297,7 +297,7 @@ bool reciept_printField(RecieptSetting *recieptSetting, uint8_t *fieldName, uint
     size_t fieldNameLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldName, &recieptSetting->printerFont);
     size_t fieldValueLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldValue, &recieptSetting->printerFont);
     size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont(" ", &recieptSetting->printerFont);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
     //=====================================================================================================================================================================
     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     //=====================================================================================================================================================================
@@ -305,7 +305,7 @@ bool reciept_printField(RecieptSetting *recieptSetting, uint8_t *fieldName, uint
     while (fieldNameLength + fieldValueLength + spaceLength < 380) {
         strcat(buffer, " ");
         fieldNameLength += spaceLength;
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
     }
     strcat(buffer, fieldValue);
     //=====================================================================================================================================================================
@@ -411,7 +411,7 @@ bool reciept_printTimeAndTerminalId_older(const Transaction *const thisTransacti
     }
     return true;
 }
-bool reciept_printTimeAndTerminalId(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+bool reciept_printTimeAndTerminalId_1(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
     }
@@ -419,7 +419,7 @@ bool reciept_printTimeAndTerminalId(const Transaction *const thisTransaction, Re
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     strcpy(title, STRING_RESOURCE_TERMINAL_DATE);
     //=================================================================================================================================================
-    DateTime *dateTime;
+    DateTime *dateTime = NULL;
     if (systemLanguage_getLanguage() == SYSTEM_LANGUAGE_PERSIAN) {
         dateTime = &thisTransaction->solarDateTime;
     } else {
@@ -432,6 +432,24 @@ bool reciept_printTimeAndTerminalId(const Transaction *const thisTransaction, Re
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
+}
+bool reciept_printTimeAndTerminalId(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+    if (!thisTransaction || !recieptSetting) {
+        return false;
+    }
+    //=================================================================================================================================================
+    // uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    // strcpy(title, STRING_RESOURCE_TERMINAL_DATE);
+    //=================================================================================================================================================
+    uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    DateTime *dateTime = OPERATOR_TERNARY_CONDITIONAL((systemLanguage_getLanguage() == SYSTEM_LANGUAGE_PERSIAN), &thisTransaction->solarDateTime, &thisTransaction->gregorianDateTime);
+    dateTime_toStatndardFormat(dateTime, value, ARRAY_LENGTH(value));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
+    strcat(value, "\/");
+    string_hasContent(thisTransaction->terminalId) ? strcat(value, thisTransaction->terminalId) : NULL;
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
+    //=================================================================================================================================================
+    return reciept_printField(recieptSetting, STRING_RESOURCE_TERMINAL_DATE /*title*/, value);
 }
 bool reciept_printTraceAndReferenceNumber(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
@@ -613,23 +631,34 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
     //=================================================================================================================================================
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     if (thisTransaction->cIsoMsgType == isoBalanceInquiry) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
         strcpy(title, STRING_RESOURCE_BALANCE_RIALS);
     } else {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
         strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
     }
     //=================================================================================================================================================
-    // uint8_t valueWithoutSeparator[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    // uint8_t *amount = thisTransaction->amountTransaction;
-    // while (*amount == '0') amount++;
-    // strcpy(valueWithoutSeparator, *amount ? amount : "0");
-    // uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    // string_separateIndexesByCharacter(value, ARRAY_LENGTH(value), valueWithoutSeparator, 3, ',');
+    uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT+1] = {0};
+    switch (thisTransaction->cIsoMsgType) {
+        case isoBalanceInquiry:
+        case isoPurchaseFinancial:
+        case isoBillFinancial:
+            strcpy(amount, transaction_getAmount(thisTransaction));
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amount: %s", amount);
+            break;
+        case isoVoucherFinancial:
+            strcpy(amount, transaction_getVoucherAmount(thisTransaction));
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amount: %s", amount);
+        default:
+            break;
+    }
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), transaction_getAmount(thisTransaction) /*thisTransaction->amountTransaction*/);
-
+    transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), amount /*thisTransaction->amountTransaction*/);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
 }
+
 bool reciept_printWage(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
@@ -638,7 +667,6 @@ bool reciept_printWage(const Transaction *const thisTransaction, RecieptSetting 
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     strcpy(title, STRING_RESOURCE_WAGE_RIALS);
     //=================================================================================================================================================
-    Transaction t;
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     string_separateIndexesByCharacter(value, ARRAY_LENGTH(value), TRANSACTION_BALANCE_WAGE, 3, ',');
     //=================================================================================================================================================
@@ -767,8 +795,8 @@ Again:
                 return TY_ERR;
             }
             recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
-            // if (!reciept_printTimeAndTerminalId(__this__, &recieptSetting)) {
-            if (!reciept_printTimeAndTerminalId_older(__this__, &recieptSetting)) {
+            if (!reciept_printTimeAndTerminalId(__this__, &recieptSetting)) {
+                // if (!reciept_printTimeAndTerminalId_older(__this__, &recieptSetting)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
@@ -904,7 +932,9 @@ Again:
         case isoGetTerminalInformation:
         case isoGetTerminalKey:
             break;
-        default:
+        case isoBalanceInquiry:
+        case isoPurchaseFinancial:
+        case isoBillFinancial:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
@@ -916,6 +946,23 @@ Again:
                 printer_close();
                 return TY_ERR;
             }
+            break;
+
+        case isoVoucherFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
+            if (!reciept_printAmountTransaction(__this__, &recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+
+        default:
             break;
     }
     //========================================================================================

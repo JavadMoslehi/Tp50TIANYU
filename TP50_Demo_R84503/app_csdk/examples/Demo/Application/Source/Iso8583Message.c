@@ -2966,12 +2966,18 @@ int iso8583Message_pack(Iso8583Message* iso8583Message, Transaction* transaction
                 case 4: {  //<! Amount, Trans.
                     uint8_t* p;
                     switch (transaction->cIsoMsgType) {
-                        case isoPurchaseFinancial:
                         case isoBillFinancial:
+                        case isoPurchaseFinancial:
+                        case isoPurchaseVerify:
+                        case isoPurchaseReversal:
                             p = transaction->amountTransaction;
+                            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "amount: %s", p);
                             break;
                         case isoVoucherFinancial:
+                        case isoVoucherVerify:
+                        case isoVoucherReversal:
                             p = transaction_getVoucherAmount(transaction);
+                            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "amount: %s", p);
                             break;
 
                         default:

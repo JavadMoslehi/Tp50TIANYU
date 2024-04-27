@@ -134,10 +134,10 @@ uint8_t* dateTime_toStatndardFormat(DateTime* __this__, uint8_t* outputString, s
     // } else {
     //     strcpy(dateSeparatorString, "/");
     // }
-    strcpy(dateSeparatorString, "/");
+    strcpy(dateSeparatorString, "\/");
     //=============================================================================
     uint8_t timeSeparatorFromDateString[1 + 1] = {0};
-    strcpy(timeSeparatorFromDateString, "/");
+    strcpy(timeSeparatorFromDateString, "\/");
     //=============================================================================
     uint8_t timeSeparatorString[1 + 1] = {0};
     strcpy(timeSeparatorString, ":");

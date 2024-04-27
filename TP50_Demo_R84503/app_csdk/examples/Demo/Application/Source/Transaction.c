@@ -1279,12 +1279,19 @@ uint8_t* transaction_getAmountWithoutLeftZeroes(uint8_t* outputAmountWithoutZero
 }
 uint8_t* transaction_getAmountWithSeparatorWithoutLeftZeroes(uint8_t* outputString, size_t outputStringTotalCapacity, const uint8_t* const amountWithLeftZeroes) {
     if (!outputString || (((int64_t)outputStringTotalCapacity - 1) < TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT) || string_isEmpty(amountWithLeftZeroes)) {
+        //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
         return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
     }
+    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithLeftZeroes: %s", amountWithLeftZeroes);
     uint8_t amountWithoutLeftZeroes[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     transaction_getAmountWithoutLeftZeroes(amountWithoutLeftZeroes, ARRAY_LENGTH(amountWithoutLeftZeroes), amountWithLeftZeroes);
-    uint8_t amountWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
-    return transaction_getAmountWithSeparator(amountWithSeparator, ARRAY_LENGTH(amountWithSeparator), amountWithoutLeftZeroes);
+    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithoutLeftZeroes: %s", amountWithoutLeftZeroes);
+    uint8_t amountWithSeparator[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 4/*for maxinimum separators*/ + 1] = {0};
+     transaction_getAmountWithSeparator(amountWithSeparator, ARRAY_LENGTH(amountWithSeparator), amountWithoutLeftZeroes);
+    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithSeparator: %s", amountWithSeparator);
+    strcpy(outputString, amountWithSeparator);
+    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "outputString: %s", outputString);
+    return outputString;
 }
 //=======================================================================================================================================
 void transaction_setVoucherAmount(Transaction* const __this__, const uint8_t* const amount) {
