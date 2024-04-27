@@ -3138,6 +3138,12 @@ int iso8583Message_pack(Iso8583Message* iso8583Message, Transaction* transaction
                             p = transaction_getVoucherAmount(transaction);
                             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "amount: %s", p);
                             break;
+                                                    case isoTopupFinancial:
+                        case isoTopupVerify:
+                        case isoTopupReversal:
+                            p = transaction_getTopupAmount(transaction);
+                            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "amount: %s", p);
+                            break;
 
                         default:
                             break;

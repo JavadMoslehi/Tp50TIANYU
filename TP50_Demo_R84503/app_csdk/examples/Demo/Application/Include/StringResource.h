@@ -70,6 +70,7 @@
 #define STRING_RESOURCE_CARD systemLanguage_getString("کارت:", "Card:", "cartão:")
 #define STRING_RESOURCE_TERMINAL_DATE systemLanguage_getString("پایانه/زمان:", "TerminalId/Time:", "TerminalId/Hora:")
 #define STRING_RESOURCE_DATE_TERMINAL systemLanguage_getString("زمان/پایانه:", "Time/TerminalId:", "Hora/TerminalId:")
+#define STRING_RESOURCE_TERMINAL systemLanguage_getString("پایانه:", "TerminalId:", "TerminalId:")
 #define STRING_RESOURCE_TRACE_REFERENCE systemLanguage_getString("پیگیری/مرجع:", "Trace/Refrence:", "de rastreamento/de referência:")
 #define STRING_RESOURCE_BALANCE_RIALS systemLanguage_getString("موجودی (ریال):", "Balance(Rials):", "Equilíbrio(Riais):")
 #define STRING_RESOURCE_AMOUNT_RIALS systemLanguage_getString("مبلغ (ریال):", "Amount(Rials):", "Quantia(Riais):")

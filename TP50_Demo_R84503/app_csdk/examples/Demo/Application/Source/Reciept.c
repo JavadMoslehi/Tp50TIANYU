@@ -296,14 +296,15 @@ bool reciept_printField(RecieptSetting *recieptSetting, uint8_t *fieldName, uint
     // size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont(" ", &printerFont);
     size_t fieldNameLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldName, &recieptSetting->printerFont);
     size_t fieldValueLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldValue, &recieptSetting->printerFont);
-    size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont(" ", &recieptSetting->printerFont);
-    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
+    size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont("\x20", &recieptSetting->printerFont);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
     //=====================================================================================================================================================================
     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     //=====================================================================================================================================================================
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "(fieldNameLength + fieldValueLength + spaceLength): %d", (fieldNameLength + fieldValueLength + spaceLength));
     strcpy(buffer, fieldName);
     while (fieldNameLength + fieldValueLength + spaceLength < 380) {
-        strcat(buffer, " ");
+        strcat(buffer, "\x20");
         fieldNameLength += spaceLength;
         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
     }
@@ -438,18 +439,18 @@ bool reciept_printTimeAndTerminalId(const Transaction *const thisTransaction, Re
         return false;
     }
     //=================================================================================================================================================
-    // uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    // strcpy(title, STRING_RESOURCE_TERMINAL_DATE);
+    uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(title, STRING_RESOURCE_TERMINAL /*STRING_RESOURCE_TERMINAL_DATE*/);
     //=================================================================================================================================================
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     DateTime *dateTime = OPERATOR_TERNARY_CONDITIONAL((systemLanguage_getLanguage() == SYSTEM_LANGUAGE_PERSIAN), &thisTransaction->solarDateTime, &thisTransaction->gregorianDateTime);
     dateTime_toStatndardFormat(dateTime, value, ARRAY_LENGTH(value));
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
-    strcat(value, "\/");
+    strcat(value, "-");  // strcat(value, "/");
     string_hasContent(thisTransaction->terminalId) ? strcat(value, thisTransaction->terminalId) : NULL;
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
     //=================================================================================================================================================
-    return reciept_printField(recieptSetting, STRING_RESOURCE_TERMINAL_DATE /*title*/, value);
+    return reciept_printField(recieptSetting, STRING_RESOURCE_TERMINAL /*STRING_RESOURCE_TERMINAL_DATE*/ /*title*/, value);
 }
 bool reciept_printTraceAndReferenceNumber(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
@@ -638,7 +639,7 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
         strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
     }
     //=================================================================================================================================================
-    uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT+1] = {0};
+    uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     switch (thisTransaction->cIsoMsgType) {
         case isoBalanceInquiry:
         case isoPurchaseFinancial:
@@ -697,7 +698,7 @@ bool reciept_showPaperHasRanOutOfAndGetApprovalByUser(int32_t timeout) {
     // sprintf((char *)displayBuffer, "%s\n %s", TIP_PRN_PAPER_OUT, TIP_PRN_PAPER_ADD);
     sprintf((uint8_t *)displayBuffer, "%s\n%s", STRING_RESOURCE_PAPER_RAN_OUT_OF, STRING_RESOURCE_PUT_A_NEW_ROLL);
     int32_t result = MessageBox(displayBuffer, MB_COLOR_YELLOW | MB_CENTER | MB_ICONQUESTION, timeout);
-    if (result== UI_INPUT_ENTER) {
+    if (result == UI_INPUT_ENTER) {
         UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
         // UITextAlign(ALIGN_M, LCD_OP_Y_S, DISP_MODE_NORMAL, TIP_PRINTING);
         UITextAlign(ALIGN_M, LCD_OP_Y_S, DISP_MODE_NORMAL, STRING_RESOURCE_PRINTING);

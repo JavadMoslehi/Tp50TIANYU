@@ -726,9 +726,11 @@ bool transaction_isOk(Transaction* __this__) {
                 // case 5:
                 case 91:
                 case -1:
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = false;
                     break;
                 default:
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = true;
                     break;
             }
@@ -736,9 +738,11 @@ bool transaction_isOk(Transaction* __this__) {
         case false: {
             switch (__this__->responseCode) {
                 case 0:
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = true;
                     break;
                 default:
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = false;
                     break;
             }
@@ -760,6 +764,7 @@ bool transaction_shouldBeReversed(Transaction* __this__) {
     //============================================================================================================================
     switch (transaction_isFinancial(__this__)) {
         case true:
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "")
             break;
         case false:
             return false;
