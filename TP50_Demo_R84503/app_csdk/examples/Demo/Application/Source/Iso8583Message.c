@@ -46,7 +46,8 @@
 #define _LEN_FIELD56 29
 #define _LEN_FIELD44 2
 #define _LEN_ans_999 999
-#define _LEN_FIELD48 999
+#define _LEN_FIELD48 _LEN_ans_999
+#define _LEN_FIELD62 _LEN_ans_999
 //==================================================================================================
 
 // TransactionUniqueData thisSendingTransactionUniqueData;
@@ -1083,8 +1084,8 @@ static int reqTpdu(Iso8583Message* thisIso8583Message) {
 }
 static int reqMsgTypId(Iso8583Message* thisIso8583Message) {
     if (!thisIso8583Message) return -1;
-    int ret;
-    unsigned char msgTypId[_LEN_MSG_TYPE + 1];
+    int32_t ret;
+    uint8_t msgTypId[_LEN_MSG_TYPE + 1];
 
     memset(msgTypId, 0, _LEN_MSG_TYPE + 1);
     // BUGGY
@@ -1292,7 +1293,7 @@ static int reqCurrentTime(Iso8583Message* thisIso8583Message, const Transaction*
     };
     uint8_t time[size + 1] = {0};
     memset(time, 0, sizeof(time));
-    int ret = hex2bin(time, dateTime + 4, size);
+    int32_t ret = hex2bin(time, dateTime + 4, size);
     if (ret < 0) return -1;
     ret = iso8583Message_append(thisIso8583Message, time, size);
     if (ret < 0) return -1;
@@ -1313,7 +1314,7 @@ static int reqCurrentDate(Iso8583Message* thisIso8583Message, const Transaction*
     DateTime dt;
     memset(&dt, 0, sizeof(dt));
     memcpy(&dt, &transaction->gregorianDateTime, sizeof(dt));
-    char dateTime[_LEN_DATETIME + 1] = {0};
+    uint8_t dateTime[_LEN_DATETIME + 1] = {0};
     memset(dateTime, 0, sizeof(dateTime));
     sprintf(dateTime, "%02d%02d%02d%02d%02d", (int)dt.month, (int)dt.day, (int)dt.hour, (int)dt.minute, (int)dt.second);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "dateTime: %s", dateTime);
@@ -1324,7 +1325,7 @@ static int reqCurrentDate(Iso8583Message* thisIso8583Message, const Transaction*
                1  // one byte for day
     };
     uint8_t date[size + 1] = {0};
-    int ret = hex2bin(date, dateTime, size);
+    int32_t ret = hex2bin(date, dateTime, size);
     if (ret < 0) return -1;
     ret = iso8583Message_append(thisIso8583Message, date, size);
     if (ret < 0) return -1;
@@ -1575,7 +1576,7 @@ static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* cons
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2Ascii: %s", track2Ascii);
     uint8_t track2Binary[_LEN_TRACK2] = {0};
     memset(track2Binary, 0, sizeof(track2Binary));
-    int track2BinaryLength = hex2bin(track2Binary, track2Ascii, track2AsciiLength / 2 + track2AsciiLength % 2);
+    int32_t track2BinaryLength = hex2bin(track2Binary, track2Ascii, track2AsciiLength / 2 + track2AsciiLength % 2);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "track2BinaryLength: %d", track2BinaryLength);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "((track2AsciiLength / 2) + (track2AsciiLength mod 2)): %d", (track2AsciiLength / 2 + track2AsciiLength % 2));
     if (track2BinaryLength < 0) return -1;
@@ -1597,8 +1598,7 @@ static int reqTrack2(Iso8583Message* thisIso8583Message, const Transaction* cons
 }
 static int reqRetRefNum(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
     if (!thisIso8583Message || !transaction || string_isEmpty(transaction->referenceNumber)) return -1;
-
-    char rrn[_LEN_RRN + 1];
+    uint8_t rrn[_LEN_RRN + 1];
     memset(rrn, 0, sizeof(rrn));
     strcpy(rrn, transaction->referenceNumber);
 
@@ -1613,9 +1613,8 @@ static int reqRetRefNum(Iso8583Message* thisIso8583Message, const Transaction* c
     return (ret >= 0) ? 0 : -1;
 }
 static int reqAutIdRes(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
-    if (!thisIso8583Message) return -1;
-    if (!transaction) return -1;
-    char authorizationIdentificationResponse[_LEN_AUTHID_RES + 1] = {0};
+    if (!thisIso8583Message || !transaction) return -1;
+    uint8_t authorizationIdentificationResponse[_LEN_AUTHID_RES + 1] = {0};
     strcpy(authorizationIdentificationResponse, transaction->szAutIdRes);
 
 #ifdef DEBUG_LEVEL_ON_FIELDS_OF_ISO_MESSAGE
@@ -1625,7 +1624,7 @@ static int reqAutIdRes(Iso8583Message* thisIso8583Message, const Transaction* co
     }
 #endif
 
-    int ret = iso8583Message_append(thisIso8583Message, (uint8_t*)authorizationIdentificationResponse, _LEN_AUTHID_RES);
+    int32_t ret = iso8583Message_append(thisIso8583Message, (uint8_t*)authorizationIdentificationResponse, _LEN_AUTHID_RES);
     return (ret >= 0) ? 0 : -1;
 }
 static int reqResCde(Iso8583Message* thisIso8583Message) {
@@ -1639,7 +1638,7 @@ static int reqResCde(Iso8583Message* thisIso8583Message) {
         communicationPort_usb_characterArray_sendElementAsHexaDecimal("Request authIdRes[", i, "]: ", responseCode[i], ", ");
     }
 #endif
-    int ret = iso8583Message_append(thisIso8583Message, responseCode, _LEN_RESCDE);
+    int32_t ret = iso8583Message_append(thisIso8583Message, responseCode, _LEN_RESCDE);
     return (ret >= 0) ? 0 : -1;
 }
 static int reqTerminalID(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
@@ -2209,6 +2208,126 @@ static int reqPriData48(Iso8583Message* thisIso8583Message, const Transaction* c
 
         } break;
 
+        case isoTopupFinancial: {
+            SimpleTlv ecdTlvArray[20];
+            size_t ecdTlvArrayLength = 0;
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x40, string_length("02"), "02");
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x37, string_length(transaction_getTopupMobileNumber(transaction)), transaction_getTopupMobileNumber(transaction));
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x01, string_length("00"), "00");
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x08, string_length(transaction_getTopupOperator(transaction)), transaction_getTopupOperator(transaction));
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                uint8_t applicationInformation[100] = {0};
+                {
+                    uint8_t* applicationName = "BPS";      //"TP50";
+                    uint8_t* applicationVersion = "3.18";  //"1.0.0";
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationName);
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationVersion);
+                }
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x43, string_length(applicationInformation), applicationInformation);
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6d, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                uint8_t terrminalIp[15 + 1] = {0};
+                strcpy(terrminalIp, "192.168.43.157");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x35, string_length(terrminalIp), terrminalIp);
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                uint8_t deviceInformation[100 + 1] = {0};
+                // strcpy(deviceInformation, "0039Tianyu Tp50");
+                strcpy(deviceInformation, "0021Nexgo N5");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x44, string_length(deviceInformation), deviceInformation);
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6c, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            simpleTlvArray_toString(ecdTlvArray, ecdTlvArrayLength, field48, sizeof field48);
+
+        } break;
+
+        case isoTopupVerify:
+        case isoTopupReversal: {
+            SimpleTlv ecdTlvArray[20];
+            size_t ecdTlvArrayLength = 0;
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x40, string_length("02"), "02");
+                ecdTlvArrayLength++;
+            }
+            {  // OK
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x37, string_length(transaction_getTopupMobileNumber(transaction)), transaction_getTopupMobileNumber(transaction));
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x01, string_length("00"), "00");
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t stringOfGregorianDateTime[14 + 1] = {0};
+                dateTime_toStringInFormatYyyyMmDdHhMmSs(transaction_getGregorianDateTime(transaction), stringOfGregorianDateTime, ARRAY_LENGTH(stringOfGregorianDateTime));
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "stringOfGregorianDateTime: %s", stringOfGregorianDateTime);
+                uint8_t stringOfGregorianDate[(4 + 2 + 2) + 1] = {0};
+                strncpy(stringOfGregorianDate, stringOfGregorianDateTime, (sizeof(stringOfGregorianDate) - 1));
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "stringOfGregorianDate: %s", stringOfGregorianDate);
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x24, string_length(stringOfGregorianDate), stringOfGregorianDate);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x08, string_length(transaction_getVoucherOperator(transaction)), transaction_getVoucherOperator(transaction));
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t applicationInformation[100] = {0};
+                {
+                    uint8_t* applicationName = "BPS";      //"TP50";
+                    uint8_t* applicationVersion = "3.18";  //"1.0.0";
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationName);
+                    strcpy(applicationInformation + string_length(applicationInformation), applicationVersion);
+                }
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x43, string_length(applicationInformation), applicationInformation);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6d, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t terrminalIp[15 + 1] = {0};
+                strcpy(terrminalIp, "192.168.43.157");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x35, string_length(terrminalIp), terrminalIp);
+                ecdTlvArrayLength++;
+            }
+            {
+                uint8_t deviceInformation[100 + 1] = {0};
+                // strcpy(deviceInformation, "0039Tianyu Tp50");
+                strcpy(deviceInformation, "0021Nexgo N5");
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x44, string_length(deviceInformation), deviceInformation);
+                ecdTlvArrayLength++;
+            }
+            {
+                simpleTlvArray_setTagLengthValueAtIndex(ecdTlvArray, ARRAY_LENGTH(ecdTlvArray), ecdTlvArrayLength, 0x6c, string_length("0"), "0");
+                ecdTlvArrayLength++;
+            }
+            simpleTlvArray_toString(ecdTlvArray, ecdTlvArrayLength, field48, sizeof field48);
+
+        } break;
         default:
             break;
     }
@@ -2431,7 +2550,7 @@ static int reqPriData61(Iso8583Message* thisIso8583Message, const Transaction* c
 static int reqPriData62(Iso8583Message* thisIso8583Message, const Transaction* const transaction) {
     if (!thisIso8583Message || !transaction) return -1;
 
-    uint8_t field62[_LEN_ans_999 + 1];
+    uint8_t field62[_LEN_FIELD62 + 1];
     memset(field62, 0, sizeof(field62));
 
     switch (transaction->cIsoMsgType) {
@@ -2583,6 +2702,46 @@ static int reqPriData62(Iso8583Message* thisIso8583Message, const Transaction* c
             strcpy(field62 + string_length(field62), serialNumber);
         } break;
         case isoVoucherReversal: {
+            uint8_t posCode[2 + 1] = "14";
+            strcpy(field62 + string_length(field62), posCode);
+            // uint8_t functionCode[3 + 1] = "995";
+            uint8_t functionCode[3 + 1] = {0};
+            strcpy(functionCode, "400");
+            strcpy(field62 + string_length(field62), functionCode);
+            uint8_t serialNumber[12 + 1] = {0};
+            // strcpy(serialNumber, "010959425498");
+            strcpy(serialNumber, "0N500W400929");
+            fmtPad((char*)serialNumber, -(int)(sizeof(serialNumber) - 1), '0' /*0x30*/);
+            strcpy(field62 + string_length(field62), serialNumber);
+        } break;
+
+        case isoTopupFinancial: {
+            uint8_t posCode[2 + 1] = "14";
+            strcpy(field62 + string_length(field62), posCode);
+            // uint8_t functionCode[3 + 1] = "995";
+            uint8_t functionCode[3 + 1] = {0};
+            strcpy(functionCode, "284");
+            strcpy(field62 + string_length(field62), functionCode);
+            uint8_t serialNumber[12 + 1] = {0};
+            // strcpy(serialNumber, "010959425498");
+            strcpy(serialNumber, "0N500W400929");
+            fmtPad((char*)serialNumber, -(int)(sizeof(serialNumber) - 1), '0' /*0x30*/);
+            strcpy(field62 + string_length(field62), serialNumber);
+        } break;
+        case isoTopupVerify: {
+            uint8_t posCode[2 + 1] = "14";
+            strcpy(field62 + string_length(field62), posCode);
+            // uint8_t functionCode[3 + 1] = "995";
+            uint8_t functionCode[3 + 1] = {0};
+            strcpy(functionCode, "215");
+            strcpy(field62 + string_length(field62), functionCode);
+            uint8_t serialNumber[12 + 1] = {0};
+            // strcpy(serialNumber, "010959425498");
+            strcpy(serialNumber, "0N500W400929");
+            fmtPad((char*)serialNumber, -(int)(sizeof(serialNumber) - 1), '0' /*0x30*/);
+            strcpy(field62 + string_length(field62), serialNumber);
+        } break;
+        case isoTopupReversal: {
             uint8_t posCode[2 + 1] = "14";
             strcpy(field62 + string_length(field62), posCode);
             // uint8_t functionCode[3 + 1] = "995";
