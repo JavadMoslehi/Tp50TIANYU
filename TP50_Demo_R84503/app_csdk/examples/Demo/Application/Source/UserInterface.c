@@ -2106,10 +2106,10 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
         STRING_RESOURCE_0_500_000,
         STRING_RESOURCE_1_000_000,
     };
-    size_t fromIndex = 4;
+    size_t fromIndex = 3;
     uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     if (transaction_isTopupOperatorMci(thisTransaction)) {
-        //fromIndex = 2;
+        // fromIndex = 2;
         uint8_t **mciStringArray = stringArray + fromIndex;
         size_t mciStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
         uint8_t **mciNumericStringArray = numericStringArray + fromIndex;
@@ -2118,7 +2118,7 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
             return result;
         }
     } else if (transaction_isTopupOperatorMtn(thisTransaction)) {
-        //fromIndex = 3;
+        // fromIndex = 3;
         uint8_t **mtnStringArray = stringArray + fromIndex;
         size_t mtnStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
         uint8_t **mtnNumericStringArray = numericStringArray + fromIndex;
@@ -2127,7 +2127,7 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
             return result;
         }
     } else if (transaction_isTopupOperatorRightel(thisTransaction)) {
-        //fromIndex = 1;
+        // fromIndex = 1;
         uint8_t **rightelStringArray = stringArray + fromIndex;
         size_t rightelStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
         uint8_t **rightelNumericStringArray = numericStringArray + fromIndex;
@@ -2185,6 +2185,74 @@ int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *t
     return sRC;
 }
 //====================================================================================================================================================================================
+
+int16_t userInterface_transaction_initForThe10LastTransactionsWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
+    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
+        return sRC;
+    }
+    transaction_setTopupOperator(thisTransaction, operator);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getTopupOperator(thisTransaction));
+    //====================================================================================================================
+    if (!userInterface_transaction_selectTopupChargeAmount(thisTransaction, timeout)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    if ((sRC = userInterface_transaction_setTopupMobileNumber(thisTransaction)) != TY_OK) {
+        return sRC;
+    }
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        transaction_setTrack2(thisTransaction, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
+//====================================================================================================================================================================================
+
+int16_t userInterface_transaction_initForPinConfirmationWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
+    int16_t sRC = TY_ERR;
+    //====================================================================================================================
+    DeviceSleepEnDisableSet(false);
+    //====================================================================================================================
+    if (string_hasContent(track2)) {
+        strcpy(thisTransaction->track2, track2);
+        eventManagement_magneticCard_resetTrack2();
+    } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
+    if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+        return sRC;
+    }
+    //====================================================================================================================
+    sRC = TY_OK;
+    return sRC;
+}
+//====================================================================================================================================================================================
+
 int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, unsigned long ulOpCode) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
@@ -2269,8 +2337,10 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
             sRC = userInterface_transaction_initForTopupWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoThe10LastTransactions:
+            sRC = userInterface_transaction_initForThe10LastTransactionsWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         case isoPinConfirmation:
+            sRC = userInterface_transaction_initForPinConfirmationWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
             break;
         default:
             sRC = TY_ERR;

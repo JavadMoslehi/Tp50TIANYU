@@ -560,12 +560,12 @@ bool reciept_printTopupOperator(const Transaction *const thisTransaction, Reciep
         return false;
     }
     //=================================================================================================================================================
-    if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+    if (thisTransaction->cIsoMsgType != isoTopupFinancial) {
         return false;
     }
     //=================================================================================================================================================
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    strcpy(title, STRING_RESOURCE_NORMAL_CHARGE);
+    strcpy(title, STRING_RESOURCE_DIRECT_CHARGE);
     //=================================================================================================================================================
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     strcpy(value, transaction_getTopupOperatorString(thisTransaction));
@@ -577,12 +577,12 @@ bool reciept_printTopupMobileNumber(const Transaction *const thisTransaction, Re
         return false;
     }
     //=================================================================================================================================================
-    if (thisTransaction->cIsoMsgType != isoVoucherFinancial) {
+    if (thisTransaction->cIsoMsgType != isoTopupFinancial) {
         return false;
     }
     //=================================================================================================================================================
     uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    strcpy(title, STRING_RESOURCE_NORMAL_CHARGE);
+    strcpy(title, STRING_RESOURCE_DIRECT_CHARGE);
     //=================================================================================================================================================
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     strcpy(value, transaction_getTopupMobileNumber(thisTransaction));
@@ -972,7 +972,7 @@ Again:
     //========================================================================================
     // For topup
     switch (__this__->cIsoMsgType) {
-        case isoVoucherFinancial:
+        case isoTopupFinancial:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
@@ -989,7 +989,7 @@ Again:
     }
 
     switch (__this__->cIsoMsgType) {
-        case isoVoucherFinancial:
+        case isoTopupFinancial:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
