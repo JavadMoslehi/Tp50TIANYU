@@ -328,7 +328,16 @@ Transaction* const transaction_init(Transaction* const __this__, int8_t transact
     __this__->bIsReversal = false;
     strcpy(__this__->balance, "000000000000");
     //-----------------------------------------------------------------------------------------------------------------------
+    switch (__this__->cIsoMsgType)    {
+    case isoGetTerminalInformation:
+    __this__->traceNumber =1;
+        break;
+    
+    default:
     __this__->traceNumber = terminalConfig_transactionSetting_getCurrentTraceNumber() + 1;
+        break;
+    }
+    
     terminalConfig_transactionSetting_setCurrentTraceNumber(__this__->traceNumber);
     terminalConfig_save();
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "__this__->traceNumber: %d\n", __this__->traceNumber);
