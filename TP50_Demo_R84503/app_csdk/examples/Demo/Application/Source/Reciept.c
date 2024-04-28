@@ -144,6 +144,12 @@ uint8_t *reciept_getTransactionTitle(const Transaction *const thisTransaction) {
         case isoTopupFinancial:
             title = title = STRING_RESOURCE_DIRECT_CHARGE;
             break;
+        case isoThe10LastTransactions:
+            title = STRING_RESOURCE_THE_LAST_TEN_TRANSACTIONS;
+            break;
+        case isoPinConfirmation:
+            title = title = STRING_RESOURCE_PIN_CONFIRMATION;
+            break;
         default:
             break;
     }
@@ -673,7 +679,7 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
         strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
     }
     //=================================================================================================================================================
-    //uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+    // uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     // switch (thisTransaction->cIsoMsgType) {
     //     case isoBalanceInquiry:
     //     case isoPurchaseFinancial:
