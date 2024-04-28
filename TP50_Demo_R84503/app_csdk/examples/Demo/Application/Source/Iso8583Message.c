@@ -4086,6 +4086,46 @@ static void parseField48ResponseToGetKeys_1(uint8_t* hexString) {
 
 static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outputTransaction) {
     switch (m_trn) {
+        case isoGetTerminalInformation: {
+            //=================================================================================
+            uint8_t* inputHexStringTag[] = {"59", "62", "63"};
+            //=================================================================================
+            // uint8_t* hexString = "3435343644394638304433443235424638463037463243433046373532454339333743412C4B43563A2031464331453939353045343239314336384644344337313133384231323130383436343637393436373037334130413038314442383138433031314342304238393545332C4B43563A2041393936463932394631453333323930343142454535354632313735323331303437343630453435454132373130394546353742324533423045394633334130453834442C4B43563A20303034444535303346353544314431383437353142323245363130383332334500173134393936304E35303030374135323731";
+            SimpleTlv thisEcdTlvArray[3] = {0};
+            size_t thisEcdTlvArrayTotalCapacity = ARRAY_LENGTH(thisEcdTlvArray);
+            //================================================================================================================================
+            size_t thisEcdTlvArrayLength = simpleTlvArray_parseAsciiStringOfSimpleTlvByTagHexStringArray(thisEcdTlvArray, ARRAY_LENGTH(thisEcdTlvArray), hexString, inputHexStringTag, ARRAY_LENGTH(inputHexStringTag));
+            //================================================================================================================================
+            int64_t foundIndex;
+
+            // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_security_getTestKey(): %s", terminalConfig_security_getTestKey());
+            for (size_t i = 0; i < thisEcdTlvArrayLength; i++) {
+                if ((foundIndex = simpleTlvArray_findSimpleTlvByTagHexString(thisEcdTlvArray, thisEcdTlvArrayLength, inputHexStringTag[i])) >= 0) {
+                    uint8_t valueHexString[SIMPLE_TLV_MAXIMUM_LENGTH_OF_VALUE + 1];
+                    simpleTlv_getValue(&thisEcdTlvArray[foundIndex], valueHexString, ARRAY_LENGTH(valueHexString));
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "valueHexString: %s", valueHexString);
+                    if (strcmp(inputHexStringTag[i], "59") == 0) {
+                        uint8_t temporary[32 + 1] = {0};
+                        strncpy(temporary, valueHexString, sizeof(temporary) - 1);
+                                MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    }
+                    if (strcmp(inputHexStringTag[i], "62") == 0) {
+                        uint8_t temporary[32 + 1] = {0};
+                        strncpy(temporary, valueHexString, sizeof(temporary) - 1);
+MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    }
+                    if (strcmp(inputHexStringTag[i], "63") == 0) {
+                        uint8_t temporary[32 + 1] = {0};
+                        strncpy(temporary, valueHexString, sizeof(temporary) - 1);
+                        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        
+                    }
+                }
+            }
+            terminalConfig_save();
+
+        } break;
+
         case isoGetTerminalKey: {
             //=================================================================================
             uint8_t* inputHexStringTag[] = {"45", "46", "47"};
