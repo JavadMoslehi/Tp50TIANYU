@@ -144,6 +144,22 @@ bool fileManagement_readObjectFromFileByName(const char* const fileName, void* o
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "resultOfReading: %s", string_boolalpha(resultOfReading));
     return resultOfReading;
 }
+
+// bool fileManagement_readCurrentObjectFromFileByName(FileManagement* const __this__, void* outputObject, size_t outputObjectLength) {
+//     bool resultOfReading = false;
+//     if (__this__) {
+//         fileManagement_isSeekInFile
+//         if (fileManagement_seekInFile(__this__,fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, outputObjectLength), FILE_SEEK_FROM_CURRENT)) {
+//             if (fileManagement_readObjectFromFile(fileManagement, outputObject, outputObjectLength) == outputObjectLength) {
+//                 resultOfReading = true;
+//             }
+//             fileManagement_closeFile(fileManagement);
+//         }
+//     }
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "resultOfReading: %s", string_boolalpha(resultOfReading));
+//     return resultOfReading;
+// }
+
 int32_t fileManagement_writeObjectIntoFile(FileManagement* const thisFileManagement, void* inputObject, size_t inputObjectLength) {
     if (!thisFileManagement) {
         return -1;
@@ -305,7 +321,7 @@ bool fileManagement_isOpenedFile(FileManagement* thisFileManagement) {
 
 //===========================================================================================
 TODO(must be tested correctly)
-int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t*fileName, void* inputObject, size_t inputObjectLength) {
+int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* inputObject, size_t inputObjectLength) {
     FileManagement* fileManagement = (FileManagement*)NULL;
     fileManagement = fileManagement_openFile((char*)fileName);
     if (!fileManagement) {

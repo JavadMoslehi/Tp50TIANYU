@@ -3117,7 +3117,8 @@ short UIICCardPayMenu(int timeout) {
         STRING_RESOURCE_NORMAL_CHARGE,
         STRING_RESOURCE_DIRECT_CHARGE,
         STRING_RESOURCE_THE_LAST_TEN_TRANSACTIONS,
-        STRING_RESOURCE_PURCHASE_WITH_ID,
+        // STRING_RESOURCE_PURCHASE_WITH_ID,
+        STRING_RESOURCE_PIN_CONFIRMATION,
         STRING_RESOURCE_MORE,
     };
     uint8_t totalLines = (uint8_t)ARRAY_LENGTH(menuTitles);
@@ -3222,14 +3223,15 @@ short UIICCardPayMenu(int timeout) {
                 case 0x05:
                     // sRC = UIFunTestMenu(timeout);
                     sRC = userInterface_transaction_doWithAmountAndTrack2(isoTopupFinancial, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
-
                     DisplayDisEnbleIC();
                     break;
                 case 0x06:
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoThe10LastTransactions, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
                     // sRC = UIManageMenu(timeout);
                     break;
                 case 0x07:
-                    UIDeviceSetMenu(timeout);
+                    sRC = userInterface_transaction_doWithAmountAndTrack2(isoPinConfirmation, timeout, TT_CONSUMPTION, NULL, eventManagement_magneticCard_getTrack2());
+                    // UIDeviceSetMenu(timeout);
                     break;
                 case 0x08:
                     UIMoreMenu(timeout);

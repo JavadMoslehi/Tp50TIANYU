@@ -1016,6 +1016,7 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
             //      merchant_AddTrans2Shift(transaction);
             //  }
             result = true;
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "result: %s", string_boolalpha(result));
         }
 
         // TODO(must be implemented correctly)
@@ -1030,3 +1031,21 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "result: %s", string_boolalpha(result));
     return result;
 }
+
+
+// size_t terminalConfig_readAllTransactionsByTerminalId(Transaction outputArray[], size_t outputArrayTotalCapacity,uint8_t *terminalId) {
+//     size_t outputArrayRealLength = 0;
+//     //=================================================================================================================================
+//     const uint8_t* fileName = terminalConfig_getAllTransactionsFileName(terminalId);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "fileName: %s", fileName);
+//     if (string_isEmpty(fileName)) {
+//         return outputArrayRealLength;
+//     }
+//     //=================================================================================================================================
+//     fileManagement_readObjectFromFileByName()
+
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "outputArrayRealLength: %ull", outputArrayRealLength);
+//     return outputArrayRealLength;
+// }
+
+

@@ -40,6 +40,7 @@
 #define STRING_RESOURCE_DIRECT_CHARGE systemLanguage_getString("شارژ مستقیم", "Direct charge", "Carga direta")
 #define STRING_RESOURCE_THE_LAST_TEN_TRANSACTIONS systemLanguage_getString("ده تراکنش", "10 Trans", "10 Trans")
 #define STRING_RESOURCE_PURCHASE_WITH_ID systemLanguage_getString("خرید با شناسه", "Purchase Id", "Comprar Id")
+#define STRING_RESOURCE_PIN_CONFIRMATION systemLanguage_getString("تائید رمز", "Pin Confirmation", "Confirmação de PIN")
 #define STRING_RESOURCE_MORE systemLanguage_getString("بیشتر", "More", "Mais")
 #define STRING_RESOURCE_SUPPORT systemLanguage_getString("پشتیبان", "Support", "Apoiar")
 #define STRING_RESOURCE_SETTING systemLanguage_getString("تنظیمات", "Setting", "Contexto")

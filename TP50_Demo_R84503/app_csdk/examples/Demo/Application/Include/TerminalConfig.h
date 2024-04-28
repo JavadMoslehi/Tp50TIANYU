@@ -190,6 +190,7 @@ const uint8_t* const terminalConfig_security_getPasswordMerchant();
 void terminalConfig_transactionSetting_setCurrentTraceNumber(int32_t traceNumber);
 int32_t terminalConfig_transactionSetting_getCurrentTraceNumber();
 void terminalConfig_transactionSetting_resetCurrentTraceNumber() ;
+
 //===================================================================================================================================
 void terminalConfig_netSetting_setConnectionType(int8_t connectionType);
 int8_t terminalConfig_netSetting_getConnectionType();

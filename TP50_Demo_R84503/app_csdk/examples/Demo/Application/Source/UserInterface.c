@@ -2106,19 +2106,19 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
         STRING_RESOURCE_0_500_000,
         STRING_RESOURCE_1_000_000,
     };
-    size_t fromIndex = 0;
+    size_t fromIndex = 4;
     uint8_t chargeAmount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     if (transaction_isTopupOperatorMci(thisTransaction)) {
-        fromIndex = 2;
+        //fromIndex = 2;
         uint8_t **mciStringArray = stringArray + fromIndex;
-        size_t mciStringArrayLength = 3;  // ARRAY_LENGTH(stringArray) - fromIndex;
+        size_t mciStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
         uint8_t **mciNumericStringArray = numericStringArray + fromIndex;
         size_t mciNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
         if (!userInterface_transaction_getTopupChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), mciStringArray, mciStringArrayLength, mciNumericStringArray, mciNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
             return result;
         }
     } else if (transaction_isTopupOperatorMtn(thisTransaction)) {
-        fromIndex = 3;
+        //fromIndex = 3;
         uint8_t **mtnStringArray = stringArray + fromIndex;
         size_t mtnStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
         uint8_t **mtnNumericStringArray = numericStringArray + fromIndex;
@@ -2127,9 +2127,9 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
             return result;
         }
     } else if (transaction_isTopupOperatorRightel(thisTransaction)) {
-        fromIndex = 1;
+        //fromIndex = 1;
         uint8_t **rightelStringArray = stringArray + fromIndex;
-        size_t rightelStringArrayLength = 5;  // ARRAY_LENGTH(stringArray) - fromIndex;
+        size_t rightelStringArrayLength = ARRAY_LENGTH(stringArray) - fromIndex;
         uint8_t **rightelNumericStringArray = numericStringArray + fromIndex;
         size_t rightelNumericStringArrayLength = ARRAY_LENGTH(numericStringArray) - fromIndex;
         if (!userInterface_transaction_getTopupChargeAmount(chargeAmount, ARRAY_LENGTH(chargeAmount), rightelStringArray, rightelStringArrayLength, rightelNumericStringArray, rightelNumericStringArrayLength, timeout) || !string_hasContent(chargeAmount)) {
@@ -2267,6 +2267,10 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
             break;
         case isoTopupFinancial:
             sRC = userInterface_transaction_initForTopupWithAmountAndTrack2(&transaction, transactionType, timeout, ulOpCode, amount, track2);
+            break;
+        case isoThe10LastTransactions:
+            break;
+        case isoPinConfirmation:
             break;
         default:
             sRC = TY_ERR;
