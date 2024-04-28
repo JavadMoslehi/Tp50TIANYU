@@ -2187,28 +2187,12 @@ int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *t
 //====================================================================================================================================================================================
 
 int16_t userInterface_transaction_initForThe10LastTransactionsWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
-    int16_t sRC = TY_ERR;
-    //====================================================================================================================
-    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
-    if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
-        return sRC;
-    }
-    transaction_setTopupOperator(thisTransaction, operator);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "operator: %s", transaction_getTopupOperator(thisTransaction));
-    //====================================================================================================================
-    if (!userInterface_transaction_selectTopupChargeAmount(thisTransaction, timeout)) {
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
-        return sRC;
-    }
-    //====================================================================================================================
-    if ((sRC = userInterface_transaction_setTopupMobileNumber(thisTransaction)) != TY_OK) {
-        return sRC;
-    }
+  int16_t sRC = TY_ERR;
     //====================================================================================================================
     DeviceSleepEnDisableSet(false);
     //====================================================================================================================
     if (string_hasContent(track2)) {
-        transaction_setTrack2(thisTransaction, track2);
+        strcpy(thisTransaction->track2, track2);
         eventManagement_magneticCard_resetTrack2();
     } else if ((sRC = userInterface_transaction_setCardData(thisTransaction)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
@@ -2216,6 +2200,9 @@ int16_t userInterface_transaction_initForThe10LastTransactionsWithAmountAndTrack
     }
     //====================================================================================================================
     // if ((sRC = userInterface_transaction_setPin1(thisTransaction)) != TY_OK) {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
+    //     return sRC;
+    // }
     if ((sRC = userInterface_transaction_setPin1_new(thisTransaction)) != TY_OK) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "");
         return sRC;
