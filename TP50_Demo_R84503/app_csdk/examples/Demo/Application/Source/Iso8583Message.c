@@ -4112,7 +4112,7 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outpu
                     if (strcmp(inputHexStringTag[i], "62") == 0) {
                         uint8_t temporary[32 + 1] = {0};
                         strncpy(temporary, valueHexString, sizeof(temporary) - 1);
-MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
                     }
                     if (strcmp(inputHexStringTag[i], "63") == 0) {
                         uint8_t temporary[32 + 1] = {0};
