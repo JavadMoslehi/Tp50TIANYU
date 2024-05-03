@@ -659,7 +659,7 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
     uint16_t sendingBufferLength = iso8583Message_packTransactionToUint8Array(thisTransaction, sendingBuffer, ARRAY_LENGTH(sendingBuffer));
     if (sendingBufferLength == 0) {
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "error in packing data, ", "result: %hu", result);
-        MessageBox(systemLanguage_getString("عدم آماده سازی داده", "No data preparation", "Sem preparação de dados"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_NO_DATA_PREPARATION , MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_PACKING_DATA;
         return TY_ERR;
     }
@@ -669,7 +669,7 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
     result = userInterface_network_tcpLink(domainName, sizeof(domainName), port, 3, timeout);
     if (result != TY_OK) {
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "error in Tcp link establishing, ", "result: %hu", result);
-        MessageBox(systemLanguage_getString("عدم برقراری ارتباط", "Failure to communicate", "Falha na comunicação"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_FAILURE_TO_COMMUNICATE, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_NOT_ESTABLISHINING_CONNECTION;
         return TY_ERR;
     }
@@ -679,7 +679,7 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
     transaction_saveAtLastTransaction(thisTransaction);
     if (result != TY_OK) {
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "error in sending data, ", "result: %hu", result);
-        MessageBox(systemLanguage_getString("عدم ارسال داده", "Failure to send data", "Falha ao enviar dados"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_FAILURE_TO_SEND_DATA, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_SENDING_DATA;
         transaction_deleteLastTransaction();
         return TY_ERR;
@@ -697,7 +697,7 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "recievingBufferLength: %hu", recievingBufferLength);
     if (recievingBufferLength < 0) {
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, NULL, "recievingBufferLength: %hu", recievingBufferLength);
-        MessageBox(systemLanguage_getString("عدم دریافت داده", "Not receiving data", "Não recebendo dados"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_NOT_RECIEVING_DATA, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_RECEIVING_TIMEOUT;
         return TY_ERR;
     }
@@ -710,7 +710,10 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %d", result);
     if (result < 0) {
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "error in unpacking, ", "result: %hu", result);
-        MessageBox(systemLanguage_getString("اشکال در داده دریافت شده", "Error in received data", "Erro nos dados recebidos"), MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_ERROR_IN_RECIEVED_DATA, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+
+
+
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_UNPACKING_DATA_BAD_FORMAT;
         return TY_ERR;
     }
@@ -737,18 +740,20 @@ int16_t userInterface_transaction_getTerminalKey(Transaction *__this__, int64_t 
 
 int16_t userInterface_transaction_getTerminalConfig(int64_t timeout) {
     Transaction transaction;
-    if (userInterface_transaction_getTerminalInformation(&transaction, timeout) == TY_OK) {
-        MessageBox(systemLanguage_getString("پیکره بندی موفق", "Getting Config successfull", "Obtendo configuração com sucesso"), MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
+    if (userInterface_transaction_getTerminalInformation(&transaction, timeout) == TY_OK && (transaction.responseCode == 0)) {
+        MessageBox(STRING_RESOURCE_SUCCESSFUL_GETTING_CONFIG, MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
         reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
         if (userInterface_transaction_getTerminalKey(&transaction, timeout) == TY_OK) {
-            MessageBox(systemLanguage_getString("تزریق کلید موفق", "Successful key injection", "Injeção de chave bem-sucedida"), MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
+            MessageBox(STRING_RESOURCE_SUCCESSFUL_KEY_INJECTION, MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
             reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
             TODOVAR(Adding terminalConfig_transactionSetting_resetCurrentTraceNumber() after successful terminal confg)
         } else {
-            MessageBox(systemLanguage_getString("تزریق کلید ناموفق", "Unsuccessful key injection", "Injeção de chave malsucedida"), MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
+            MessageBox(STRING_RESOURCE_UNSUCCESSFUL_KEY_INJECTION, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
+            reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
         }
     } else {
-        MessageBox(systemLanguage_getString("پیکره بندی ناموفق", "Getting config unsuccessfull", "configuração malsucedida"), MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_UNSUCCESSFUL_GETTING_CONFIG, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
+        reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
     }
     userInterface_network_closeSocket();
 }

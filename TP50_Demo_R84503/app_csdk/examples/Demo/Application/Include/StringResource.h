@@ -238,4 +238,18 @@
 #define STRING_RESOURCE_MTN systemLanguage_getString("ایرانسل", "MTN", "MTN")
 #define STRING_RESOURCE_RIGHTEL systemLanguage_getString("رایتل", "Rightel", "Rightel")
 
+#define STRING_RESOURCE_SUCCESSFUL_GETTING_CONFIG   systemLanguage_getString("پیکره بندی موفق", "Successful Getting Config", "Configuração bem-sucedida")
+#define STRING_RESOURCE_SUCCESSFUL_KEY_INJECTION   systemLanguage_getString("تزریق کلید موفق", "Successful key injection", "Injeção de chave bem-sucedida")
+#define STRING_RESOURCE_UNSUCCESSFUL_GETTING_CONFIG   systemLanguage_getString("پیکره بندی ناموفق", "Unsuccessful Getting Config", "Configuração malsucedida")
+#define STRING_RESOURCE_UNSUCCESSFUL_KEY_INJECTION   systemLanguage_getString("تزریق کلید ناموفق", "Unsuccessful key injection", "Injeção de chave malsucedida")
+
+#define STRING_RESOURCE_ERROR_IN_RECIEVED_DATA   systemLanguage_getString("اشکال در داده دریافت شده", "Error in received data", "Erro nos dados recebidos")
+#define STRING_RESOURCE_NOT_RECIEVING_DATA systemLanguage_getString("عدم دریافت داده", "Not receiving data", "Não recebendo dados")
+#define STRING_RESOURCE_FAILURE_TO_SEND_DATA  systemLanguage_getString("عدم ارسال داده", "Failure to send data", "Falha ao enviar dados")
+#define STRING_RESOURCE_FAILURE_TO_COMMUNICATE systemLanguage_getString("عدم برقراری ارتباط", "Failure to communicate", "Falha na comunicação")
+#define STRING_RESOURCE_NO_DATA_PREPARATION systemLanguage_getString("عدم آماده سازی داده", "No data preparation", "Sem preparação de dados")
+
+
+
+
 #endif

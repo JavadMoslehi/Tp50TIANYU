@@ -54,7 +54,7 @@ rule C_EXECUTABLE_LINKER__mainapp_flash
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = C:\prebuilts\win32\cmake\bin\cmake.exe -SD:\GitRepository\Tp50TIANYU\TP50_Demo_R84503\app_csdk -BD:\GitRepository\Tp50TIANYU\TP50_Demo_R84503\app_csdk\out\TP50_debug
+  command = C:\prebuilts\win32\cmake\bin\cmake.exe -SD:\Git-Tp50TIANYU\Tp50TIANYU\Tp50TIANYU\Tp50TIANYU\TP50_Demo_R84503\app_csdk -BD:\Git-Tp50TIANYU\Tp50TIANYU\Tp50TIANYU\Tp50TIANYU\TP50_Demo_R84503\app_csdk\out\TP50_debug
   description = Re-running CMake...
   generator = 1
 

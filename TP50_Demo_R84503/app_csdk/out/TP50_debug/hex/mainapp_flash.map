@@ -648,7 +648,7 @@ Discarded input sections
                 0x00000000       0x38 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
  .debug_ranges  0x00000000       0x40 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
  .debug_line    0x00000000      0x4bc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
- .debug_str     0x00000000     0x3b14 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
+ .debug_str     0x00000000     0x3b2b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
  .debug_frame   0x00000000       0x9c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj
  .ARM.attributes
@@ -707,7 +707,7 @@ Discarded input sections
                 0x00000000       0xc8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
  .debug_ranges  0x00000000      0x100 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
  .debug_line    0x00000000      0x43e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
- .debug_str     0x00000000      0x9a3 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
+ .debug_str     0x00000000      0x9ba examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
  .debug_frame   0x00000000      0x1f0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj
  .ARM.attributes
@@ -744,7 +744,7 @@ Discarded input sections
                 0x00000000       0x60 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
  .debug_ranges  0x00000000       0x50 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
  .debug_line    0x00000000      0x22c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
- .debug_str     0x00000000      0x75c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
+ .debug_str     0x00000000      0x773 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
  .debug_frame   0x00000000       0xc0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj
  .ARM.attributes
@@ -761,7 +761,7 @@ Discarded input sections
                 0x00000000       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
  .debug_ranges  0x00000000       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
  .debug_line    0x00000000      0x1a2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
- .debug_str     0x00000000      0x648 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
+ .debug_str     0x00000000      0x65f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
  .debug_frame   0x00000000       0x2c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
  .ARM.attributes
@@ -817,7 +817,7 @@ Discarded input sections
                 0x00000000       0x68 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .debug_ranges  0x00000000       0xe8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .debug_line    0x00000000      0x477 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
- .debug_str     0x00000000      0xe7e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
+ .debug_str     0x00000000      0xe95 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .debug_frame   0x00000000      0x184 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj
  .ARM.attributes
@@ -945,7 +945,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj
  .debug_line    0x00000000       0xe3 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj
- .debug_str     0x00000000      0x5e8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj
+ .debug_str     0x00000000      0x5ff examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj
@@ -1005,7 +1005,7 @@ Discarded input sections
                 0x00000000       0xc8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
  .debug_ranges  0x00000000      0x178 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
  .debug_line    0x00000000      0x587 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
- .debug_str     0x00000000      0xbf6 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
+ .debug_str     0x00000000      0xc0d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
  .debug_frame   0x00000000      0x2a4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
  .ARM.attributes
@@ -1040,7 +1040,7 @@ Discarded input sections
                 0x00000000       0x58 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
  .debug_ranges  0x00000000       0xd8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
  .debug_line    0x00000000      0x4f0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
- .debug_str     0x00000000     0x126d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
+ .debug_str     0x00000000     0x1284 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
  .debug_frame   0x00000000      0x110 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj
  .ARM.attributes
@@ -1063,7 +1063,7 @@ Discarded input sections
                 0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
  .debug_ranges  0x00000000       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
  .debug_line    0x00000000      0x290 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
- .debug_str     0x00000000     0x2eba examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
+ .debug_str     0x00000000     0x2ed1 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
  .debug_frame   0x00000000       0x64 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj
  .ARM.attributes
@@ -1213,7 +1213,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj
  .debug_line    0x00000000      0x172 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj
- .debug_str     0x00000000      0x6ca examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj
+ .debug_str     0x00000000      0x6e1 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj
@@ -1264,7 +1264,7 @@ Discarded input sections
                 0x00000000       0x88 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
  .debug_ranges  0x00000000       0xd0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
  .debug_line    0x00000000      0x375 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
- .debug_str     0x00000000      0xb8f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
+ .debug_str     0x00000000      0xba6 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
  .debug_frame   0x00000000      0x15c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj
  .ARM.attributes
@@ -1277,7 +1277,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj
  .debug_line    0x00000000       0xe3 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj
- .debug_str     0x00000000      0x5ec examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj
+ .debug_str     0x00000000      0x603 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj
@@ -1337,7 +1337,7 @@ Discarded input sections
                 0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
  .debug_ranges  0x00000000       0xa0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
  .debug_line    0x00000000      0x4d9 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
- .debug_str     0x00000000     0x148e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
+ .debug_str     0x00000000     0x14a5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
  .debug_frame   0x00000000       0xa0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj
  .ARM.attributes
@@ -1381,7 +1381,7 @@ Discarded input sections
                 0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
  .debug_ranges  0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
  .debug_line    0x00000000      0x174 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
- .debug_str     0x00000000      0x6b2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
+ .debug_str     0x00000000      0x6c9 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
  .debug_frame   0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj
  .ARM.attributes
@@ -1418,7 +1418,7 @@ Discarded input sections
                 0x00000000       0x70 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
  .debug_ranges  0x00000000       0xb0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
  .debug_line    0x00000000      0x31d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
- .debug_str     0x00000000      0xb0c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
+ .debug_str     0x00000000      0xb23 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
  .debug_frame   0x00000000      0x150 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj
  .ARM.attributes
@@ -1435,7 +1435,7 @@ Discarded input sections
                 0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
  .debug_ranges  0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
  .debug_line    0x00000000      0x108 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
- .debug_str     0x00000000      0x241 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
+ .debug_str     0x00000000      0x258 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
  .debug_frame   0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj
  .ARM.attributes
@@ -1493,7 +1493,7 @@ Discarded input sections
                 0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
  .debug_ranges  0x00000000       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
  .debug_line    0x00000000      0x275 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
- .debug_str     0x00000000     0x2ee0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
+ .debug_str     0x00000000     0x2ef7 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
  .debug_frame   0x00000000       0x54 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj
  .ARM.attributes
@@ -1587,7 +1587,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
  .debug_line    0x00000000      0x117 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
- .debug_str     0x00000000      0x67c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
+ .debug_str     0x00000000      0x693 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj
@@ -1640,7 +1640,7 @@ Discarded input sections
                 0x00000000       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
  .debug_ranges  0x00000000       0x10 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
  .debug_line    0x00000000      0x224 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
- .debug_str     0x00000000      0x791 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
+ .debug_str     0x00000000      0x7a8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
  .debug_frame   0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj
  .ARM.attributes
@@ -1741,7 +1741,7 @@ Discarded input sections
                 0x00000000       0x88 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .debug_ranges  0x00000000       0xe8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .debug_line    0x00000000      0x90f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
- .debug_str     0x00000000     0x16f8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
+ .debug_str     0x00000000     0x170f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .debug_frame   0x00000000      0x258 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj
  .ARM.attributes
@@ -1803,7 +1803,7 @@ Discarded input sections
                 0x00000000       0x60 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .debug_ranges  0x00000000       0x50 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .debug_line    0x00000000      0x5bc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
- .debug_str     0x00000000      0xf9b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
+ .debug_str     0x00000000      0xfb2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .debug_frame   0x00000000      0x17c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj
  .ARM.attributes
@@ -1816,7 +1816,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj
  .debug_line    0x00000000      0x172 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj
- .debug_str     0x00000000      0x6cb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj
+ .debug_str     0x00000000      0x6e2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj
@@ -1914,7 +1914,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj
  .debug_line    0x00000000       0xe3 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj
- .debug_str     0x00000000      0x5f0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj
+ .debug_str     0x00000000      0x607 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj
@@ -1960,7 +1960,7 @@ Discarded input sections
                 0x00000000       0x70 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
  .debug_ranges  0x00000000       0x60 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
  .debug_line    0x00000000      0x525 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
- .debug_str     0x00000000      0x81e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
+ .debug_str     0x00000000      0x835 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
  .debug_frame   0x00000000      0x100 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj
  .ARM.attributes
@@ -1988,7 +1988,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj
  .debug_line    0x00000000      0x1aa examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj
- .debug_str     0x00000000      0x6f1 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj
+ .debug_str     0x00000000      0x708 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj
@@ -2058,7 +2058,7 @@ Discarded input sections
                 0x00000000       0x80 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
  .debug_ranges  0x00000000       0xd0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
  .debug_line    0x00000000      0x3b5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
- .debug_str     0x00000000      0xa34 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
+ .debug_str     0x00000000      0xa4b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
  .debug_frame   0x00000000      0x198 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj
  .ARM.attributes
@@ -2302,7 +2302,7 @@ Discarded input sections
                 0x00000000       0xc8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
  .debug_ranges  0x00000000       0xb8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
  .debug_line    0x00000000      0x407 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
- .debug_str     0x00000000      0xb09 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
+ .debug_str     0x00000000      0xb20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
  .debug_frame   0x00000000      0x1d8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj
  .ARM.attributes
@@ -2457,7 +2457,7 @@ Discarded input sections
                 0x00000000      0x218 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
  .debug_ranges  0x00000000      0x3c0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
  .debug_line    0x00000000      0x9da examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
- .debug_str     0x00000000     0x1441 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
+ .debug_str     0x00000000     0x1458 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
  .debug_frame   0x00000000      0x740 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj
  .ARM.attributes
@@ -2557,7 +2557,7 @@ Discarded input sections
                 0x00000000       0xb0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
  .debug_ranges  0x00000000      0x148 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
  .debug_line    0x00000000      0x75e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
- .debug_str     0x00000000     0x3646 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
+ .debug_str     0x00000000     0x365d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
  .debug_frame   0x00000000      0x2a0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj
  .ARM.attributes
@@ -2599,7 +2599,7 @@ Discarded input sections
                 0x00000000       0x48 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
  .debug_ranges  0x00000000       0x38 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
  .debug_line    0x00000000      0x35a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
- .debug_str     0x00000000     0x305b examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
+ .debug_str     0x00000000     0x3072 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
  .debug_frame   0x00000000       0xd0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj
  .ARM.attributes
@@ -2727,7 +2727,7 @@ Discarded input sections
                 0x00000000       0xf8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
  .debug_ranges  0x00000000      0x218 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
  .debug_line    0x00000000      0x830 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
- .debug_str     0x00000000     0x382c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
+ .debug_str     0x00000000     0x3843 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
  .debug_frame   0x00000000      0x37c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj
  .ARM.attributes
@@ -2789,7 +2789,7 @@ Discarded input sections
                 0x00000000       0x80 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
  .debug_ranges  0x00000000       0x90 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
  .debug_line    0x00000000      0x4fc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
- .debug_str     0x00000000     0x3345 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
+ .debug_str     0x00000000     0x335c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
  .debug_frame   0x00000000      0x1b4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj
  .ARM.attributes
@@ -3049,7 +3049,7 @@ Discarded input sections
                 0x00000000       0x30 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
  .debug_ranges  0x00000000       0x20 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
  .debug_line    0x00000000      0x1b8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
- .debug_str     0x00000000      0x670 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
+ .debug_str     0x00000000      0x687 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
  .debug_frame   0x00000000       0x40 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj
  .ARM.attributes
@@ -3058,7 +3058,7 @@ Discarded input sections
  .data          0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
  .bss           0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
  .debug_line    0x00000000        0x0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
- .debug_str     0x00000000      0x16e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
+ .debug_str     0x00000000      0x185 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
  .ARM.attributes
                 0x00000000       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj
@@ -3103,7 +3103,7 @@ Discarded input sections
                 0x00000000       0x28 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
  .debug_ranges  0x00000000       0x18 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
  .debug_line    0x00000000      0x203 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
- .debug_str     0x00000000      0x7fa examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
+ .debug_str     0x00000000      0x811 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
  .debug_frame   0x00000000       0x58 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj
  .ARM.attributes
@@ -3162,7 +3162,7 @@ Discarded input sections
                 0x00000000       0x40 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
  .debug_ranges  0x00000000       0x58 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
  .debug_line    0x00000000      0x437 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
- .debug_str     0x00000000      0xd1e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
+ .debug_str     0x00000000      0xd35 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
  .comment       0x00000000       0x7f examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
  .debug_frame   0x00000000       0xa4 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj
  .ARM.attributes
@@ -17303,7 +17303,7 @@ LOAD c:/prebuilts/win32/gcc-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/7.2.1/thu
  *(.gnu*)
 OUTPUT(hex\mainapp_flash.elf elf32-littlearm)
 
-.debug_info     0x00000000   0x24fbaf
+.debug_info     0x00000000   0x24fb84
  .debug_info    0x00000000     0x1959 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
  .debug_info    0x00001959     0x11b4 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BusinessId.c.obj
  .debug_info    0x00002b0d      0xf4f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardReader.c.obj
@@ -17339,114 +17339,114 @@ OUTPUT(hex\mainapp_flash.elf elf32-littlearm)
  .debug_info    0x00045df7     0x1c8e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TradeRecord.c.obj
  .debug_info    0x00047a85     0x5614 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
  .debug_info    0x0004d099     0x114f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TripleDes.c.obj
- .debug_info    0x0004e1e8     0xab5d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .debug_info    0x00058d45      0xc43 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj
- .debug_info    0x00059988       0xfd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj
- .debug_info    0x00059a85      0x14f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj
- .debug_info    0x00059bd4     0x24ca examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj
- .debug_info    0x0005c09e     0x1a01 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj
- .debug_info    0x0005da9f      0xed8 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj
- .debug_info    0x0005e977      0xd36 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj
- .debug_info    0x0005f6ad     0x1288 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj
- .debug_info    0x00060935     0x22ba examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj
- .debug_info    0x00062bef     0x50c9 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj
- .debug_info    0x00067cb8     0x581d examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj
- .debug_info    0x0006d4d5     0x4e50 examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
- .debug_info    0x00072325      0xa60 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj
- .debug_info    0x00072d85     0x11bd examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj
- .debug_info    0x00073f42     0x2aee examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
- .debug_info    0x00076a30      0xbac examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj
- .debug_info    0x000775dc     0x3409 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
- .debug_info    0x0007a9e5     0x3baa examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj
- .debug_info    0x0007e58f      0xa43 ../../examples/Demo/lib/libtyCheck.a(HardwareDiagnosis.c.obj)
- .debug_info    0x0007efd2     0x4eb5 ../../examples/Demo/lib/libtyCheck.a(SelfCheck.c.obj)
- .debug_info    0x00083e87     0x5852 ../../examples/Demo/lib/libtySDK.a(ApnProcess.c.obj)
- .debug_info    0x000896d9     0x60f4 ../../examples/Demo/lib/libtySDK.a(Algorithm.c.obj)
- .debug_info    0x0008f7cd     0x400b ../../examples/Demo/lib/libtySDK.a(Beep.c.obj)
- .debug_info    0x000937d8     0x46d8 ../../examples/Demo/lib/libtySDK.a(Camera.c.obj)
- .debug_info    0x00097eb0     0x4992 ../../examples/Demo/lib/libtySDK.a(Cards.c.obj)
- .debug_info    0x0009c842     0x4a32 ../../examples/Demo/lib/libtySDK.a(Dukpt_Api.c.obj)
- .debug_info    0x000a1274     0x7811 ../../examples/Demo/lib/libtySDK.a(File.c.obj)
- .debug_info    0x000a8a85     0x898a ../../examples/Demo/lib/libtySDK.a(Fota.c.obj)
- .debug_info    0x000b140f     0x430f ../../examples/Demo/lib/libtySDK.a(FromOsApi.c.obj)
- .debug_info    0x000b571e     0x64c5 ../../examples/Demo/lib/libtySDK.a(Gprs.c.obj)
- .debug_info    0x000bbbe3     0x3e81 ../../examples/Demo/lib/libtySDK.a(Led.c.obj)
- .debug_info    0x000bfa64     0x4722 ../../examples/Demo/lib/libtySDK.a(LibLcd.c.obj)
- .debug_info    0x000c4186     0x5396 ../../examples/Demo/lib/libtySDK.a(OsApi.c.obj)
- .debug_info    0x000c951c     0x5ed0 ../../examples/Demo/lib/libtySDK.a(Pinpad.c.obj)
- .debug_info    0x000cf3ec     0x4b97 ../../examples/Demo/lib/libtySDK.a(Print.c.obj)
- .debug_info    0x000d3f83     0x3d53 ../../examples/Demo/lib/libtySDK.a(Semodel.c.obj)
- .debug_info    0x000d7cd6     0x3f48 ../../examples/Demo/lib/libtySDK.a(Touch.c.obj)
- .debug_info    0x000dbc1e     0x5ce6 ../../examples/Demo/lib/libtySDK.a(UartCommIf.c.obj)
- .debug_info    0x000e1904     0x3d4f ../../examples/Demo/lib/libtySDK.a(Usb.c.obj)
- .debug_info    0x000e5653     0x56ae ../../examples/Demo/lib/libtySDK.a(Wifi.c.obj)
- .debug_info    0x000ead01     0x6ae2 ../../examples/Demo/lib/libtySDK.a(sysapi.c.obj)
- .debug_info    0x000f17e3     0x9060 ../../examples/Demo/lib/libtySDK.a(ui_sdk.c.obj)
- .debug_info    0x000fa843     0x41a9 ../../examples/Demo/lib/libtySDK.a(wifi_driver.c.obj)
- .debug_info    0x000fe9ec     0x68a3 ../../examples/Demo/lib/libtySDK.a(aid_capk.c.obj)
- .debug_info    0x0010528f     0x91ef ../../examples/Demo/lib/libtySDK.a(GprsModule.c.obj)
- .debug_info    0x0010e47e     0x4926 ../../examples/Demo/lib/libtySDK.a(at_cmd.c.obj)
- .debug_info    0x00112da4     0x4abb ../../examples/Demo/lib/libtySDK.a(Arabic.c.obj)
- .debug_info    0x0011785f     0x3dd2 ../../examples/Demo/lib/libtySDK.a(LangProcess.c.obj)
- .debug_info    0x0011b631     0x54f9 ../../examples/Demo/lib/libtySDK.a(OnLineProcess.c.obj)
- .debug_info    0x00120b2a     0x66c4 ../../examples/Demo/lib/libtySDK.a(OnlineUnlock.c.obj)
- .debug_info    0x001271ee     0x98a5 ../../examples/Demo/lib/libtySDK.a(PrivateCmd.c.obj)
- .debug_info    0x00130a93     0x3e14 ../../examples/Demo/lib/libtySDK.a(PrivateProcess.c.obj)
- .debug_info    0x001348a7     0x6ed8 ../../examples/Demo/lib/libtySDK.a(TermCmd.c.obj)
- .debug_info    0x0013b77f     0x3fc9 ../../examples/Demo/lib/libtySDK.a(TransInterface.c.obj)
- .debug_info    0x0013f748     0x4169 ../../examples/Demo/lib/libtySDK.a(usb_ctrl.c.obj)
- .debug_info    0x001438b1     0x3cb2 ../../examples/Demo/lib/libtySDK.a(M_Keyboard.c.obj)
- .debug_info    0x00147563       0x5d ../../examples/Demo/lib/libtySDK.a(M_NetInterface.c.obj)
- .debug_info    0x001475c0     0x44bb ../../examples/Demo/lib/libtySDK.a(M_UI.c.obj)
- .debug_info    0x0014ba7b     0x3cb0 ../../examples/Demo/lib/libtySDK.a(Math.c.obj)
- .debug_info    0x0014f72b     0x4cb5 ../../examples/Demo/lib/libtySDK.a(Ntp.c.obj)
- .debug_info    0x001543e0     0x43ca ../../examples/Demo/lib/libtySDK.a(Reader.c.obj)
- .debug_info    0x001587aa     0x3e63 ../../examples/Demo/lib/libtySDK.a(UartMiddle.c.obj)
- .debug_info    0x0015c60d     0x5a23 ../../examples/Demo/lib/libtySDK.a(audio.c.obj)
- .debug_info    0x00162030     0x689d ../../examples/Demo/lib/libtySDK.a(lcd_drv.c.obj)
- .debug_info    0x001688cd     0x4442 ../../examples/Demo/lib/libtySDK.a(msc_interface.c.obj)
- .debug_info    0x0016cd0f     0x4847 ../../examples/Demo/lib/libtySDK.a(parameter.c.obj)
- .debug_info    0x00171556     0x5d29 ../../examples/Demo/lib/libtySDK.a(touchpad.c.obj)
- .debug_info    0x0017727f     0x6935 ../../examples/Demo/lib/libtySDK.a(tph_drv.c.obj)
- .debug_info    0x0017dbb4     0x46f4 ../../examples/Demo/lib/libtySDK.a(JBGProcess.c.obj)
- .debug_info    0x001822a8     0x4d70 ../../examples/Demo/lib/libtySDK.a(char_convert.c.obj)
- .debug_info    0x00187018     0x496b ../../examples/Demo/lib/libtySDK.a(jbig85.c.obj)
- .debug_info    0x0018b983      0x3f2 ../../examples/Demo/lib/libtySDK.a(jbig_ar.c.obj)
- .debug_info    0x0018bd75     0x4ded ../../examples/Demo/lib/libtySDK.a(xcode_api.c.obj)
- .debug_info    0x00190b62     0x4f7f ../../examples/Demo/lib/libtySDK.a(WifiDownloadFirmware.c.obj)
- .debug_info    0x00195ae1     0x3f95 ../../examples/Demo/lib/libtySDK.a(WifiHwLayer.c.obj)
- .debug_info    0x00199a76     0xd132 ../../examples/Demo/lib/libtySDK.a(WifiModule.c.obj)
- .debug_info    0x001a6ba8     0x4709 ../../examples/Demo/lib/libtySDK.a(WifiRecord.c.obj)
- .debug_info    0x001ab2b1     0x4b75 ../../examples/Demo/lib/libtySDK.a(XmlProcess.c.obj)
- .debug_info    0x001afe26     0x4cb2 ../../examples/Demo/lib/libtySDK.a(freetypeapi.c.obj)
- .debug_info    0x001b4ad8    0x12ae1 ../../examples/Demo/lib/libtySDK.a(ftbase.c.obj)
- .debug_info    0x001c75b9     0x5cd1 ../../examples/Demo/lib/libtySDK.a(ftinit.c.obj)
- .debug_info    0x001cd28a     0x470c ../../examples/Demo/lib/libtySDK.a(ftsystem.c.obj)
- .debug_info    0x001d1996    0x1040c ../../examples/Demo/lib/libtySDK.a(sfnt.c.obj)
- .debug_info    0x001e1da2     0x77a2 ../../examples/Demo/lib/libtySDK.a(smooth.c.obj)
- .debug_info    0x001e9544    0x16c61 ../../examples/Demo/lib/libtySDK.a(truetype.c.obj)
- .debug_info    0x002001a5      0x8b9 ../../examples/Demo/lib/libtySDK.a(syht_ascii.c.obj)
- .debug_info    0x00200a5e     0x4242 ../../examples/Demo/lib/libtySDK.a(CharacterEncodingProcess.c.obj)
- .debug_info    0x00204ca0     0x5570 ../../examples/Demo/lib/libtySDK.a(Log.c.obj)
- .debug_info    0x0020a210     0x3d43 ../../examples/Demo/lib/libtySDK.a(comprs.c.obj)
- .debug_info    0x0020df53      0xbfc ../../examples/Demo/lib/libtySDK.a(drv_circle_buf.c.obj)
- .debug_info    0x0020eb4f     0x44ce ../../examples/Demo/lib/libtySDK.a(rtc.c.obj)
- .debug_info    0x0021301d     0x3f93 ../../examples/Demo/lib/libtySDK.a(CommunicationBuffer.c.obj)
- .debug_info    0x00216fb0     0x3d5a ../../examples/Demo/lib/libtySDK.a(font.c.obj)
- .debug_info    0x0021ad0a     0x4269 ../../examples/Demo/lib/libtySDK.a(barcode.c.obj)
- .debug_info    0x0021ef73     0x5830 ../../examples/Demo/lib/libtySDK.a(qr.c.obj)
- .debug_info    0x002247a3     0x4282 ../../examples/Demo/lib/libtySDK.a(qrcnv_bmp.c.obj)
- .debug_info    0x00228a25     0x3c2b ../../examples/Demo/lib/libtySDK.a(ftdebug.c.obj)
- .debug_info    0x0022c650     0x3f74 ../../examples/Demo/lib/libtySDK.a(ftfile.c.obj)
- .debug_info    0x002305c4     0x3ef2 ../../examples/Demo/lib/libtySDK.a(compress.c.obj)
- .debug_info    0x002344b6     0x5b9c ../../examples/Demo/lib/libtySDK.a(deflate.c.obj)
- .debug_info    0x0023a052     0x5431 ../../examples/Demo/lib/libtySDK.a(trees.c.obj)
- .debug_info    0x0023f483     0x3dc7 ../../examples/Demo/lib/libtySDK.a(zutil.c.obj)
- .debug_info    0x0024324a       0x93 ../../examples/Demo/lib/libtySDK.a(CharWindows1256.c.obj)
- .debug_info    0x002432dd     0x3e12 ../../examples/Demo/lib/libtySDK.a(adler32.c.obj)
- .debug_info    0x002470ef     0x4108 ../../examples/Demo/lib/libtySDK.a(crc32.c.obj)
- .debug_info    0x0024b1f7     0x1109 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
- .debug_info    0x0024c300     0x38af ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
+ .debug_info    0x0004e1e8     0xab32 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
+ .debug_info    0x00058d1a      0xc43 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj
+ .debug_info    0x0005995d       0xfd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj
+ .debug_info    0x00059a5a      0x14f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj
+ .debug_info    0x00059ba9     0x24ca examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj
+ .debug_info    0x0005c073     0x1a01 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj
+ .debug_info    0x0005da74      0xed8 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj
+ .debug_info    0x0005e94c      0xd36 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj
+ .debug_info    0x0005f682     0x1288 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj
+ .debug_info    0x0006090a     0x22ba examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj
+ .debug_info    0x00062bc4     0x50c9 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj
+ .debug_info    0x00067c8d     0x581d examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj
+ .debug_info    0x0006d4aa     0x4e50 examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
+ .debug_info    0x000722fa      0xa60 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj
+ .debug_info    0x00072d5a     0x11bd examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj
+ .debug_info    0x00073f17     0x2aee examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
+ .debug_info    0x00076a05      0xbac examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj
+ .debug_info    0x000775b1     0x3409 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
+ .debug_info    0x0007a9ba     0x3baa examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj
+ .debug_info    0x0007e564      0xa43 ../../examples/Demo/lib/libtyCheck.a(HardwareDiagnosis.c.obj)
+ .debug_info    0x0007efa7     0x4eb5 ../../examples/Demo/lib/libtyCheck.a(SelfCheck.c.obj)
+ .debug_info    0x00083e5c     0x5852 ../../examples/Demo/lib/libtySDK.a(ApnProcess.c.obj)
+ .debug_info    0x000896ae     0x60f4 ../../examples/Demo/lib/libtySDK.a(Algorithm.c.obj)
+ .debug_info    0x0008f7a2     0x400b ../../examples/Demo/lib/libtySDK.a(Beep.c.obj)
+ .debug_info    0x000937ad     0x46d8 ../../examples/Demo/lib/libtySDK.a(Camera.c.obj)
+ .debug_info    0x00097e85     0x4992 ../../examples/Demo/lib/libtySDK.a(Cards.c.obj)
+ .debug_info    0x0009c817     0x4a32 ../../examples/Demo/lib/libtySDK.a(Dukpt_Api.c.obj)
+ .debug_info    0x000a1249     0x7811 ../../examples/Demo/lib/libtySDK.a(File.c.obj)
+ .debug_info    0x000a8a5a     0x898a ../../examples/Demo/lib/libtySDK.a(Fota.c.obj)
+ .debug_info    0x000b13e4     0x430f ../../examples/Demo/lib/libtySDK.a(FromOsApi.c.obj)
+ .debug_info    0x000b56f3     0x64c5 ../../examples/Demo/lib/libtySDK.a(Gprs.c.obj)
+ .debug_info    0x000bbbb8     0x3e81 ../../examples/Demo/lib/libtySDK.a(Led.c.obj)
+ .debug_info    0x000bfa39     0x4722 ../../examples/Demo/lib/libtySDK.a(LibLcd.c.obj)
+ .debug_info    0x000c415b     0x5396 ../../examples/Demo/lib/libtySDK.a(OsApi.c.obj)
+ .debug_info    0x000c94f1     0x5ed0 ../../examples/Demo/lib/libtySDK.a(Pinpad.c.obj)
+ .debug_info    0x000cf3c1     0x4b97 ../../examples/Demo/lib/libtySDK.a(Print.c.obj)
+ .debug_info    0x000d3f58     0x3d53 ../../examples/Demo/lib/libtySDK.a(Semodel.c.obj)
+ .debug_info    0x000d7cab     0x3f48 ../../examples/Demo/lib/libtySDK.a(Touch.c.obj)
+ .debug_info    0x000dbbf3     0x5ce6 ../../examples/Demo/lib/libtySDK.a(UartCommIf.c.obj)
+ .debug_info    0x000e18d9     0x3d4f ../../examples/Demo/lib/libtySDK.a(Usb.c.obj)
+ .debug_info    0x000e5628     0x56ae ../../examples/Demo/lib/libtySDK.a(Wifi.c.obj)
+ .debug_info    0x000eacd6     0x6ae2 ../../examples/Demo/lib/libtySDK.a(sysapi.c.obj)
+ .debug_info    0x000f17b8     0x9060 ../../examples/Demo/lib/libtySDK.a(ui_sdk.c.obj)
+ .debug_info    0x000fa818     0x41a9 ../../examples/Demo/lib/libtySDK.a(wifi_driver.c.obj)
+ .debug_info    0x000fe9c1     0x68a3 ../../examples/Demo/lib/libtySDK.a(aid_capk.c.obj)
+ .debug_info    0x00105264     0x91ef ../../examples/Demo/lib/libtySDK.a(GprsModule.c.obj)
+ .debug_info    0x0010e453     0x4926 ../../examples/Demo/lib/libtySDK.a(at_cmd.c.obj)
+ .debug_info    0x00112d79     0x4abb ../../examples/Demo/lib/libtySDK.a(Arabic.c.obj)
+ .debug_info    0x00117834     0x3dd2 ../../examples/Demo/lib/libtySDK.a(LangProcess.c.obj)
+ .debug_info    0x0011b606     0x54f9 ../../examples/Demo/lib/libtySDK.a(OnLineProcess.c.obj)
+ .debug_info    0x00120aff     0x66c4 ../../examples/Demo/lib/libtySDK.a(OnlineUnlock.c.obj)
+ .debug_info    0x001271c3     0x98a5 ../../examples/Demo/lib/libtySDK.a(PrivateCmd.c.obj)
+ .debug_info    0x00130a68     0x3e14 ../../examples/Demo/lib/libtySDK.a(PrivateProcess.c.obj)
+ .debug_info    0x0013487c     0x6ed8 ../../examples/Demo/lib/libtySDK.a(TermCmd.c.obj)
+ .debug_info    0x0013b754     0x3fc9 ../../examples/Demo/lib/libtySDK.a(TransInterface.c.obj)
+ .debug_info    0x0013f71d     0x4169 ../../examples/Demo/lib/libtySDK.a(usb_ctrl.c.obj)
+ .debug_info    0x00143886     0x3cb2 ../../examples/Demo/lib/libtySDK.a(M_Keyboard.c.obj)
+ .debug_info    0x00147538       0x5d ../../examples/Demo/lib/libtySDK.a(M_NetInterface.c.obj)
+ .debug_info    0x00147595     0x44bb ../../examples/Demo/lib/libtySDK.a(M_UI.c.obj)
+ .debug_info    0x0014ba50     0x3cb0 ../../examples/Demo/lib/libtySDK.a(Math.c.obj)
+ .debug_info    0x0014f700     0x4cb5 ../../examples/Demo/lib/libtySDK.a(Ntp.c.obj)
+ .debug_info    0x001543b5     0x43ca ../../examples/Demo/lib/libtySDK.a(Reader.c.obj)
+ .debug_info    0x0015877f     0x3e63 ../../examples/Demo/lib/libtySDK.a(UartMiddle.c.obj)
+ .debug_info    0x0015c5e2     0x5a23 ../../examples/Demo/lib/libtySDK.a(audio.c.obj)
+ .debug_info    0x00162005     0x689d ../../examples/Demo/lib/libtySDK.a(lcd_drv.c.obj)
+ .debug_info    0x001688a2     0x4442 ../../examples/Demo/lib/libtySDK.a(msc_interface.c.obj)
+ .debug_info    0x0016cce4     0x4847 ../../examples/Demo/lib/libtySDK.a(parameter.c.obj)
+ .debug_info    0x0017152b     0x5d29 ../../examples/Demo/lib/libtySDK.a(touchpad.c.obj)
+ .debug_info    0x00177254     0x6935 ../../examples/Demo/lib/libtySDK.a(tph_drv.c.obj)
+ .debug_info    0x0017db89     0x46f4 ../../examples/Demo/lib/libtySDK.a(JBGProcess.c.obj)
+ .debug_info    0x0018227d     0x4d70 ../../examples/Demo/lib/libtySDK.a(char_convert.c.obj)
+ .debug_info    0x00186fed     0x496b ../../examples/Demo/lib/libtySDK.a(jbig85.c.obj)
+ .debug_info    0x0018b958      0x3f2 ../../examples/Demo/lib/libtySDK.a(jbig_ar.c.obj)
+ .debug_info    0x0018bd4a     0x4ded ../../examples/Demo/lib/libtySDK.a(xcode_api.c.obj)
+ .debug_info    0x00190b37     0x4f7f ../../examples/Demo/lib/libtySDK.a(WifiDownloadFirmware.c.obj)
+ .debug_info    0x00195ab6     0x3f95 ../../examples/Demo/lib/libtySDK.a(WifiHwLayer.c.obj)
+ .debug_info    0x00199a4b     0xd132 ../../examples/Demo/lib/libtySDK.a(WifiModule.c.obj)
+ .debug_info    0x001a6b7d     0x4709 ../../examples/Demo/lib/libtySDK.a(WifiRecord.c.obj)
+ .debug_info    0x001ab286     0x4b75 ../../examples/Demo/lib/libtySDK.a(XmlProcess.c.obj)
+ .debug_info    0x001afdfb     0x4cb2 ../../examples/Demo/lib/libtySDK.a(freetypeapi.c.obj)
+ .debug_info    0x001b4aad    0x12ae1 ../../examples/Demo/lib/libtySDK.a(ftbase.c.obj)
+ .debug_info    0x001c758e     0x5cd1 ../../examples/Demo/lib/libtySDK.a(ftinit.c.obj)
+ .debug_info    0x001cd25f     0x470c ../../examples/Demo/lib/libtySDK.a(ftsystem.c.obj)
+ .debug_info    0x001d196b    0x1040c ../../examples/Demo/lib/libtySDK.a(sfnt.c.obj)
+ .debug_info    0x001e1d77     0x77a2 ../../examples/Demo/lib/libtySDK.a(smooth.c.obj)
+ .debug_info    0x001e9519    0x16c61 ../../examples/Demo/lib/libtySDK.a(truetype.c.obj)
+ .debug_info    0x0020017a      0x8b9 ../../examples/Demo/lib/libtySDK.a(syht_ascii.c.obj)
+ .debug_info    0x00200a33     0x4242 ../../examples/Demo/lib/libtySDK.a(CharacterEncodingProcess.c.obj)
+ .debug_info    0x00204c75     0x5570 ../../examples/Demo/lib/libtySDK.a(Log.c.obj)
+ .debug_info    0x0020a1e5     0x3d43 ../../examples/Demo/lib/libtySDK.a(comprs.c.obj)
+ .debug_info    0x0020df28      0xbfc ../../examples/Demo/lib/libtySDK.a(drv_circle_buf.c.obj)
+ .debug_info    0x0020eb24     0x44ce ../../examples/Demo/lib/libtySDK.a(rtc.c.obj)
+ .debug_info    0x00212ff2     0x3f93 ../../examples/Demo/lib/libtySDK.a(CommunicationBuffer.c.obj)
+ .debug_info    0x00216f85     0x3d5a ../../examples/Demo/lib/libtySDK.a(font.c.obj)
+ .debug_info    0x0021acdf     0x4269 ../../examples/Demo/lib/libtySDK.a(barcode.c.obj)
+ .debug_info    0x0021ef48     0x5830 ../../examples/Demo/lib/libtySDK.a(qr.c.obj)
+ .debug_info    0x00224778     0x4282 ../../examples/Demo/lib/libtySDK.a(qrcnv_bmp.c.obj)
+ .debug_info    0x002289fa     0x3c2b ../../examples/Demo/lib/libtySDK.a(ftdebug.c.obj)
+ .debug_info    0x0022c625     0x3f74 ../../examples/Demo/lib/libtySDK.a(ftfile.c.obj)
+ .debug_info    0x00230599     0x3ef2 ../../examples/Demo/lib/libtySDK.a(compress.c.obj)
+ .debug_info    0x0023448b     0x5b9c ../../examples/Demo/lib/libtySDK.a(deflate.c.obj)
+ .debug_info    0x0023a027     0x5431 ../../examples/Demo/lib/libtySDK.a(trees.c.obj)
+ .debug_info    0x0023f458     0x3dc7 ../../examples/Demo/lib/libtySDK.a(zutil.c.obj)
+ .debug_info    0x0024321f       0x93 ../../examples/Demo/lib/libtySDK.a(CharWindows1256.c.obj)
+ .debug_info    0x002432b2     0x3e12 ../../examples/Demo/lib/libtySDK.a(adler32.c.obj)
+ .debug_info    0x002470c4     0x4108 ../../examples/Demo/lib/libtySDK.a(crc32.c.obj)
+ .debug_info    0x0024b1cc     0x1109 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
+ .debug_info    0x0024c2d5     0x38af ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
 
 .debug_abbrev   0x00000000    0x225be
  .debug_abbrev  0x00000000      0x449 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
@@ -18161,7 +18161,7 @@ OUTPUT(hex\mainapp_flash.elf elf32-littlearm)
  .debug_ranges  0x0000be98       0x58 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
  .debug_ranges  0x0000bef0      0x348 ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
 
-.debug_line     0x00000000    0x3c20d
+.debug_line     0x00000000    0x3c215
  .debug_line    0x00000000      0x486 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
  .debug_line    0x00000486      0x375 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BusinessId.c.obj
  .debug_line    0x000007fb      0x397 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardReader.c.obj
@@ -18197,401 +18197,401 @@ OUTPUT(hex\mainapp_flash.elf elf32-littlearm)
  .debug_line    0x0000b18f      0x36f examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TradeRecord.c.obj
  .debug_line    0x0000b4fe     0x11e8 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
  .debug_line    0x0000c6e6      0x29d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TripleDes.c.obj
- .debug_line    0x0000c983     0x1285 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
- .debug_line    0x0000dc08      0x258 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj
- .debug_line    0x0000de60       0xb1 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj
- .debug_line    0x0000df11      0x122 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj
- .debug_line    0x0000e033      0x555 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj
- .debug_line    0x0000e588      0x4f7 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj
- .debug_line    0x0000ea7f      0x35f examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj
- .debug_line    0x0000edde      0x26b examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj
- .debug_line    0x0000f049      0x33e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj
- .debug_line    0x0000f387      0x49e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj
- .debug_line    0x0000f825      0xc45 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj
- .debug_line    0x0001046a      0x808 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj
- .debug_line    0x00010c72      0xb7e examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
- .debug_line    0x000117f0      0x1cb examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj
- .debug_line    0x000119bb      0x472 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj
- .debug_line    0x00011e2d      0x5fb examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
- .debug_line    0x00012428      0x266 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj
- .debug_line    0x0001268e      0x80f examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
- .debug_line    0x00012e9d      0x7db examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj
- .debug_line    0x00013678      0x1eb ../../examples/Demo/lib/libtyCheck.a(HardwareDiagnosis.c.obj)
- .debug_line    0x00013863      0xace ../../examples/Demo/lib/libtyCheck.a(SelfCheck.c.obj)
- .debug_line    0x00014331      0x739 ../../examples/Demo/lib/libtySDK.a(ApnProcess.c.obj)
- .debug_line    0x00014a6a      0x7fb ../../examples/Demo/lib/libtySDK.a(Algorithm.c.obj)
- .debug_line    0x00015265      0x2e9 ../../examples/Demo/lib/libtySDK.a(Beep.c.obj)
- .debug_line    0x0001554e      0x3cb ../../examples/Demo/lib/libtySDK.a(Camera.c.obj)
- .debug_line    0x00015919      0x4c0 ../../examples/Demo/lib/libtySDK.a(Cards.c.obj)
- .debug_line    0x00015dd9      0x50d ../../examples/Demo/lib/libtySDK.a(Dukpt_Api.c.obj)
- .debug_line    0x000162e6      0xabc ../../examples/Demo/lib/libtySDK.a(File.c.obj)
- .debug_line    0x00016da2      0xd79 ../../examples/Demo/lib/libtySDK.a(Fota.c.obj)
- .debug_line    0x00017b1b      0x378 ../../examples/Demo/lib/libtySDK.a(FromOsApi.c.obj)
- .debug_line    0x00017e93      0x926 ../../examples/Demo/lib/libtySDK.a(Gprs.c.obj)
- .debug_line    0x000187b9      0x299 ../../examples/Demo/lib/libtySDK.a(Led.c.obj)
- .debug_line    0x00018a52      0x3c4 ../../examples/Demo/lib/libtySDK.a(LibLcd.c.obj)
- .debug_line    0x00018e16      0x7a4 ../../examples/Demo/lib/libtySDK.a(OsApi.c.obj)
- .debug_line    0x000195ba      0x702 ../../examples/Demo/lib/libtySDK.a(Pinpad.c.obj)
- .debug_line    0x00019cbc      0x518 ../../examples/Demo/lib/libtySDK.a(Print.c.obj)
- .debug_line    0x0001a1d4      0x255 ../../examples/Demo/lib/libtySDK.a(Semodel.c.obj)
- .debug_line    0x0001a429      0x2f1 ../../examples/Demo/lib/libtySDK.a(Touch.c.obj)
- .debug_line    0x0001a71a      0x8c7 ../../examples/Demo/lib/libtySDK.a(UartCommIf.c.obj)
- .debug_line    0x0001afe1      0x25a ../../examples/Demo/lib/libtySDK.a(Usb.c.obj)
- .debug_line    0x0001b23b      0x680 ../../examples/Demo/lib/libtySDK.a(Wifi.c.obj)
- .debug_line    0x0001b8bb      0xd6b ../../examples/Demo/lib/libtySDK.a(sysapi.c.obj)
- .debug_line    0x0001c626     0x13f5 ../../examples/Demo/lib/libtySDK.a(ui_sdk.c.obj)
- .debug_line    0x0001da1b      0x2f9 ../../examples/Demo/lib/libtySDK.a(wifi_driver.c.obj)
- .debug_line    0x0001dd14      0x859 ../../examples/Demo/lib/libtySDK.a(aid_capk.c.obj)
- .debug_line    0x0001e56d     0x129c ../../examples/Demo/lib/libtySDK.a(GprsModule.c.obj)
- .debug_line    0x0001f809      0x486 ../../examples/Demo/lib/libtySDK.a(at_cmd.c.obj)
- .debug_line    0x0001fc8f      0x4de ../../examples/Demo/lib/libtySDK.a(Arabic.c.obj)
- .debug_line    0x0002016d      0x244 ../../examples/Demo/lib/libtySDK.a(LangProcess.c.obj)
- .debug_line    0x000203b1      0x6da ../../examples/Demo/lib/libtySDK.a(OnLineProcess.c.obj)
- .debug_line    0x00020a8b      0x79e ../../examples/Demo/lib/libtySDK.a(OnlineUnlock.c.obj)
- .debug_line    0x00021229     0x15c4 ../../examples/Demo/lib/libtySDK.a(PrivateCmd.c.obj)
- .debug_line    0x000227ed      0x28b ../../examples/Demo/lib/libtySDK.a(PrivateProcess.c.obj)
- .debug_line    0x00022a78      0xe13 ../../examples/Demo/lib/libtySDK.a(TermCmd.c.obj)
- .debug_line    0x0002388b      0x328 ../../examples/Demo/lib/libtySDK.a(TransInterface.c.obj)
- .debug_line    0x00023bb3      0x377 ../../examples/Demo/lib/libtySDK.a(usb_ctrl.c.obj)
- .debug_line    0x00023f2a      0x233 ../../examples/Demo/lib/libtySDK.a(M_Keyboard.c.obj)
- .debug_line    0x0002415d       0x99 ../../examples/Demo/lib/libtySDK.a(M_NetInterface.c.obj)
- .debug_line    0x000241f6      0x398 ../../examples/Demo/lib/libtySDK.a(M_UI.c.obj)
- .debug_line    0x0002458e      0x204 ../../examples/Demo/lib/libtySDK.a(Math.c.obj)
- .debug_line    0x00024792      0x467 ../../examples/Demo/lib/libtySDK.a(Ntp.c.obj)
- .debug_line    0x00024bf9      0x3fa ../../examples/Demo/lib/libtySDK.a(Reader.c.obj)
- .debug_line    0x00024ff3      0x283 ../../examples/Demo/lib/libtySDK.a(UartMiddle.c.obj)
- .debug_line    0x00025276      0x876 ../../examples/Demo/lib/libtySDK.a(audio.c.obj)
- .debug_line    0x00025aec      0xfa7 ../../examples/Demo/lib/libtySDK.a(lcd_drv.c.obj)
- .debug_line    0x00026a93      0x333 ../../examples/Demo/lib/libtySDK.a(msc_interface.c.obj)
- .debug_line    0x00026dc6      0x42c ../../examples/Demo/lib/libtySDK.a(parameter.c.obj)
- .debug_line    0x000271f2      0x78a ../../examples/Demo/lib/libtySDK.a(touchpad.c.obj)
- .debug_line    0x0002797c      0xcd6 ../../examples/Demo/lib/libtySDK.a(tph_drv.c.obj)
- .debug_line    0x00028652      0x354 ../../examples/Demo/lib/libtySDK.a(JBGProcess.c.obj)
- .debug_line    0x000289a6      0x6cf ../../examples/Demo/lib/libtySDK.a(char_convert.c.obj)
- .debug_line    0x00029075      0x7bd ../../examples/Demo/lib/libtySDK.a(jbig85.c.obj)
- .debug_line    0x00029832      0x233 ../../examples/Demo/lib/libtySDK.a(jbig_ar.c.obj)
- .debug_line    0x00029a65      0x505 ../../examples/Demo/lib/libtySDK.a(xcode_api.c.obj)
- .debug_line    0x00029f6a      0x615 ../../examples/Demo/lib/libtySDK.a(WifiDownloadFirmware.c.obj)
- .debug_line    0x0002a57f      0x2e0 ../../examples/Demo/lib/libtySDK.a(WifiHwLayer.c.obj)
- .debug_line    0x0002a85f     0x1a9f ../../examples/Demo/lib/libtySDK.a(WifiModule.c.obj)
- .debug_line    0x0002c2fe      0x422 ../../examples/Demo/lib/libtySDK.a(WifiRecord.c.obj)
- .debug_line    0x0002c720      0x46f ../../examples/Demo/lib/libtySDK.a(XmlProcess.c.obj)
- .debug_line    0x0002cb8f      0x410 ../../examples/Demo/lib/libtySDK.a(freetypeapi.c.obj)
- .debug_line    0x0002cf9f     0x2f46 ../../examples/Demo/lib/libtySDK.a(ftbase.c.obj)
- .debug_line    0x0002fee5      0x447 ../../examples/Demo/lib/libtySDK.a(ftinit.c.obj)
- .debug_line    0x0003032c      0x381 ../../examples/Demo/lib/libtySDK.a(ftsystem.c.obj)
- .debug_line    0x000306ad     0x244b ../../examples/Demo/lib/libtySDK.a(sfnt.c.obj)
- .debug_line    0x00032af8      0x9ef ../../examples/Demo/lib/libtySDK.a(smooth.c.obj)
- .debug_line    0x000334e7     0x3320 ../../examples/Demo/lib/libtySDK.a(truetype.c.obj)
- .debug_line    0x00036807       0xe7 ../../examples/Demo/lib/libtySDK.a(syht_ascii.c.obj)
- .debug_line    0x000368ee      0x2f4 ../../examples/Demo/lib/libtySDK.a(CharacterEncodingProcess.c.obj)
- .debug_line    0x00036be2      0x597 ../../examples/Demo/lib/libtySDK.a(Log.c.obj)
- .debug_line    0x00037179      0x24b ../../examples/Demo/lib/libtySDK.a(comprs.c.obj)
- .debug_line    0x000373c4      0x24a ../../examples/Demo/lib/libtySDK.a(drv_circle_buf.c.obj)
- .debug_line    0x0003760e      0x3dc ../../examples/Demo/lib/libtySDK.a(rtc.c.obj)
- .debug_line    0x000379ea      0x2d5 ../../examples/Demo/lib/libtySDK.a(CommunicationBuffer.c.obj)
- .debug_line    0x00037cbf      0x208 ../../examples/Demo/lib/libtySDK.a(font.c.obj)
- .debug_line    0x00037ec7      0x365 ../../examples/Demo/lib/libtySDK.a(barcode.c.obj)
- .debug_line    0x0003822c      0xabe ../../examples/Demo/lib/libtySDK.a(qr.c.obj)
- .debug_line    0x00038cea      0x366 ../../examples/Demo/lib/libtySDK.a(qrcnv_bmp.c.obj)
- .debug_line    0x00039050      0x242 ../../examples/Demo/lib/libtySDK.a(ftdebug.c.obj)
- .debug_line    0x00039292      0x28d ../../examples/Demo/lib/libtySDK.a(ftfile.c.obj)
- .debug_line    0x0003951f      0x262 ../../examples/Demo/lib/libtySDK.a(compress.c.obj)
- .debug_line    0x00039781      0xc3a ../../examples/Demo/lib/libtySDK.a(deflate.c.obj)
- .debug_line    0x0003a3bb      0x761 ../../examples/Demo/lib/libtySDK.a(trees.c.obj)
- .debug_line    0x0003ab1c      0x288 ../../examples/Demo/lib/libtySDK.a(zutil.c.obj)
- .debug_line    0x0003ada4       0xa9 ../../examples/Demo/lib/libtySDK.a(CharWindows1256.c.obj)
- .debug_line    0x0003ae4d      0x2cc ../../examples/Demo/lib/libtySDK.a(adler32.c.obj)
- .debug_line    0x0003b119      0x2e8 ../../examples/Demo/lib/libtySDK.a(crc32.c.obj)
- .debug_line    0x0003b401      0x213 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
- .debug_line    0x0003b614      0xbf9 ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
+ .debug_line    0x0000c983     0x128d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
+ .debug_line    0x0000dc10      0x258 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj
+ .debug_line    0x0000de68       0xb1 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj
+ .debug_line    0x0000df19      0x122 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj
+ .debug_line    0x0000e03b      0x555 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj
+ .debug_line    0x0000e590      0x4f7 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj
+ .debug_line    0x0000ea87      0x35f examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj
+ .debug_line    0x0000ede6      0x26b examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj
+ .debug_line    0x0000f051      0x33e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj
+ .debug_line    0x0000f38f      0x49e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj
+ .debug_line    0x0000f82d      0xc45 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj
+ .debug_line    0x00010472      0x808 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj
+ .debug_line    0x00010c7a      0xb7e examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
+ .debug_line    0x000117f8      0x1cb examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj
+ .debug_line    0x000119c3      0x472 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj
+ .debug_line    0x00011e35      0x5fb examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
+ .debug_line    0x00012430      0x266 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj
+ .debug_line    0x00012696      0x80f examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
+ .debug_line    0x00012ea5      0x7db examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj
+ .debug_line    0x00013680      0x1eb ../../examples/Demo/lib/libtyCheck.a(HardwareDiagnosis.c.obj)
+ .debug_line    0x0001386b      0xace ../../examples/Demo/lib/libtyCheck.a(SelfCheck.c.obj)
+ .debug_line    0x00014339      0x739 ../../examples/Demo/lib/libtySDK.a(ApnProcess.c.obj)
+ .debug_line    0x00014a72      0x7fb ../../examples/Demo/lib/libtySDK.a(Algorithm.c.obj)
+ .debug_line    0x0001526d      0x2e9 ../../examples/Demo/lib/libtySDK.a(Beep.c.obj)
+ .debug_line    0x00015556      0x3cb ../../examples/Demo/lib/libtySDK.a(Camera.c.obj)
+ .debug_line    0x00015921      0x4c0 ../../examples/Demo/lib/libtySDK.a(Cards.c.obj)
+ .debug_line    0x00015de1      0x50d ../../examples/Demo/lib/libtySDK.a(Dukpt_Api.c.obj)
+ .debug_line    0x000162ee      0xabc ../../examples/Demo/lib/libtySDK.a(File.c.obj)
+ .debug_line    0x00016daa      0xd79 ../../examples/Demo/lib/libtySDK.a(Fota.c.obj)
+ .debug_line    0x00017b23      0x378 ../../examples/Demo/lib/libtySDK.a(FromOsApi.c.obj)
+ .debug_line    0x00017e9b      0x926 ../../examples/Demo/lib/libtySDK.a(Gprs.c.obj)
+ .debug_line    0x000187c1      0x299 ../../examples/Demo/lib/libtySDK.a(Led.c.obj)
+ .debug_line    0x00018a5a      0x3c4 ../../examples/Demo/lib/libtySDK.a(LibLcd.c.obj)
+ .debug_line    0x00018e1e      0x7a4 ../../examples/Demo/lib/libtySDK.a(OsApi.c.obj)
+ .debug_line    0x000195c2      0x702 ../../examples/Demo/lib/libtySDK.a(Pinpad.c.obj)
+ .debug_line    0x00019cc4      0x518 ../../examples/Demo/lib/libtySDK.a(Print.c.obj)
+ .debug_line    0x0001a1dc      0x255 ../../examples/Demo/lib/libtySDK.a(Semodel.c.obj)
+ .debug_line    0x0001a431      0x2f1 ../../examples/Demo/lib/libtySDK.a(Touch.c.obj)
+ .debug_line    0x0001a722      0x8c7 ../../examples/Demo/lib/libtySDK.a(UartCommIf.c.obj)
+ .debug_line    0x0001afe9      0x25a ../../examples/Demo/lib/libtySDK.a(Usb.c.obj)
+ .debug_line    0x0001b243      0x680 ../../examples/Demo/lib/libtySDK.a(Wifi.c.obj)
+ .debug_line    0x0001b8c3      0xd6b ../../examples/Demo/lib/libtySDK.a(sysapi.c.obj)
+ .debug_line    0x0001c62e     0x13f5 ../../examples/Demo/lib/libtySDK.a(ui_sdk.c.obj)
+ .debug_line    0x0001da23      0x2f9 ../../examples/Demo/lib/libtySDK.a(wifi_driver.c.obj)
+ .debug_line    0x0001dd1c      0x859 ../../examples/Demo/lib/libtySDK.a(aid_capk.c.obj)
+ .debug_line    0x0001e575     0x129c ../../examples/Demo/lib/libtySDK.a(GprsModule.c.obj)
+ .debug_line    0x0001f811      0x486 ../../examples/Demo/lib/libtySDK.a(at_cmd.c.obj)
+ .debug_line    0x0001fc97      0x4de ../../examples/Demo/lib/libtySDK.a(Arabic.c.obj)
+ .debug_line    0x00020175      0x244 ../../examples/Demo/lib/libtySDK.a(LangProcess.c.obj)
+ .debug_line    0x000203b9      0x6da ../../examples/Demo/lib/libtySDK.a(OnLineProcess.c.obj)
+ .debug_line    0x00020a93      0x79e ../../examples/Demo/lib/libtySDK.a(OnlineUnlock.c.obj)
+ .debug_line    0x00021231     0x15c4 ../../examples/Demo/lib/libtySDK.a(PrivateCmd.c.obj)
+ .debug_line    0x000227f5      0x28b ../../examples/Demo/lib/libtySDK.a(PrivateProcess.c.obj)
+ .debug_line    0x00022a80      0xe13 ../../examples/Demo/lib/libtySDK.a(TermCmd.c.obj)
+ .debug_line    0x00023893      0x328 ../../examples/Demo/lib/libtySDK.a(TransInterface.c.obj)
+ .debug_line    0x00023bbb      0x377 ../../examples/Demo/lib/libtySDK.a(usb_ctrl.c.obj)
+ .debug_line    0x00023f32      0x233 ../../examples/Demo/lib/libtySDK.a(M_Keyboard.c.obj)
+ .debug_line    0x00024165       0x99 ../../examples/Demo/lib/libtySDK.a(M_NetInterface.c.obj)
+ .debug_line    0x000241fe      0x398 ../../examples/Demo/lib/libtySDK.a(M_UI.c.obj)
+ .debug_line    0x00024596      0x204 ../../examples/Demo/lib/libtySDK.a(Math.c.obj)
+ .debug_line    0x0002479a      0x467 ../../examples/Demo/lib/libtySDK.a(Ntp.c.obj)
+ .debug_line    0x00024c01      0x3fa ../../examples/Demo/lib/libtySDK.a(Reader.c.obj)
+ .debug_line    0x00024ffb      0x283 ../../examples/Demo/lib/libtySDK.a(UartMiddle.c.obj)
+ .debug_line    0x0002527e      0x876 ../../examples/Demo/lib/libtySDK.a(audio.c.obj)
+ .debug_line    0x00025af4      0xfa7 ../../examples/Demo/lib/libtySDK.a(lcd_drv.c.obj)
+ .debug_line    0x00026a9b      0x333 ../../examples/Demo/lib/libtySDK.a(msc_interface.c.obj)
+ .debug_line    0x00026dce      0x42c ../../examples/Demo/lib/libtySDK.a(parameter.c.obj)
+ .debug_line    0x000271fa      0x78a ../../examples/Demo/lib/libtySDK.a(touchpad.c.obj)
+ .debug_line    0x00027984      0xcd6 ../../examples/Demo/lib/libtySDK.a(tph_drv.c.obj)
+ .debug_line    0x0002865a      0x354 ../../examples/Demo/lib/libtySDK.a(JBGProcess.c.obj)
+ .debug_line    0x000289ae      0x6cf ../../examples/Demo/lib/libtySDK.a(char_convert.c.obj)
+ .debug_line    0x0002907d      0x7bd ../../examples/Demo/lib/libtySDK.a(jbig85.c.obj)
+ .debug_line    0x0002983a      0x233 ../../examples/Demo/lib/libtySDK.a(jbig_ar.c.obj)
+ .debug_line    0x00029a6d      0x505 ../../examples/Demo/lib/libtySDK.a(xcode_api.c.obj)
+ .debug_line    0x00029f72      0x615 ../../examples/Demo/lib/libtySDK.a(WifiDownloadFirmware.c.obj)
+ .debug_line    0x0002a587      0x2e0 ../../examples/Demo/lib/libtySDK.a(WifiHwLayer.c.obj)
+ .debug_line    0x0002a867     0x1a9f ../../examples/Demo/lib/libtySDK.a(WifiModule.c.obj)
+ .debug_line    0x0002c306      0x422 ../../examples/Demo/lib/libtySDK.a(WifiRecord.c.obj)
+ .debug_line    0x0002c728      0x46f ../../examples/Demo/lib/libtySDK.a(XmlProcess.c.obj)
+ .debug_line    0x0002cb97      0x410 ../../examples/Demo/lib/libtySDK.a(freetypeapi.c.obj)
+ .debug_line    0x0002cfa7     0x2f46 ../../examples/Demo/lib/libtySDK.a(ftbase.c.obj)
+ .debug_line    0x0002feed      0x447 ../../examples/Demo/lib/libtySDK.a(ftinit.c.obj)
+ .debug_line    0x00030334      0x381 ../../examples/Demo/lib/libtySDK.a(ftsystem.c.obj)
+ .debug_line    0x000306b5     0x244b ../../examples/Demo/lib/libtySDK.a(sfnt.c.obj)
+ .debug_line    0x00032b00      0x9ef ../../examples/Demo/lib/libtySDK.a(smooth.c.obj)
+ .debug_line    0x000334ef     0x3320 ../../examples/Demo/lib/libtySDK.a(truetype.c.obj)
+ .debug_line    0x0003680f       0xe7 ../../examples/Demo/lib/libtySDK.a(syht_ascii.c.obj)
+ .debug_line    0x000368f6      0x2f4 ../../examples/Demo/lib/libtySDK.a(CharacterEncodingProcess.c.obj)
+ .debug_line    0x00036bea      0x597 ../../examples/Demo/lib/libtySDK.a(Log.c.obj)
+ .debug_line    0x00037181      0x24b ../../examples/Demo/lib/libtySDK.a(comprs.c.obj)
+ .debug_line    0x000373cc      0x24a ../../examples/Demo/lib/libtySDK.a(drv_circle_buf.c.obj)
+ .debug_line    0x00037616      0x3dc ../../examples/Demo/lib/libtySDK.a(rtc.c.obj)
+ .debug_line    0x000379f2      0x2d5 ../../examples/Demo/lib/libtySDK.a(CommunicationBuffer.c.obj)
+ .debug_line    0x00037cc7      0x208 ../../examples/Demo/lib/libtySDK.a(font.c.obj)
+ .debug_line    0x00037ecf      0x365 ../../examples/Demo/lib/libtySDK.a(barcode.c.obj)
+ .debug_line    0x00038234      0xabe ../../examples/Demo/lib/libtySDK.a(qr.c.obj)
+ .debug_line    0x00038cf2      0x366 ../../examples/Demo/lib/libtySDK.a(qrcnv_bmp.c.obj)
+ .debug_line    0x00039058      0x242 ../../examples/Demo/lib/libtySDK.a(ftdebug.c.obj)
+ .debug_line    0x0003929a      0x28d ../../examples/Demo/lib/libtySDK.a(ftfile.c.obj)
+ .debug_line    0x00039527      0x262 ../../examples/Demo/lib/libtySDK.a(compress.c.obj)
+ .debug_line    0x00039789      0xc3a ../../examples/Demo/lib/libtySDK.a(deflate.c.obj)
+ .debug_line    0x0003a3c3      0x761 ../../examples/Demo/lib/libtySDK.a(trees.c.obj)
+ .debug_line    0x0003ab24      0x288 ../../examples/Demo/lib/libtySDK.a(zutil.c.obj)
+ .debug_line    0x0003adac       0xa9 ../../examples/Demo/lib/libtySDK.a(CharWindows1256.c.obj)
+ .debug_line    0x0003ae55      0x2cc ../../examples/Demo/lib/libtySDK.a(adler32.c.obj)
+ .debug_line    0x0003b121      0x2e8 ../../examples/Demo/lib/libtySDK.a(crc32.c.obj)
+ .debug_line    0x0003b409      0x213 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
+ .debug_line    0x0003b61c      0xbf9 ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
 
-.debug_str      0x00000000    0x2e234
- .debug_str     0x00000000      0xcf0 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
-                                0xe98 (size before relaxing)
- .debug_str     0x00000cf0      0x48e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BusinessId.c.obj
-                                0xaa4 (size before relaxing)
- .debug_str     0x0000117e      0x209 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardReader.c.obj
-                                0xa56 (size before relaxing)
- .debug_str     0x00001387      0x6d2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DES.c.obj
-                                0xd5f (size before relaxing)
- .debug_str     0x00001a59      0x5fc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DateTime.c.obj
-                                0xd31 (size before relaxing)
- .debug_str     0x00002055      0x144 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Debug.c.obj
-                                0x80b (size before relaxing)
- .debug_str     0x00002199      0x158 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj
-                                0xe03 (size before relaxing)
- .debug_str     0x000022f1      0x65a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/FileManagement.c.obj
-                                0xd55 (size before relaxing)
- .debug_str     0x0000294b      0x95e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Gprs.c.obj
-                               0x1153 (size before relaxing)
- .debug_str     0x000032a9       0x6c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/IccReader.c.obj
-                                0x776 (size before relaxing)
- .debug_str     0x00003315     0x1a28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
-                               0x271f (size before relaxing)
- .debug_str     0x00004d3d       0xff examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
-                                0xd6f (size before relaxing)
- .debug_str     0x00004e3c     0x2b87 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageProcess.c.obj
-                               0x331c (size before relaxing)
- .debug_str     0x000079c3       0x65 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibArray.c.obj
-                                0x6e5 (size before relaxing)
- .debug_str     0x00007a28      0x599 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibString.c.obj
-                                0xd4d (size before relaxing)
- .debug_str     0x00007fc1      0x11c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCard.c.obj
-                                0x958 (size before relaxing)
- .debug_str     0x000080dd       0x8d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCardReader.c.obj
-                                0x959 (size before relaxing)
- .debug_str     0x0000816a      0x31a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Main.c.obj
-                                0xe82 (size before relaxing)
- .debug_str     0x00008484      0xd50 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
-                               0x4641 (size before relaxing)
- .debug_str     0x000091d4       0x60 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Merchant.c.obj
-                                0x7d4 (size before relaxing)
- .debug_str     0x00009234      0x3c5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj
-                                0xf0e (size before relaxing)
- .debug_str     0x000095f9       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Owner.c.obj
-                                0x6a4 (size before relaxing)
- .debug_str     0x00009636      0x1bd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PiccReader.c.obj
-                                0x97f (size before relaxing)
- .debug_str     0x000097f3      0x364 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Printer.c.obj
-                                0xdbc (size before relaxing)
- .debug_str     0x00009b57      0x14c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PrinterFont.c.obj
-                                0x85f (size before relaxing)
- .debug_str     0x00009ca3      0x776 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Reciept.c.obj
-                               0x1833 (size before relaxing)
- .debug_str     0x0000a419      0x28c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Security.c.obj
-                                0xa0a (size before relaxing)
- .debug_str     0x0000a6a5      0x3a7 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SimpleTlv.c.obj
-                                0xc1a (size before relaxing)
- .debug_str     0x0000aa4c       0xa5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SystemLanguage.c.obj
-                                0x7af (size before relaxing)
- .debug_str     0x0000aaf1     0x13b2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj
-                               0x2839 (size before relaxing)
- .debug_str     0x0000bea3       0xdd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Timer.c.obj
-                                0x795 (size before relaxing)
- .debug_str     0x0000bf80      0x224 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Trade.c.obj
-                               0x10db (size before relaxing)
- .debug_str     0x0000c1a4       0xa9 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TradeRecord.c.obj
-                               0x3094 (size before relaxing)
- .debug_str     0x0000c24d      0xdf6 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
-                               0x23b3 (size before relaxing)
- .debug_str     0x0000d043      0x13e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TripleDes.c.obj
-                                0xa4f (size before relaxing)
- .debug_str     0x0000d181     0x13eb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
-                               0x5a7e (size before relaxing)
- .debug_str     0x0000e56c      0x177 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj
-                                0x817 (size before relaxing)
- .debug_str     0x0000e6e3       0x6c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj
-                                0x1d9 (size before relaxing)
- .debug_str     0x0000e74f       0x75 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj
-                                0x276 (size before relaxing)
- .debug_str     0x0000e7c4      0x71d examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj
-                               0x37a2 (size before relaxing)
- .debug_str     0x0000eee1      0x208 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj
-                                0xc12 (size before relaxing)
- .debug_str     0x0000f0e9      0x21a examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj
-                                0xb20 (size before relaxing)
- .debug_str     0x0000f303       0x8e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj
-                                0x9bf (size before relaxing)
- .debug_str     0x0000f391      0x168 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj
-                                0xa58 (size before relaxing)
- .debug_str     0x0000f4f9      0x2aa examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj
-                               0x342d (size before relaxing)
- .debug_str     0x0000f7a3      0x56a examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj
-                               0x4158 (size before relaxing)
- .debug_str     0x0000fd0d      0x6c4 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj
-                               0x4101 (size before relaxing)
- .debug_str     0x000103d1     0x1123 examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
-                               0x1d41 (size before relaxing)
- .debug_str     0x000114f4       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj
-                                0x6b3 (size before relaxing)
- .debug_str     0x00011531       0xff examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj
-                                0x92b (size before relaxing)
- .debug_str     0x00011630      0x16d examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
-                                0xfb7 (size before relaxing)
- .debug_str     0x0001179d       0x85 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj
-                                0x749 (size before relaxing)
- .debug_str     0x00011822      0x58a examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
-                               0x12b2 (size before relaxing)
- .debug_str     0x00011dac      0x251 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj
-                               0x370f (size before relaxing)
- .debug_str     0x00011ffd      0x197 ../../examples/Demo/lib/libtyCheck.a(HardwareDiagnosis.c.obj)
+.debug_str      0x00000000    0x2e24b
+ .debug_str     0x00000000      0xd07 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade.c.obj
+                                0xeaf (size before relaxing)
+ .debug_str     0x00000d07      0x48e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BusinessId.c.obj
+                                0xabb (size before relaxing)
+ .debug_str     0x00001195      0x209 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardReader.c.obj
+                                0xa6d (size before relaxing)
+ .debug_str     0x0000139e      0x6d2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DES.c.obj
+                                0xd76 (size before relaxing)
+ .debug_str     0x00001a70      0x5fc examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DateTime.c.obj
+                                0xd48 (size before relaxing)
+ .debug_str     0x0000206c      0x144 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Debug.c.obj
+                                0x822 (size before relaxing)
+ .debug_str     0x000021b0      0x158 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj
+                                0xe1a (size before relaxing)
+ .debug_str     0x00002308      0x65a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/FileManagement.c.obj
+                                0xd6c (size before relaxing)
+ .debug_str     0x00002962      0x95e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Gprs.c.obj
+                               0x116a (size before relaxing)
+ .debug_str     0x000032c0       0x6c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/IccReader.c.obj
+                                0x78d (size before relaxing)
+ .debug_str     0x0000332c     0x1a28 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj
+                               0x2736 (size before relaxing)
+ .debug_str     0x00004d54       0xff examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj
+                                0xd86 (size before relaxing)
+ .debug_str     0x00004e53     0x2b87 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageProcess.c.obj
+                               0x3333 (size before relaxing)
+ .debug_str     0x000079da       0x65 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibArray.c.obj
+                                0x6fc (size before relaxing)
+ .debug_str     0x00007a3f      0x599 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibString.c.obj
+                                0xd64 (size before relaxing)
+ .debug_str     0x00007fd8      0x11c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCard.c.obj
+                                0x96f (size before relaxing)
+ .debug_str     0x000080f4       0x8d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCardReader.c.obj
+                                0x970 (size before relaxing)
+ .debug_str     0x00008181      0x31a examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Main.c.obj
+                                0xe99 (size before relaxing)
+ .debug_str     0x0000849b      0xd50 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj
+                               0x4658 (size before relaxing)
+ .debug_str     0x000091eb       0x60 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Merchant.c.obj
+                                0x7eb (size before relaxing)
+ .debug_str     0x0000924b      0x3c5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj
+                                0xf25 (size before relaxing)
+ .debug_str     0x00009610       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Owner.c.obj
+                                0x6bb (size before relaxing)
+ .debug_str     0x0000964d      0x1bd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PiccReader.c.obj
+                                0x996 (size before relaxing)
+ .debug_str     0x0000980a      0x364 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Printer.c.obj
+                                0xdd3 (size before relaxing)
+ .debug_str     0x00009b6e      0x14c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PrinterFont.c.obj
+                                0x876 (size before relaxing)
+ .debug_str     0x00009cba      0x776 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Reciept.c.obj
+                               0x184a (size before relaxing)
+ .debug_str     0x0000a430      0x28c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Security.c.obj
+                                0xa21 (size before relaxing)
+ .debug_str     0x0000a6bc      0x3a7 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SimpleTlv.c.obj
+                                0xc31 (size before relaxing)
+ .debug_str     0x0000aa63       0xa5 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SystemLanguage.c.obj
+                                0x7c6 (size before relaxing)
+ .debug_str     0x0000ab08     0x13b2 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj
+                               0x2850 (size before relaxing)
+ .debug_str     0x0000beba       0xdd examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Timer.c.obj
+                                0x7ac (size before relaxing)
+ .debug_str     0x0000bf97      0x224 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Trade.c.obj
+                               0x10f2 (size before relaxing)
+ .debug_str     0x0000c1bb       0xa9 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TradeRecord.c.obj
+                               0x30ab (size before relaxing)
+ .debug_str     0x0000c264      0xdf6 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj
+                               0x23ca (size before relaxing)
+ .debug_str     0x0000d05a      0x13e examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TripleDes.c.obj
+                                0xa66 (size before relaxing)
+ .debug_str     0x0000d198     0x13eb examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj
+                               0x5a95 (size before relaxing)
+ .debug_str     0x0000e583      0x177 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj
+                                0x82e (size before relaxing)
+ .debug_str     0x0000e6fa       0x6c examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj
+                                0x1f0 (size before relaxing)
+ .debug_str     0x0000e766       0x75 examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj
+                                0x28d (size before relaxing)
+ .debug_str     0x0000e7db      0x71d examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj
+                               0x37b9 (size before relaxing)
+ .debug_str     0x0000eef8      0x208 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj
+                                0xc29 (size before relaxing)
+ .debug_str     0x0000f100      0x21a examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj
+                                0xb37 (size before relaxing)
+ .debug_str     0x0000f31a       0x8e examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj
+                                0x9d6 (size before relaxing)
+ .debug_str     0x0000f3a8      0x168 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj
+                                0xa6f (size before relaxing)
+ .debug_str     0x0000f510      0x2aa examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj
+                               0x3444 (size before relaxing)
+ .debug_str     0x0000f7ba      0x56a examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj
+                               0x416f (size before relaxing)
+ .debug_str     0x0000fd24      0x6c4 examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj
+                               0x4118 (size before relaxing)
+ .debug_str     0x000103e8     0x1123 examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj
+                               0x1d58 (size before relaxing)
+ .debug_str     0x0001150b       0x3d examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj
+                                0x6ca (size before relaxing)
+ .debug_str     0x00011548       0xff examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj
+                                0x942 (size before relaxing)
+ .debug_str     0x00011647      0x16d examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj
+                                0xfce (size before relaxing)
+ .debug_str     0x000117b4       0x85 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj
+                                0x760 (size before relaxing)
+ .debug_str     0x00011839      0x58a examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
+                               0x12c9 (size before relaxing)
+ .debug_str     0x00011dc3      0x251 examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj
+                               0x3726 (size before relaxing)
+ .debug_str     0x00012014      0x197 ../../examples/Demo/lib/libtyCheck.a(HardwareDiagnosis.c.obj)
                                 0x6e2 (size before relaxing)
- .debug_str     0x00012194      0x967 ../../examples/Demo/lib/libtyCheck.a(SelfCheck.c.obj)
+ .debug_str     0x000121ab      0x967 ../../examples/Demo/lib/libtyCheck.a(SelfCheck.c.obj)
                                0x190e (size before relaxing)
- .debug_str     0x00012afb     0x233e ../../examples/Demo/lib/libtySDK.a(ApnProcess.c.obj)
+ .debug_str     0x00012b12     0x233e ../../examples/Demo/lib/libtySDK.a(ApnProcess.c.obj)
                                0x2c2d (size before relaxing)
- .debug_str     0x00014e39      0x52e ../../examples/Demo/lib/libtySDK.a(Algorithm.c.obj)
+ .debug_str     0x00014e50      0x52e ../../examples/Demo/lib/libtySDK.a(Algorithm.c.obj)
                                0x289f (size before relaxing)
- .debug_str     0x00015367       0x48 ../../examples/Demo/lib/libtySDK.a(Beep.c.obj)
+ .debug_str     0x0001537e       0x48 ../../examples/Demo/lib/libtySDK.a(Beep.c.obj)
                                0x2416 (size before relaxing)
- .debug_str     0x000153af      0x1d3 ../../examples/Demo/lib/libtySDK.a(Camera.c.obj)
+ .debug_str     0x000153c6      0x1d3 ../../examples/Demo/lib/libtySDK.a(Camera.c.obj)
                                0x269d (size before relaxing)
- .debug_str     0x00015582      0x1a2 ../../examples/Demo/lib/libtySDK.a(Cards.c.obj)
+ .debug_str     0x00015599      0x1a2 ../../examples/Demo/lib/libtySDK.a(Cards.c.obj)
                                0x280a (size before relaxing)
- .debug_str     0x00015724      0x146 ../../examples/Demo/lib/libtySDK.a(Dukpt_Api.c.obj)
+ .debug_str     0x0001573b      0x146 ../../examples/Demo/lib/libtySDK.a(Dukpt_Api.c.obj)
                                0x2642 (size before relaxing)
- .debug_str     0x0001586a      0x482 ../../examples/Demo/lib/libtySDK.a(File.c.obj)
+ .debug_str     0x00015881      0x482 ../../examples/Demo/lib/libtySDK.a(File.c.obj)
                                0x2b79 (size before relaxing)
- .debug_str     0x00015cec      0x736 ../../examples/Demo/lib/libtySDK.a(Fota.c.obj)
+ .debug_str     0x00015d03      0x736 ../../examples/Demo/lib/libtySDK.a(Fota.c.obj)
                                0x2e9f (size before relaxing)
- .debug_str     0x00016422       0xd5 ../../examples/Demo/lib/libtySDK.a(FromOsApi.c.obj)
+ .debug_str     0x00016439       0xd5 ../../examples/Demo/lib/libtySDK.a(FromOsApi.c.obj)
                                0x260f (size before relaxing)
- .debug_str     0x000164f7      0x3bd ../../examples/Demo/lib/libtySDK.a(Gprs.c.obj)
+ .debug_str     0x0001650e      0x3bd ../../examples/Demo/lib/libtySDK.a(Gprs.c.obj)
                                0x2d1b (size before relaxing)
- .debug_str     0x000168b4       0xe1 ../../examples/Demo/lib/libtySDK.a(Led.c.obj)
+ .debug_str     0x000168cb       0xe1 ../../examples/Demo/lib/libtySDK.a(Led.c.obj)
                                0x2375 (size before relaxing)
- .debug_str     0x00016995      0x205 ../../examples/Demo/lib/libtySDK.a(LibLcd.c.obj)
+ .debug_str     0x000169ac      0x205 ../../examples/Demo/lib/libtySDK.a(LibLcd.c.obj)
                                0x2772 (size before relaxing)
- .debug_str     0x00016b9a      0x534 ../../examples/Demo/lib/libtySDK.a(OsApi.c.obj)
+ .debug_str     0x00016bb1      0x534 ../../examples/Demo/lib/libtySDK.a(OsApi.c.obj)
                                0x2985 (size before relaxing)
- .debug_str     0x000170ce      0x2ba ../../examples/Demo/lib/libtySDK.a(Pinpad.c.obj)
+ .debug_str     0x000170e5      0x2ba ../../examples/Demo/lib/libtySDK.a(Pinpad.c.obj)
                                0x2824 (size before relaxing)
- .debug_str     0x00017388      0x31f ../../examples/Demo/lib/libtySDK.a(Print.c.obj)
+ .debug_str     0x0001739f      0x31f ../../examples/Demo/lib/libtySDK.a(Print.c.obj)
                                0x29f9 (size before relaxing)
- .debug_str     0x000176a7       0x78 ../../examples/Demo/lib/libtySDK.a(Semodel.c.obj)
+ .debug_str     0x000176be       0x78 ../../examples/Demo/lib/libtySDK.a(Semodel.c.obj)
                                0x22cc (size before relaxing)
- .debug_str     0x0001771f       0xbc ../../examples/Demo/lib/libtySDK.a(Touch.c.obj)
+ .debug_str     0x00017736       0xbc ../../examples/Demo/lib/libtySDK.a(Touch.c.obj)
                                0x235c (size before relaxing)
- .debug_str     0x000177db      0x3c1 ../../examples/Demo/lib/libtySDK.a(UartCommIf.c.obj)
+ .debug_str     0x000177f2      0x3c1 ../../examples/Demo/lib/libtySDK.a(UartCommIf.c.obj)
                                0x27e1 (size before relaxing)
- .debug_str     0x00017b9c       0xb2 ../../examples/Demo/lib/libtySDK.a(Usb.c.obj)
+ .debug_str     0x00017bb3       0xb2 ../../examples/Demo/lib/libtySDK.a(Usb.c.obj)
                                0x22b4 (size before relaxing)
- .debug_str     0x00017c4e      0x441 ../../examples/Demo/lib/libtySDK.a(Wifi.c.obj)
+ .debug_str     0x00017c65      0x441 ../../examples/Demo/lib/libtySDK.a(Wifi.c.obj)
                                0x2ea0 (size before relaxing)
- .debug_str     0x0001808f      0x69f ../../examples/Demo/lib/libtySDK.a(sysapi.c.obj)
+ .debug_str     0x000180a6      0x69f ../../examples/Demo/lib/libtySDK.a(sysapi.c.obj)
                                0x3569 (size before relaxing)
- .debug_str     0x0001872e      0xc15 ../../examples/Demo/lib/libtySDK.a(ui_sdk.c.obj)
+ .debug_str     0x00018745      0xc15 ../../examples/Demo/lib/libtySDK.a(ui_sdk.c.obj)
                                0x3bdd (size before relaxing)
- .debug_str     0x00019343       0xf2 ../../examples/Demo/lib/libtySDK.a(wifi_driver.c.obj)
+ .debug_str     0x0001935a       0xf2 ../../examples/Demo/lib/libtySDK.a(wifi_driver.c.obj)
                                0x23a9 (size before relaxing)
- .debug_str     0x00019435      0x410 ../../examples/Demo/lib/libtySDK.a(aid_capk.c.obj)
+ .debug_str     0x0001944c      0x410 ../../examples/Demo/lib/libtySDK.a(aid_capk.c.obj)
                                0x291b (size before relaxing)
- .debug_str     0x00019845      0xc63 ../../examples/Demo/lib/libtySDK.a(GprsModule.c.obj)
+ .debug_str     0x0001985c      0xc63 ../../examples/Demo/lib/libtySDK.a(GprsModule.c.obj)
                                0x34fb (size before relaxing)
- .debug_str     0x0001a4a8       0xfc ../../examples/Demo/lib/libtySDK.a(at_cmd.c.obj)
+ .debug_str     0x0001a4bf       0xfc ../../examples/Demo/lib/libtySDK.a(at_cmd.c.obj)
                                0x246e (size before relaxing)
- .debug_str     0x0001a5a4      0x2a0 ../../examples/Demo/lib/libtySDK.a(Arabic.c.obj)
+ .debug_str     0x0001a5bb      0x2a0 ../../examples/Demo/lib/libtySDK.a(Arabic.c.obj)
                                0x2527 (size before relaxing)
- .debug_str     0x0001a844       0x3d ../../examples/Demo/lib/libtySDK.a(LangProcess.c.obj)
+ .debug_str     0x0001a85b       0x3d ../../examples/Demo/lib/libtySDK.a(LangProcess.c.obj)
                                0x237e (size before relaxing)
- .debug_str     0x0001a881      0x85e ../../examples/Demo/lib/libtySDK.a(OnLineProcess.c.obj)
+ .debug_str     0x0001a898      0x85e ../../examples/Demo/lib/libtySDK.a(OnLineProcess.c.obj)
                                0x30c9 (size before relaxing)
- .debug_str     0x0001b0df      0x26d ../../examples/Demo/lib/libtySDK.a(OnlineUnlock.c.obj)
+ .debug_str     0x0001b0f6      0x26d ../../examples/Demo/lib/libtySDK.a(OnlineUnlock.c.obj)
                                0x2b7a (size before relaxing)
- .debug_str     0x0001b34c      0x6d4 ../../examples/Demo/lib/libtySDK.a(PrivateCmd.c.obj)
+ .debug_str     0x0001b363      0x6d4 ../../examples/Demo/lib/libtySDK.a(PrivateCmd.c.obj)
                                0x3cd1 (size before relaxing)
- .debug_str     0x0001ba20       0x72 ../../examples/Demo/lib/libtySDK.a(PrivateProcess.c.obj)
+ .debug_str     0x0001ba37       0x72 ../../examples/Demo/lib/libtySDK.a(PrivateProcess.c.obj)
                                0x2333 (size before relaxing)
- .debug_str     0x0001ba92      0x449 ../../examples/Demo/lib/libtySDK.a(TermCmd.c.obj)
+ .debug_str     0x0001baa9      0x449 ../../examples/Demo/lib/libtySDK.a(TermCmd.c.obj)
                                0x2fbf (size before relaxing)
- .debug_str     0x0001bedb       0x6c ../../examples/Demo/lib/libtySDK.a(TransInterface.c.obj)
+ .debug_str     0x0001bef2       0x6c ../../examples/Demo/lib/libtySDK.a(TransInterface.c.obj)
                                0x240c (size before relaxing)
- .debug_str     0x0001bf47       0xc2 ../../examples/Demo/lib/libtySDK.a(usb_ctrl.c.obj)
+ .debug_str     0x0001bf5e       0xc2 ../../examples/Demo/lib/libtySDK.a(usb_ctrl.c.obj)
                                0x24d4 (size before relaxing)
- .debug_str     0x0001c009       0x35 ../../examples/Demo/lib/libtySDK.a(M_Keyboard.c.obj)
+ .debug_str     0x0001c020       0x35 ../../examples/Demo/lib/libtySDK.a(M_Keyboard.c.obj)
                                0x227c (size before relaxing)
- .debug_str     0x0001c03e       0x39 ../../examples/Demo/lib/libtySDK.a(M_NetInterface.c.obj)
+ .debug_str     0x0001c055       0x39 ../../examples/Demo/lib/libtySDK.a(M_NetInterface.c.obj)
                                 0x1a2 (size before relaxing)
- .debug_str     0x0001c077       0xe6 ../../examples/Demo/lib/libtySDK.a(M_UI.c.obj)
+ .debug_str     0x0001c08e       0xe6 ../../examples/Demo/lib/libtySDK.a(M_UI.c.obj)
                                0x271b (size before relaxing)
- .debug_str     0x0001c15d       0x3f ../../examples/Demo/lib/libtySDK.a(Math.c.obj)
+ .debug_str     0x0001c174       0x3f ../../examples/Demo/lib/libtySDK.a(Math.c.obj)
                                0x22b6 (size before relaxing)
- .debug_str     0x0001c19c      0x1a0 ../../examples/Demo/lib/libtySDK.a(Ntp.c.obj)
+ .debug_str     0x0001c1b3      0x1a0 ../../examples/Demo/lib/libtySDK.a(Ntp.c.obj)
                                0x26f0 (size before relaxing)
- .debug_str     0x0001c33c       0x85 ../../examples/Demo/lib/libtySDK.a(Reader.c.obj)
+ .debug_str     0x0001c353       0x85 ../../examples/Demo/lib/libtySDK.a(Reader.c.obj)
                                0x24bd (size before relaxing)
- .debug_str     0x0001c3c1       0x98 ../../examples/Demo/lib/libtySDK.a(UartMiddle.c.obj)
+ .debug_str     0x0001c3d8       0x98 ../../examples/Demo/lib/libtySDK.a(UartMiddle.c.obj)
                                0x2318 (size before relaxing)
- .debug_str     0x0001c459      0x4f2 ../../examples/Demo/lib/libtySDK.a(audio.c.obj)
+ .debug_str     0x0001c470      0x4f2 ../../examples/Demo/lib/libtySDK.a(audio.c.obj)
                                0x2aa2 (size before relaxing)
- .debug_str     0x0001c94b      0x831 ../../examples/Demo/lib/libtySDK.a(lcd_drv.c.obj)
+ .debug_str     0x0001c962      0x831 ../../examples/Demo/lib/libtySDK.a(lcd_drv.c.obj)
                                0x3031 (size before relaxing)
- .debug_str     0x0001d17c       0x8d ../../examples/Demo/lib/libtySDK.a(msc_interface.c.obj)
+ .debug_str     0x0001d193       0x8d ../../examples/Demo/lib/libtySDK.a(msc_interface.c.obj)
                                0x248c (size before relaxing)
- .debug_str     0x0001d209       0xde ../../examples/Demo/lib/libtySDK.a(parameter.c.obj)
+ .debug_str     0x0001d220       0xde ../../examples/Demo/lib/libtySDK.a(parameter.c.obj)
                                0x27c8 (size before relaxing)
- .debug_str     0x0001d2e7      0x2ef ../../examples/Demo/lib/libtySDK.a(touchpad.c.obj)
+ .debug_str     0x0001d2fe      0x2ef ../../examples/Demo/lib/libtySDK.a(touchpad.c.obj)
                                0x28e2 (size before relaxing)
- .debug_str     0x0001d5d6      0x4c3 ../../examples/Demo/lib/libtySDK.a(tph_drv.c.obj)
+ .debug_str     0x0001d5ed      0x4c3 ../../examples/Demo/lib/libtySDK.a(tph_drv.c.obj)
                                0x307f (size before relaxing)
- .debug_str     0x0001da99      0x216 ../../examples/Demo/lib/libtySDK.a(JBGProcess.c.obj)
+ .debug_str     0x0001dab0      0x216 ../../examples/Demo/lib/libtySDK.a(JBGProcess.c.obj)
                                0x26dd (size before relaxing)
- .debug_str     0x0001dcaf      0x6f5 ../../examples/Demo/lib/libtySDK.a(char_convert.c.obj)
+ .debug_str     0x0001dcc6      0x6f5 ../../examples/Demo/lib/libtySDK.a(char_convert.c.obj)
                                0x2b38 (size before relaxing)
- .debug_str     0x0001e3a4      0x14b ../../examples/Demo/lib/libtySDK.a(jbig85.c.obj)
+ .debug_str     0x0001e3bb      0x14b ../../examples/Demo/lib/libtySDK.a(jbig85.c.obj)
                                0x2521 (size before relaxing)
- .debug_str     0x0001e4ef       0x53 ../../examples/Demo/lib/libtySDK.a(jbig_ar.c.obj)
+ .debug_str     0x0001e506       0x53 ../../examples/Demo/lib/libtySDK.a(jbig_ar.c.obj)
                                 0x25e (size before relaxing)
- .debug_str     0x0001e542      0x61c ../../examples/Demo/lib/libtySDK.a(xcode_api.c.obj)
+ .debug_str     0x0001e559      0x61c ../../examples/Demo/lib/libtySDK.a(xcode_api.c.obj)
                                0x29d0 (size before relaxing)
- .debug_str     0x0001eb5e      0x48b ../../examples/Demo/lib/libtySDK.a(WifiDownloadFirmware.c.obj)
+ .debug_str     0x0001eb75      0x48b ../../examples/Demo/lib/libtySDK.a(WifiDownloadFirmware.c.obj)
                                0x27d2 (size before relaxing)
- .debug_str     0x0001efe9       0x6d ../../examples/Demo/lib/libtySDK.a(WifiHwLayer.c.obj)
+ .debug_str     0x0001f000       0x6d ../../examples/Demo/lib/libtySDK.a(WifiHwLayer.c.obj)
                                0x23af (size before relaxing)
- .debug_str     0x0001f056      0xe85 ../../examples/Demo/lib/libtySDK.a(WifiModule.c.obj)
+ .debug_str     0x0001f06d      0xe85 ../../examples/Demo/lib/libtySDK.a(WifiModule.c.obj)
                                0x3fe0 (size before relaxing)
- .debug_str     0x0001fedb       0x68 ../../examples/Demo/lib/libtySDK.a(WifiRecord.c.obj)
+ .debug_str     0x0001fef2       0x68 ../../examples/Demo/lib/libtySDK.a(WifiRecord.c.obj)
                                0x2459 (size before relaxing)
- .debug_str     0x0001ff43      0x18d ../../examples/Demo/lib/libtySDK.a(XmlProcess.c.obj)
+ .debug_str     0x0001ff5a      0x18d ../../examples/Demo/lib/libtySDK.a(XmlProcess.c.obj)
                                0x27b4 (size before relaxing)
- .debug_str     0x000200d0      0x8de ../../examples/Demo/lib/libtySDK.a(freetypeapi.c.obj)
+ .debug_str     0x000200e7      0x8de ../../examples/Demo/lib/libtySDK.a(freetypeapi.c.obj)
                                0x2dbe (size before relaxing)
- .debug_str     0x000209ae     0x4bf9 ../../examples/Demo/lib/libtySDK.a(ftbase.c.obj)
+ .debug_str     0x000209c5     0x4bf9 ../../examples/Demo/lib/libtySDK.a(ftbase.c.obj)
                                0x7d05 (size before relaxing)
- .debug_str     0x000255a7       0xf7 ../../examples/Demo/lib/libtySDK.a(ftinit.c.obj)
+ .debug_str     0x000255be       0xf7 ../../examples/Demo/lib/libtySDK.a(ftinit.c.obj)
                                0x42ef (size before relaxing)
- .debug_str     0x0002569e       0xb2 ../../examples/Demo/lib/libtySDK.a(ftsystem.c.obj)
+ .debug_str     0x000256b5       0xb2 ../../examples/Demo/lib/libtySDK.a(ftsystem.c.obj)
                                0x3038 (size before relaxing)
- .debug_str     0x00025750     0x2373 ../../examples/Demo/lib/libtySDK.a(sfnt.c.obj)
+ .debug_str     0x00025767     0x2373 ../../examples/Demo/lib/libtySDK.a(sfnt.c.obj)
                                0x82cd (size before relaxing)
- .debug_str     0x00027ac3      0xf0a ../../examples/Demo/lib/libtySDK.a(smooth.c.obj)
+ .debug_str     0x00027ada      0xf0a ../../examples/Demo/lib/libtySDK.a(smooth.c.obj)
                                0x5398 (size before relaxing)
- .debug_str     0x000289cd     0x2d47 ../../examples/Demo/lib/libtySDK.a(truetype.c.obj)
+ .debug_str     0x000289e4     0x2d47 ../../examples/Demo/lib/libtySDK.a(truetype.c.obj)
                                0x90a3 (size before relaxing)
- .debug_str     0x0002b714       0x2d ../../examples/Demo/lib/libtySDK.a(syht_ascii.c.obj)
+ .debug_str     0x0002b72b       0x2d ../../examples/Demo/lib/libtySDK.a(syht_ascii.c.obj)
                                 0x5c5 (size before relaxing)
- .debug_str     0x0002b741       0x9a ../../examples/Demo/lib/libtySDK.a(CharacterEncodingProcess.c.obj)
+ .debug_str     0x0002b758       0x9a ../../examples/Demo/lib/libtySDK.a(CharacterEncodingProcess.c.obj)
                                0x2900 (size before relaxing)
- .debug_str     0x0002b7db      0x244 ../../examples/Demo/lib/libtySDK.a(Log.c.obj)
+ .debug_str     0x0002b7f2      0x244 ../../examples/Demo/lib/libtySDK.a(Log.c.obj)
                                0x274c (size before relaxing)
- .debug_str     0x0002ba1f       0x90 ../../examples/Demo/lib/libtySDK.a(comprs.c.obj)
+ .debug_str     0x0002ba36       0x90 ../../examples/Demo/lib/libtySDK.a(comprs.c.obj)
                                0x228b (size before relaxing)
- .debug_str     0x0002baaf       0x8c ../../examples/Demo/lib/libtySDK.a(drv_circle_buf.c.obj)
+ .debug_str     0x0002bac6       0x8c ../../examples/Demo/lib/libtySDK.a(drv_circle_buf.c.obj)
                                 0x6ce (size before relaxing)
- .debug_str     0x0002bb3b       0xe6 ../../examples/Demo/lib/libtySDK.a(rtc.c.obj)
+ .debug_str     0x0002bb52       0xe6 ../../examples/Demo/lib/libtySDK.a(rtc.c.obj)
                                0x2484 (size before relaxing)
- .debug_str     0x0002bc21       0x43 ../../examples/Demo/lib/libtySDK.a(CommunicationBuffer.c.obj)
+ .debug_str     0x0002bc38       0x43 ../../examples/Demo/lib/libtySDK.a(CommunicationBuffer.c.obj)
                                0x24c2 (size before relaxing)
- .debug_str     0x0002bc64       0x40 ../../examples/Demo/lib/libtySDK.a(font.c.obj)
+ .debug_str     0x0002bc7b       0x40 ../../examples/Demo/lib/libtySDK.a(font.c.obj)
                                0x2334 (size before relaxing)
- .debug_str     0x0002bca4       0xbe ../../examples/Demo/lib/libtySDK.a(barcode.c.obj)
+ .debug_str     0x0002bcbb       0xbe ../../examples/Demo/lib/libtySDK.a(barcode.c.obj)
                                0x2339 (size before relaxing)
- .debug_str     0x0002bd62      0x33f ../../examples/Demo/lib/libtySDK.a(qr.c.obj)
+ .debug_str     0x0002bd79      0x33f ../../examples/Demo/lib/libtySDK.a(qr.c.obj)
                                0x2a7b (size before relaxing)
- .debug_str     0x0002c0a1       0xb8 ../../examples/Demo/lib/libtySDK.a(qrcnv_bmp.c.obj)
+ .debug_str     0x0002c0b8       0xb8 ../../examples/Demo/lib/libtySDK.a(qrcnv_bmp.c.obj)
                                0x26a5 (size before relaxing)
- .debug_str     0x0002c159       0x5d ../../examples/Demo/lib/libtySDK.a(ftdebug.c.obj)
+ .debug_str     0x0002c170       0x5d ../../examples/Demo/lib/libtySDK.a(ftdebug.c.obj)
                                0x2252 (size before relaxing)
- .debug_str     0x0002c1b6       0xc5 ../../examples/Demo/lib/libtySDK.a(ftfile.c.obj)
+ .debug_str     0x0002c1cd       0xc5 ../../examples/Demo/lib/libtySDK.a(ftfile.c.obj)
                                0x2318 (size before relaxing)
- .debug_str     0x0002c27b       0xfa ../../examples/Demo/lib/libtySDK.a(compress.c.obj)
+ .debug_str     0x0002c292       0xfa ../../examples/Demo/lib/libtySDK.a(compress.c.obj)
                                0x2331 (size before relaxing)
- .debug_str     0x0002c375      0x61e ../../examples/Demo/lib/libtySDK.a(deflate.c.obj)
+ .debug_str     0x0002c38c      0x61e ../../examples/Demo/lib/libtySDK.a(deflate.c.obj)
                                0x2a14 (size before relaxing)
- .debug_str     0x0002c993      0x239 ../../examples/Demo/lib/libtySDK.a(trees.c.obj)
+ .debug_str     0x0002c9aa      0x239 ../../examples/Demo/lib/libtySDK.a(trees.c.obj)
                                0x28b4 (size before relaxing)
- .debug_str     0x0002cbcc       0x9a ../../examples/Demo/lib/libtySDK.a(zutil.c.obj)
+ .debug_str     0x0002cbe3       0x9a ../../examples/Demo/lib/libtySDK.a(zutil.c.obj)
                                0x22c7 (size before relaxing)
- .debug_str     0x0002cc66       0x40 ../../examples/Demo/lib/libtySDK.a(CharWindows1256.c.obj)
+ .debug_str     0x0002cc7d       0x40 ../../examples/Demo/lib/libtySDK.a(CharWindows1256.c.obj)
                                 0x1eb (size before relaxing)
- .debug_str     0x0002cca6       0x8f ../../examples/Demo/lib/libtySDK.a(adler32.c.obj)
+ .debug_str     0x0002ccbd       0x8f ../../examples/Demo/lib/libtySDK.a(adler32.c.obj)
                                0x2289 (size before relaxing)
- .debug_str     0x0002cd35       0xca ../../examples/Demo/lib/libtySDK.a(crc32.c.obj)
+ .debug_str     0x0002cd4c       0xca ../../examples/Demo/lib/libtySDK.a(crc32.c.obj)
                                0x22da (size before relaxing)
- .debug_str     0x0002cdff      0x213 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
+ .debug_str     0x0002ce16      0x213 ../../examples/Demo/lib/libtyEmvKernel.a(Lib_emv.c.obj)
                                 0xaae (size before relaxing)
- .debug_str     0x0002d012     0x1222 ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
+ .debug_str     0x0002d029     0x1222 ../../examples/Demo/lib/libtyEmvKernel.a(EmvInterface.c.obj)
                                0x2461 (size before relaxing)
 
 .debug_frame    0x00000000    0x167d0
