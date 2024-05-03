@@ -2773,10 +2773,30 @@ static short UIMoreMenu_1(int timeout) {
     };
     return UICreatSubMenu(timeout, /*MENU_MORE*/ STRING_RESOURCE_MORE, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
-
+static short UIReports(int timeout) {
+    OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
+    STMenu menuList[] = {
+        {/*MENU_MAINTENANCE*/ STRING_RESOURCE_TRANSACTIONS_TOTALLY, UIEnterMaintenanceMode, timeout},
+//         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_MAINTENANCE, UIEnterMaintenanceMode, timeout},
+//         {/*MENU_SELF_CHECK*/ STRING_RESOURCE_SELF_CHECK, UISelfCheckMenu, timeout},
+//         {/*MENU_DEBUG_SWITCH*/ STRING_RESOURCE_DEBUG_OUTPUT, UIDebugSwitchSet, timeout},
+//         {/*MENU_USB_MODE*/ STRING_RESOURCE_USB_MODE, UIEnterUsbMode, timeout},
+//         {STRING_RESOURCE_NET_SETTING /*MENU_NET_SETTING*/, UINetSet, timeout},
+//         {STRING_RESOURCE_BRIGHTNESS /*MENU_BRIGHTNESS*/, UIBrightSet, timeout},
+//         {STRING_RESOURCE_SYSTEM_TIME /*MENU_SYSTIME_SETTING*/, UISysTimeSet, timeout},
+//         {STRING_RESOURCE_BEEP /*MENU_BEEP*/, UIBeepSet, timeout},
+//         {STRING_RESOURCE_THEME_COLOR /*MENU_THEME_COLOR*/, UIColorSet, timeout},
+// #if (MULTI_LANGUAGE_EN == 1)
+//         {STRING_RESOURCE_LANGUAGE /*MENU_LANGUAGE_SETTING*/, LanguageMenuSet, timeout},
+// #endif
+//         {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
+    };
+    return UICreatSubMenu(timeout, /*MENU_MORE*/ STRING_RESOURCE_MORE, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
+}
 static short UIMoreMenu(int timeout) {
     OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
     STMenu menuList[] = {
+        {/*MENU_MAINTENANCE*/ STRING_RESOURCE_REPORTS, UIReports, timeout},
         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_MAINTENANCE, UIEnterMaintenanceMode, timeout},
         {/*MENU_SELF_CHECK*/ STRING_RESOURCE_SELF_CHECK, UISelfCheckMenu, timeout},
         {/*MENU_DEBUG_SWITCH*/ STRING_RESOURCE_DEBUG_OUTPUT, UIDebugSwitchSet, timeout},

@@ -37,6 +37,7 @@
         "xmemory": "c",
         "string_view": "c",
         "printerfont.h": "c",
-        "libalgorithm.h": "c"
+        "libalgorithm.h": "c",
+        "typeinfo": "c"
     }
 }

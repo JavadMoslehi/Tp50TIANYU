@@ -84,10 +84,14 @@
 #define STRING_RESOURCE_PAPER_RAN_OUT_OF systemLanguage_getString("کاغذ تمام شده", "Out of paper", "Fora do papel")
 #define STRING_RESOURCE_PUT_A_NEW_ROLL systemLanguage_getString("رول جدید بگذارید", "Add paper[Enter]", "Adicionar papel[Enter]")
 #define STRING_RESOURCE_PRINTING systemLanguage_getString("اماده ی چاپ", "Printing ...", "Imprimindo ...")
+#define STRING_RESOURCE_REPORTS systemLanguage_getString("گزارشات", "Reports", "Relatórios")
 #define STRING_RESOURCE_MAINTENANCE systemLanguage_getString("دانلود اپلیکیشن", "Maintenance", "Manutencao")
 #define STRING_RESOURCE_SELF_CHECK systemLanguage_getString("تست سیستمی", "Self Check", "Verificacao dispositivo")
 #define STRING_RESOURCE_DEBUG_OUTPUT systemLanguage_getString("خروجی دیباگ", "Debug switch", "Depuracao")
 #define STRING_RESOURCE_USB_MODE systemLanguage_getString("حالت یو اس بی", "USB Mode", "Modo USB")
+
+#define STRING_RESOURCE_TRANSACTIONS_TOTALLY systemLanguage_getString("همه تراکنش ها", "Transactions totally", "transações totalmente")
+
 
 // #define STRING_RESOURCE_OFF_IN_THE_BRACE systemLanguage_getString("{خاموش}", "[OFF]", "[Desligado]")
 // #define STRING_RESOURCE_ON_TO_DEBUG_TOOLS systemLanguage_getString("{روشن} به ابزار دیباگ", "[ON] To debug tools", "[Ligado] debug")
