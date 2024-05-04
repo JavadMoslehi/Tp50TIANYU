@@ -678,7 +678,7 @@ bool transaction_saveAtLastTransaction(Transaction* __this__) {
     Transaction transaction = {0};
     transaction_clearEncryptedPin1(&transaction, __this__);
     transaction_debug(DEBUG_LEVEL_ON_TRANSACTION_VALUE, __FILE__, __func__, __LINE__, "transaction to be saved: ", &transaction);
-    bool resultOfSaving = fileManagement_writeObjectIntoFileByName(TRANSACTION_FILE_NAME_LAST_TRANSACTION, &transaction, sizeof(transaction));
+    bool resultOfSaving = fileManagement_writeByFileName(TRANSACTION_FILE_NAME_LAST_TRANSACTION, &transaction, sizeof(transaction));
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "resultOfSaving: %s", string_boolalpha(resultOfSaving));
     return resultOfSaving;
 }
@@ -763,7 +763,7 @@ bool transaction_isOk(Transaction* __this__) {
 
 TODO(must be checked)
 bool transaction_isThereAnythingForSending(uint8_t* fileName) {
-    bool fileExistanceStatus = fileManagement_isExistFileByName(fileName);
+    bool fileExistanceStatus = fileManagement_isExistByFileName(fileName);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "fileExistanceStatus: %s", string_boolalpha(fileExistanceStatus));
     return fileExistanceStatus;
 }
@@ -804,17 +804,17 @@ bool transaction_shouldBeReversed(Transaction* __this__) {
     return true;
 }
 bool transaction_deleteLastTransaction() {
-    return fileManagement_deleteFileByName(TRANSACTION_FILE_NAME_LAST_TRANSACTION);
+    return fileManagement_deleteByFileName(TRANSACTION_FILE_NAME_LAST_TRANSACTION);
 }
 bool transaction_isExistLastTransaction() {
-    return fileManagement_isExistFileByName(TRANSACTION_FILE_NAME_LAST_TRANSACTION);
+    return fileManagement_isExistByFileName(TRANSACTION_FILE_NAME_LAST_TRANSACTION);
 }
 bool transaction_readLastTransaction(Transaction* outputTransaction) {
     bool result = false;
     if (outputTransaction) {
         Transaction transaction;
         transaction_reset(&transaction);
-        if (result = fileManagement_readObjectFromFileByName(TRANSACTION_FILE_NAME_LAST_TRANSACTION, &transaction, sizeof(Transaction))) {
+        if (result = fileManagement_readByFileName(TRANSACTION_FILE_NAME_LAST_TRANSACTION, &transaction, sizeof(Transaction))) {
             transaction_reset(outputTransaction);
             memmove(outputTransaction, &transaction, sizeof(Transaction));
         }
@@ -838,7 +838,7 @@ bool transaction_hasBeenPassedMoreThanOneDay(Transaction* __this__) {
     }
     return result;
 }
-Transaction* Transaction_copy(Transaction* __this__, Transaction* output) {
+Transaction* transaction_copy(Transaction* __this__, Transaction* output) {
     if (__this__ || output) {
         transaction_reset(output);
         memmove(output, __this__, sizeof(Transaction));
@@ -849,7 +849,7 @@ bool transaction_copyFinancial(Transaction* __this__, Transaction* outputTransac
     bool result = false;
     if (transaction_isFinancial(__this__) && outputTransaction) {
         //======================================================================================================================
-        Transaction_copy(__this__, outputTransaction);
+        transaction_copy(__this__, outputTransaction);
         outputTransaction->responseCode = -1;
         outputTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_SUCCESSFUL;
         //======================================================================================================================

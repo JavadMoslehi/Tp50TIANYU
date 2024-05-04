@@ -344,7 +344,7 @@ bool transaction_isExistLastTransaction();
 bool transaction_readLastTransaction(Transaction* outputTransaction);
 //=======================================================================================================================================
 bool transaction_hasBeenPassedMoreThanOneDay(Transaction* __this__);
-Transaction* Transaction_copy(Transaction* __this__, Transaction* output);
+Transaction* transaction_copy(Transaction* __this__, Transaction* output);
 bool transaction_copyFinancial(Transaction* __this__, Transaction* outputTransaction);
 bool transaction_convertFinancialToVerify(Transaction* __this__, Transaction* outputVerifyTransaction);
 bool transaction_convertFinancialToReversal(Transaction* __this__, Transaction* outputReversalTransaction);

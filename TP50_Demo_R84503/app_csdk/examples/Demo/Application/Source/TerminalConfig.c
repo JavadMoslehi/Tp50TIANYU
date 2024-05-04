@@ -82,16 +82,16 @@ bool terminalconfig_load(void) {
     //=============================================================================================
     FileManagement* fileManagement;
     bool resultOfLoading = false;
-    if (fileManagement = fileManagement_openFile(fileName)) {
+    if (fileManagement = fileManagement_open(fileName)) {
         // if (fileManagement = fileManagement_openOtherwiseCreate(fileName)) {
-        if (fileManagement_readObjectFromFile(fileManagement, &terminalConfig, sizeof(terminalConfig)) == sizeof(terminalConfig)) {
+        if (fileManagement_read(fileManagement, &terminalConfig, sizeof(terminalConfig)) == sizeof(terminalConfig)) {
             // TerminalConfig t;
             // memset(&t, 0, sizeof(TerminalConfig));
             // bool resultOfContent = (memcmp(&terminalConfig, &t, sizeof(TerminalConfig)) == 0);
             // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfContent: %s", string_boolalpha(resultOfContent));
             resultOfLoading = true;
         }
-        fileManagement_closeFile(fileManagement);
+        fileManagement_close(fileManagement);
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfLoading: %s", string_boolalpha(resultOfLoading));
     return resultOfLoading;
@@ -102,17 +102,17 @@ bool terminalConfig_save(void) {
     //=====================================================================================================
     bool resultOfSaving = false;
     FileManagement* fileManagement;
-    if (!(fileManagement = fileManagement_openFile(fileName))) {
+    if (!(fileManagement = fileManagement_open(fileName))) {
         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "file did not open and it must be created");
-        if (!(fileManagement = fileManagement_createFile(fileName))) {
+        if (!(fileManagement = fileManagement_create(fileName))) {
             // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "file did not create");
         }
     }
     if (fileManagement) {
-        if (fileManagement_writeObjectIntoFile(fileManagement, &terminalConfig, sizeof(terminalConfig)) == sizeof(terminalConfig)) {
+        if (fileManagement_write(fileManagement, &terminalConfig, sizeof(terminalConfig)) == sizeof(terminalConfig)) {
             resultOfSaving = true;
         }
-        fileManagement_closeFile(fileManagement);
+        fileManagement_close(fileManagement);
     }
     //=====================================================================================================
     // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfSaving: %s", string_boolalpha(resultOfSaving));
@@ -120,16 +120,16 @@ bool terminalConfig_save(void) {
 }
 bool terminalConfig_delete() {
     char fileName[64 + 1] = {0};
-    fileManagement_isExistFileByName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
-    fileManagement_deleteFileByName(fileName);
-    return fileManagement_isExistFileByName(fileName);
+    fileManagement_isExistByFileName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
+    fileManagement_deleteByFileName(fileName);
+    return fileManagement_isExistByFileName(fileName);
 }
 void terminalConfig_initialize(bool (*deleteConfig)()) {
     char fileName[64 + 1] = {0};
-    bool existFile = fileManagement_isExistFileByName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
+    bool existFile = fileManagement_isExistByFileName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "existFile: %s", string_boolalpha(existFile));
     deleteConfig ? deleteConfig() : NULL;
-    existFile = fileManagement_isExistFileByName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
+    existFile = fileManagement_isExistByFileName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "existFile: %s", string_boolalpha(existFile));
     if (!terminalconfig_load()) {
         memset(&terminalConfig, 0, sizeof(terminalConfig));
@@ -1042,7 +1042,7 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
 //         return outputArrayRealLength;
 //     }
 //     //=================================================================================================================================
-//     fileManagement_readObjectFromFileByName()
+//     fileManagement_readByFileName()
 
 //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "outputArrayRealLength: %ull", outputArrayRealLength);
 //     return outputArrayRealLength;

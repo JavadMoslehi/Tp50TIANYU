@@ -39,48 +39,49 @@ typedef struct {
     int32_t handle;
 } FileManagement;
 //=======================================================================================================================================
-bool fileManagement_isValid(const FileManagement* const __this__) ;
+bool fileManagement_isValid(const FileManagement* const __this__);
 //=======================================================================================================================================
-FileManagement* fileManagement_createFile(const int8_t* const fileName) ;
+FileManagement* fileManagement_create(const int8_t* const fileName);
 //=======================================================================================================================================
-FileManagement* fileManagement_openFile(const int8_t* const fileName) ;
+FileManagement* fileManagement_open(const int8_t* const fileName);
 //=======================================================================================================================================
-FileManagement* fileManagement_openOtherwiseCreate(const int8_t* const fileName) ;
+FileManagement* fileManagement_openOtherwiseCreate(const int8_t* const fileName);
 //=======================================================================================================================================
-bool fileManagement_closeFile(FileManagement* const __this__) ;
+bool fileManagement_close(FileManagement* const __this__);
 //=======================================================================================================================================
-bool fileManagement_deleteFileByName(const int8_t* const fileName) ;
+bool fileManagement_deleteByFileName(const int8_t* const fileName);
 //=======================================================================================================================================
-bool fileManagement_deleteFile(FileManagement* __this__) ;
+bool fileManagement_delete(FileManagement* __this__);
 //=======================================================================================================================================
-int32_t fileManagement_readObjectFromFile(FileManagement* const __this__, void* outputObject, size_t outputObjectLength) ;
+int32_t fileManagement_read(FileManagement* const __this__, void* outputObject, size_t outputObjectLength);
 //=======================================================================================================================================
-bool fileManagement_readObjectFromFileByName(const char* const fileName, void* outputObject, size_t outputObjectLength) ;
+bool fileManagement_readByFileName(const char* const fileName, void* outputObject, size_t outputObjectLength);
 //=======================================================================================================================================
-int32_t fileManagement_writeObjectIntoFile(FileManagement* const __this__, void* inputObject, size_t inputObjectLength) ;
+bool fileManagement_readCurrentObject(FileManagement* __this__, void* outputObject, size_t outputObjectLength);
 //=======================================================================================================================================
-bool fileManagement_writeObjectIntoFileByName(const int8_t* const fileName, void* inputObject, size_t inputObjectLength) ;
+int32_t fileManagement_write(FileManagement* const __this__, void* inputObject, size_t inputObjectLength);
 //=======================================================================================================================================
-int32_t fileManagement_seekInFile(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) ;
-bool fileManagement_isSeekInFile(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) ;
-int32_t fileManagement_getOffset(DirectionOfMoveInFile directionOfMoveInFile, int32_t numberOfBytes) ;
+bool fileManagement_writeByFileName(const int8_t* const fileName, void* inputObject, size_t inputObjectLength);
 //=======================================================================================================================================
-const int32_t fileManagement_getFileSizeByName(const int8_t* const fileName) ;
+int32_t fileManagement_seek(FileManagement* const __this__, int32_t offset, FileSeek fromWhere);
+bool fileManagement_isSeeked(FileManagement* const __this__, int32_t offset, FileSeek fromWhere);
+int32_t fileManagement_getOffset(DirectionOfMoveInFile directionOfMoveInFile, int32_t numberOfBytes);
 //=======================================================================================================================================
-const int32_t fileManagement_getFileSize(FileManagement* const __this__) ;
+const int64_t fileManagement_getSizeByFileName(const int8_t* const fileName);
 //=======================================================================================================================================
-size_t fileManagement_getObjectCountByName(const int8_t* const fileName, size_t sizeOfObject) ;
+const int64_t fileManagement_getSize(FileManagement* const __this__);
 //=======================================================================================================================================
-size_t fileManagement_getObjectCount(FileManagement* const __this__, size_t sizeOfObject) ;
+size_t fileManagement_getCountOfObjectByFileName(const int8_t* const fileName, size_t sizeOfObject);
 //=======================================================================================================================================
-bool fileManagement_isExistFileByName(const int8_t* const fileName) ;
-bool fileManagement_isExistFile(const FileManagement* const __this__) ;
+size_t fileManagement_getCountOfObject(FileManagement* const __this__, size_t sizeOfObject);
 //=======================================================================================================================================
-bool fileManagement_isOpenedFile(FileManagement* __this__) ;
+bool fileManagement_isExistByFileName(const int8_t* const fileName);
+bool fileManagement_isExist(const FileManagement* const __this__);
+//=======================================================================================================================================
+bool fileManagement_isOpenedFile(FileManagement* __this__);
 //=======================================================================================================================================
 TODO(must be tested correctly)
-int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* inputObject, size_t inputObjectLength) ;
+int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* inputObject, size_t inputObjectLength);
 //=======================================================================================================================================
-
 
 #endif

@@ -5,7 +5,7 @@ static const int32_t fileManagement_getHandle(FileManagement* __this__) {
         return -1;
     }
     return __this__->handle;
-}//=======================================================================================================================================
+}  //=======================================================================================================================================
 static void fileManagement_setName(FileManagement* __this__, const int8_t* const name) {
     if (!__this__) {
         return;
@@ -23,26 +23,26 @@ static void fileManagement_setName(FileManagement* __this__, const int8_t* const
         lengthCanBeCopied = sizeof(__this__->name) - 1;
     }
     strncpy(__this__->name, name, lengthCanBeCopied);
-}//=======================================================================================================================================
+}  //=======================================================================================================================================
 static const int8_t* const fileManagement_getName(FileManagement* __this__) {
     if (!__this__) {
         return NULL;
     }
     return __this__->name;
-}//=======================================================================================================================================
+}  //=======================================================================================================================================
 static FileManagement* const fileManagement_fileManagement(const int8_t* const fileName, bool creatingModeStatus) {
     if (!string_hasContent(fileName)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
         return (FileManagement* const)NULL;
     }
-    
+
     FileManagement* fileManagement = (FileManagement*)Lib_malloc(sizeof(FileManagement));
     if (!fileManagement) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
         return (FileManagement* const)NULL;
     }
     memset(fileManagement, 0, sizeof(FileManagement));
-    
+
     int32_t mode = 0;
     switch (creatingModeStatus) {
         case true:
@@ -70,25 +70,25 @@ bool fileManagement_isValid(const FileManagement* const __this__) {
     return __this__ && (fileManagement_getHandle(__this__) >= 0) && string_hasContent(fileManagement_getName(__this__));
 }
 //=======================================================================================================================================
-FileManagement* fileManagement_createFile(const int8_t* const fileName) {
+FileManagement* fileManagement_create(const int8_t* const fileName) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
     return fileManagement_fileManagement(fileName, true);
 }
 //=======================================================================================================================================
-FileManagement* fileManagement_openFile(const int8_t* const fileName) {
+FileManagement* fileManagement_open(const int8_t* const fileName) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
     return fileManagement_fileManagement(fileName, false);
 }
 //=======================================================================================================================================
 FileManagement* fileManagement_openOtherwiseCreate(const int8_t* const fileName) {
-    FileManagement* fileManagement = fileManagement_openFile(fileName);
+    FileManagement* fileManagement = fileManagement_open(fileName);
     if (!fileManagement) {
-        fileManagement = fileManagement_createFile(fileName);
+        fileManagement = fileManagement_create(fileName);
     }
     return fileManagement;
 }
 //=======================================================================================================================================
-bool fileManagement_closeFile(FileManagement* const __this__) {
+bool fileManagement_close(FileManagement* const __this__) {
     bool result = false;
     if (fileManagement_isValid(__this__)) {
         if (Lib_FileClose(__this__->handle) == 0) {
@@ -99,7 +99,7 @@ bool fileManagement_closeFile(FileManagement* const __this__) {
     return result;
 }
 //=======================================================================================================================================
-bool fileManagement_deleteFileByName(const int8_t* const fileName) {
+bool fileManagement_deleteByFileName(const int8_t* const fileName) {
     bool result = false;
     if (string_hasContent(fileName)) {
         result = (Lib_FileRemove(fileName) == 0);
@@ -107,19 +107,19 @@ bool fileManagement_deleteFileByName(const int8_t* const fileName) {
     return result;
 }
 //=======================================================================================================================================
-bool fileManagement_deleteFile(FileManagement* __this__) {
+bool fileManagement_delete(FileManagement* __this__) {
     bool result = false;
     if (fileManagement_isValid(__this__)) {
         int8_t fileName[FILE_MANAGEMENT_MAXIMUM_NAME_LENGTH + 1] = {0};
         strcpy(fileName, fileManagement_getName(__this__));
-        if (fileManagement_closeFile(__this__)) {
-            result = fileManagement_deleteFileByName(fileName);
+        if (fileManagement_close(__this__)) {
+            result = fileManagement_deleteByFileName(fileName);
         }
     }
     return result;
 }
 //=======================================================================================================================================
-int32_t fileManagement_readObjectFromFile(FileManagement* const __this__, void* outputObject, size_t outputObjectLength) {
+int32_t fileManagement_read(FileManagement* const __this__, void* outputObject, size_t outputObjectLength) {
     if (!fileManagement_isValid(__this__) || !outputObject || (((int64_t)outputObjectLength) <= 0)) {
         return -1;
     }
@@ -127,21 +127,18 @@ int32_t fileManagement_readObjectFromFile(FileManagement* const __this__, void* 
     return outputObjectLengthRead;
 }
 //=======================================================================================================================================
-bool fileManagement_readObjectFromFileByName(const char* const fileName, void* outputObject, size_t outputObjectLength) {
+bool fileManagement_readByFileName(const char* const fileName, void* outputObject, size_t outputObjectLength) {
     bool resultOfReading = false;
-
     FileManagement* fileManagement = NULL;
-    if (fileManagement = fileManagement_openFile(fileName)) {
-        if (fileManagement_readObjectFromFile(fileManagement, outputObject, outputObjectLength) == outputObjectLength) {
-            resultOfReading = true;
-        }
-        fileManagement_closeFile(fileManagement);
+    if (fileManagement = fileManagement_open(fileName)) {
+        resultOfReading = (fileManagement_read(fileManagement, outputObject, outputObjectLength) == outputObjectLength);
+        fileManagement_close(fileManagement);
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "resultOfReading: %s", string_boolalpha(resultOfReading));
     return resultOfReading;
 }
 //=======================================================================================================================================
-int32_t fileManagement_writeObjectIntoFile(FileManagement* const __this__, void* inputObject, size_t inputObjectLength) {
+int32_t fileManagement_write(FileManagement* const __this__, void* inputObject, size_t inputObjectLength) {
     if (!fileManagement_isValid(__this__) || !inputObject || (((int64_t)inputObjectLength) <= 0)) {
         return -1;
     }
@@ -149,26 +146,24 @@ int32_t fileManagement_writeObjectIntoFile(FileManagement* const __this__, void*
     return inputObjectLengthWritten;
 }
 //=======================================================================================================================================
-bool fileManagement_writeObjectIntoFileByName(const int8_t* const fileName, void* inputObject, size_t inputObjectLength) {
+bool fileManagement_writeByFileName(const int8_t* const fileName, void* inputObject, size_t inputObjectLength) {
     bool resultOfWriting = false;
     FileManagement* fileManagement = NULL;
-    if (!(fileManagement = fileManagement_openFile(fileName))) {
+    if (!(fileManagement = fileManagement_open(fileName))) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "%s did not open and it must be created", fileName);
-        if (!(fileManagement = fileManagement_createFile(fileName))) {
+        if (!(fileManagement = fileManagement_create(fileName))) {
             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "%s did not create", fileName);
         }
     }
     if (fileManagement) {
-        if (fileManagement_writeObjectIntoFile(fileManagement, inputObject, inputObjectLength) == inputObjectLength) {
-            resultOfWriting = true;
-        }
-        fileManagement_closeFile(fileManagement);
+        resultOfWriting = (fileManagement_write(fileManagement, inputObject, inputObjectLength) == inputObjectLength);
+        fileManagement_close(fileManagement);
     }
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "resultOfWriting: %s", string_boolalpha(resultOfWriting));
     return resultOfWriting;
 }
 //=======================================================================================================================================
-int32_t fileManagement_seekInFile(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) {
+int32_t fileManagement_seek(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) {
     uint8_t seekWhere;
     switch (fromWhere) {
         case FILE_SEEK_FROM_START:
@@ -183,8 +178,9 @@ int32_t fileManagement_seekInFile(FileManagement* const __this__, int32_t offset
     }
     return Lib_FileSeek(fileManagement_getHandle(__this__), (int32_t)offset, (uint8_t)seekWhere);
 }
-bool fileManagement_isSeekInFile(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) {
-    return (fileManagement_seekInFile(__this__, offset, fromWhere) == 0);
+
+bool fileManagement_isSeeked(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) {
+    return (fileManagement_seek(__this__, offset, fromWhere) == 0);
 }
 int32_t fileManagement_getOffset(DirectionOfMoveInFile directionOfMoveInFile, int32_t numberOfBytes) {
     int32_t offset = 0;
@@ -202,21 +198,21 @@ int32_t fileManagement_getOffset(DirectionOfMoveInFile directionOfMoveInFile, in
     return offset;
 }
 //=======================================================================================================================================
-const int32_t fileManagement_getFileSizeByName(const int8_t* const fileName) {
-    int32_t result = (int32_t)Lib_FileSize(fileName);
+const int64_t fileManagement_getSizeByFileName(const int8_t* const fileName) {
+    int64_t result = (int64_t)Lib_FileSize(fileName);
     return (result < 0) ? 0 : result;
 }
 //=======================================================================================================================================
-const int32_t fileManagement_getFileSize(FileManagement* const __this__) {
-    return fileManagement_getFileSizeByName(fileManagement_getName(__this__));
+const int64_t fileManagement_getSize(FileManagement* const __this__) {
+    return fileManagement_isValid(__this__) ? fileManagement_getSizeByFileName(fileManagement_getName(__this__)) : 0;
 }
 //=======================================================================================================================================
-size_t fileManagement_getObjectCountByName(const int8_t* const fileName, size_t sizeOfObject) {
-    return (size_t)(fileManagement_getFileSizeByName(fileName) / sizeOfObject);
+size_t fileManagement_getCountOfObjectByFileName(const int8_t* const fileName, size_t sizeOfObject) {
+    return (size_t)(fileManagement_getSizeByFileName(fileName) / sizeOfObject);
 }
 //=======================================================================================================================================
-size_t fileManagement_getObjectCount(FileManagement* const __this__, size_t sizeOfObject) {
-    return (size_t)(fileManagement_getFileSize(__this__) / sizeOfObject);
+size_t fileManagement_getCountOfObject(FileManagement* const __this__, size_t sizeOfObject) {
+    return (size_t)(fileManagement_getSize(__this__) / sizeOfObject);
 }
 //=======================================================================================================================================
 
@@ -226,7 +222,7 @@ size_t fileManagement_getObjectCount(FileManagement* const __this__, size_t size
 // 	unsigned char* pFileData = NULL;
 // 	unsigned short wLen;
 // 	unsigned long dwSegment = 512;
-// 	unsigned long dwFileLen = fileManagement_getFileSizeByName(oldName);
+// 	unsigned long dwFileLen = fileManagement_getSizeByFileName(oldName);
 // 	unsigned long i = 0;
 //
 // 	dwSegment = dwFileLen;
@@ -234,27 +230,27 @@ size_t fileManagement_getObjectCount(FileManagement* const __this__, size_t size
 // 		return -1;
 //
 // 	pFileData = (unsigned char*)malloc(dwSegment);
-// 	pTempFile = fileManagement_createFile(newName);
+// 	pTempFile = fileManagement_create(newName);
 // 	if (!pTempFile)
 // 	{
-// 		fileManagement_closeFile(pTempFile);
+// 		fileManagement_close(pTempFile);
 // 		return -1;
 // 	}
 //
-// 	pFile = fileManagement_openFile(oldName);
+// 	pFile = fileManagement_open(oldName);
 // 	wLen = (unsigned short) dwSegment;
 // 	while (i < dwFileLen) {
-// 		fileManagement_seekInFile(pFile, i, FILE_SEEK_FROM_START);
-// 		fileManagement_readObjectFromFile(pFile, pFileData, wLen);
-// 		fileManagement_writeObjectIntoFile(pTempFile, pFileData, wLen);
+// 		fileManagement_seek(pFile, i, FILE_SEEK_FROM_START);
+// 		fileManagement_read(pFile, pFileData, wLen);
+// 		fileManagement_write(pTempFile, pFileData, wLen);
 //
 // 		i += wLen;
 // 	}
 //
 // 	free(pFileData);
-// 	fileManagement_closeFile(pFile);
-// 	fileManagement_closeFile(pTempFile);
-// 	fileManagement_deleteFileByName(oldName);
+// 	fileManagement_close(pFile);
+// 	fileManagement_close(pTempFile);
+// 	fileManagement_deleteByFileName(oldName);
 // 	oldName = NULL;
 //
 // 	return 0;
@@ -262,7 +258,7 @@ size_t fileManagement_getObjectCount(FileManagement* const __this__, size_t size
 //
 
 //=======================================================================================================================================
-bool fileManagement_isExistFileByName(const int8_t* const fileName) {
+bool fileManagement_isExistByFileName(const int8_t* const fileName) {
     if (string_hasContent(fileName)) {
         int32_t fileHandle = Lib_FileOpen(fileName, O_RDWR);
         if (fileHandle == -8009) {
@@ -275,27 +271,39 @@ bool fileManagement_isExistFileByName(const int8_t* const fileName) {
     }
     return false;
 }
-bool fileManagement_isExistFile(const FileManagement* const __this__) {
-    return (__this__ == NULL) ? (false) : (fileManagement_isExistFileByName(fileManagement_getName(__this__)));
+bool fileManagement_isExist(const FileManagement* const __this__) {
+    return fileManagement_isValid(__this__) ? fileManagement_isExistByFileName(fileManagement_getName(__this__)) : false;
 }
 //=======================================================================================================================================
 bool fileManagement_isOpenedFile(FileManagement* __this__) {
-    return (fileManagement_isValid(__this__)) ? (false) : (fileManagement_getHandle(__this__) >= 0);
+    return (fileManagement_isValid(__this__)) ?  (fileManagement_getHandle(__this__) >= 0) : false;
 }
 //=======================================================================================================================================
 TODO(must be tested correctly)
 int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* inputObject, size_t inputObjectLength) {
     FileManagement* fileManagement = (FileManagement*)NULL;
-    fileManagement = fileManagement_openFile((char*)fileName);
+    fileManagement = fileManagement_open((char*)fileName);
     if (!fileManagement) {
-        fileManagement = fileManagement_createFile((char*)fileName);
+        fileManagement = fileManagement_create((char*)fileName);
     }
     int32_t writtenBytes = 0;
     if (fileManagement) {
-        fileManagement_seekInFile(fileManagement, 0, FILE_SEEK_FROM_END);
-        writtenBytes = fileManagement_writeObjectIntoFile(fileManagement, inputObject, inputObjectLength);
+        fileManagement_seek(fileManagement, 0, FILE_SEEK_FROM_END);
+        writtenBytes = fileManagement_write(fileManagement, inputObject, inputObjectLength);
     }
-    fileManagement_closeFile(fileManagement);
+    fileManagement_close(fileManagement);
     return writtenBytes;
+}
+//=======================================================================================================================================
+TODOVAR(write it for write function)
+bool fileManagement_readCurrentObject(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
+    bool result = false;
+    if (fileManagement_isValid(__this__) && outputObject && fileManagement_isSeeked(__this__, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, outputObjectLength), FILE_SEEK_FROM_CURRENT)) {
+        memset(outputObject, 0, outputObjectLength);
+        if (fileManagement_read(__this__, &outputObject, outputObjectLength) == outputObjectLength) {
+            result = true;
+        }
+    }
+    return result;
 }
 //=======================================================================================================================================
