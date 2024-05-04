@@ -675,8 +675,8 @@ void terminalConfig_resetSubBusinessId(int32_t index) {
                      terminalConfig_resetSubTerminalId(index),
                      terminalConfig_resetSubMerchantId(index),
                      terminalConfig_resetSubMerchantName(index),
-                     terminalConfig_resetSubMerchantAddress(index),
                      terminalConfig_resetSubMerchantPhoneNumber(index),
+                     terminalConfig_resetSubMerchantAddress(index),
                      terminalConfig_resetSubMerchantPostalCode(index))
                : NULL;
 }

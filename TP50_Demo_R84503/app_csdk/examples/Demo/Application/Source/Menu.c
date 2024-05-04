@@ -2777,19 +2777,19 @@ static short UIReports(int timeout) {
     OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
     STMenu menuList[] = {
         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_TRANSACTIONS_TOTALLY, UIEnterMaintenanceMode, timeout},
-//         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_MAINTENANCE, UIEnterMaintenanceMode, timeout},
-//         {/*MENU_SELF_CHECK*/ STRING_RESOURCE_SELF_CHECK, UISelfCheckMenu, timeout},
-//         {/*MENU_DEBUG_SWITCH*/ STRING_RESOURCE_DEBUG_OUTPUT, UIDebugSwitchSet, timeout},
-//         {/*MENU_USB_MODE*/ STRING_RESOURCE_USB_MODE, UIEnterUsbMode, timeout},
-//         {STRING_RESOURCE_NET_SETTING /*MENU_NET_SETTING*/, UINetSet, timeout},
-//         {STRING_RESOURCE_BRIGHTNESS /*MENU_BRIGHTNESS*/, UIBrightSet, timeout},
-//         {STRING_RESOURCE_SYSTEM_TIME /*MENU_SYSTIME_SETTING*/, UISysTimeSet, timeout},
-//         {STRING_RESOURCE_BEEP /*MENU_BEEP*/, UIBeepSet, timeout},
-//         {STRING_RESOURCE_THEME_COLOR /*MENU_THEME_COLOR*/, UIColorSet, timeout},
-// #if (MULTI_LANGUAGE_EN == 1)
-//         {STRING_RESOURCE_LANGUAGE /*MENU_LANGUAGE_SETTING*/, LanguageMenuSet, timeout},
-// #endif
-//         {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
+        //         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_MAINTENANCE, UIEnterMaintenanceMode, timeout},
+        //         {/*MENU_SELF_CHECK*/ STRING_RESOURCE_SELF_CHECK, UISelfCheckMenu, timeout},
+        //         {/*MENU_DEBUG_SWITCH*/ STRING_RESOURCE_DEBUG_OUTPUT, UIDebugSwitchSet, timeout},
+        //         {/*MENU_USB_MODE*/ STRING_RESOURCE_USB_MODE, UIEnterUsbMode, timeout},
+        //         {STRING_RESOURCE_NET_SETTING /*MENU_NET_SETTING*/, UINetSet, timeout},
+        //         {STRING_RESOURCE_BRIGHTNESS /*MENU_BRIGHTNESS*/, UIBrightSet, timeout},
+        //         {STRING_RESOURCE_SYSTEM_TIME /*MENU_SYSTIME_SETTING*/, UISysTimeSet, timeout},
+        //         {STRING_RESOURCE_BEEP /*MENU_BEEP*/, UIBeepSet, timeout},
+        //         {STRING_RESOURCE_THEME_COLOR /*MENU_THEME_COLOR*/, UIColorSet, timeout},
+        // #if (MULTI_LANGUAGE_EN == 1)
+        //         {STRING_RESOURCE_LANGUAGE /*MENU_LANGUAGE_SETTING*/, LanguageMenuSet, timeout},
+        // #endif
+        //         {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
     };
     return UICreatSubMenu(timeout, /*MENU_MORE*/ STRING_RESOURCE_MORE, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
@@ -3317,6 +3317,28 @@ short UIICCardPayMenu(int timeout) {
                     //     // } else {
                     //     //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "connection is not established, ret: %hd", ret);
                     //     // }
+                    // }
+
+                    uint8_t valueHexString[50 + 1] = {0};
+                    strcpy(valueHexString, terminalConfig_getMainMerchantName());
+                    MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+
+                    uint8_t temporary[50 + 1] = {0};
+
+                    _ConvertUTF8_2_IranSystem(valueHexString, temporary);
+                    MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+
+                    // common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+                    // MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+
+                    // cnv_Convert2PAXCPS(temporary, -1, true);
+                    // MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+
+                    // uint8_t value[32 + 1] = {0};
+                    // _ConvertUTF8_2_IranSystem(temporary, value);
+                    // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    // if (string_hasContent(value)) {
+                    //     Lib_PrnStrEx(0, value, string_length(value));
                     // }
 
                 } break;

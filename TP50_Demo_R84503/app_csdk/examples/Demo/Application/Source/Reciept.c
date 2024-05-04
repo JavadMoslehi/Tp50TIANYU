@@ -199,6 +199,52 @@ bool reciept_printTransactionOwnerAndTitleAndResult_1(const Transaction *const t
 
     return true;
 }
+bool reciept_printMainMerchantNameAndPhoneNumber(RecieptSetting *recieptSetting) {
+    // if (!recieptSetting) {
+    //     return false;
+    // }
+    // //====================================================================================================================================================================
+    // uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    // uint8_t *p = STRING_EMPTY;
+    // //====================================================================================================================================================================
+    // p = terminalConfig_getMainMerchantName();
+    // string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
+    // //====================================================================================================================================================================
+    // p = "-";
+    // string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
+    // //====================================================================================================================================================================
+    // p = terminalConfig_getMainMerchantPhoneNumber();
+    // string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
+    // //====================================================================================================================================================================
+    // return reciept_printLine(recieptSetting, buffer);
+
+    if (!recieptSetting) {
+        return false;
+    }
+    //====================================================================================================================================================================
+    uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    uint8_t *p = STRING_EMPTY;
+    //====================================================================================================================================================================
+    p=terminalConfig_getMainMerchantName();
+    uint8_t merchantName[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    //strcpy(merchantName, p);
+    string_convertHexStringToUint8Array(merchantName, ARRAY_LENGTH(merchantName), p);
+    cnv_Convert2PAXCPS(merchantName, -1, true);
+    // uint8_t iranSystem[50+1]={0};
+    // _ConvertUTF8_2_IranSystem(merchantName, iranSystem);
+    // memset(merchantName, 0,sizeof(merchantName));
+    // strcpy(merchantName, iranSystem);
+    strncpy(buffer + string_length(buffer), merchantName, string_length(merchantName));
+    //====================================================================================================================================================================
+    p = "-";
+    string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    uint8_t merchantPhoneNumber[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    strcpy(merchantPhoneNumber, terminalConfig_getMainMerchantPhoneNumber());
+    strncpy(buffer + string_length(buffer), merchantPhoneNumber, string_length(merchantPhoneNumber));
+    //====================================================================================================================================================================
+    return reciept_printLine(recieptSetting, buffer);
+}
 bool reciept_printTransactionOwnerAndTitleAndResult(const Transaction *const thisTransaction, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) {
     if (!thisTransaction || recieptOwner == RECIEPT_OWNER_START || recieptOwner == RECIEPT_OWNER_END || !recieptSetting) {
         return false;
@@ -322,7 +368,6 @@ bool reciept_printField(RecieptSetting *recieptSetting, uint8_t *fieldName, uint
 }
 //==============================================================================================================================================================================
 
-// TODO:
 bool reciept_printCardNumber(const Transaction *const __this__) {
     uint8_t temporaryCardNumber[19 + 1] = {0};
     transaction_getCardNumber(__this__, temporaryCardNumber, ARRAY_LENGTH(temporaryCardNumber));
@@ -818,6 +863,22 @@ Again:
         return TY_ERR;
     }
     printer_printBitMap("printlogo.bmp");
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlign(&recieptSetting, PRINTER_ALIGN_TO_CENTER);
+            if (!reciept_printMainMerchantNameAndPhoneNumber(&recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
     //========================================================================================
     switch (__this__->cIsoMsgType) {
         default:

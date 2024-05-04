@@ -328,16 +328,16 @@ Transaction* const transaction_init(Transaction* const __this__, int8_t transact
     __this__->bIsReversal = false;
     strcpy(__this__->balance, "000000000000");
     //-----------------------------------------------------------------------------------------------------------------------
-    switch (__this__->cIsoMsgType)    {
-    case isoGetTerminalInformation:
-    __this__->traceNumber =1;
-        break;
-    
-    default:
-    __this__->traceNumber = terminalConfig_transactionSetting_getCurrentTraceNumber() + 1;
-        break;
+    switch (__this__->cIsoMsgType) {
+        case isoGetTerminalInformation:
+            __this__->traceNumber = 1;
+            break;
+
+        default:
+            __this__->traceNumber = terminalConfig_transactionSetting_getCurrentTraceNumber() + 1;
+            break;
     }
-    
+
     terminalConfig_transactionSetting_setCurrentTraceNumber(__this__->traceNumber);
     terminalConfig_save();
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "__this__->traceNumber: %d\n", __this__->traceNumber);
@@ -735,11 +735,11 @@ bool transaction_isOk(Transaction* __this__) {
                 // case 5:
                 case 91:
                 case -1:
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = false;
                     break;
                 default:
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = true;
                     break;
             }
@@ -747,11 +747,11 @@ bool transaction_isOk(Transaction* __this__) {
         case false: {
             switch (__this__->responseCode) {
                 case 0:
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = true;
                     break;
                 default:
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
                     result = false;
                     break;
             }
@@ -773,8 +773,7 @@ bool transaction_shouldBeReversed(Transaction* __this__) {
     //============================================================================================================================
     switch (transaction_isFinancial(__this__)) {
         case true:
-        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "")
-            break;
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "") break;
         case false:
             return false;
     }
@@ -1247,18 +1246,31 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
     uint8_t string2[150 + 1] = {0};
 
     switch (transaction_isOk(__this__)) {
-        case true:
-            strcpy(string1, STRING_RESOURCE_TRANSACTION_SUCCESSFULL);
-            break;
+        case true: {
+            //strcpy(string1, STRING_RESOURCE_TRANSACTION_SUCCESSFULL);
+        } break;
 
-        case false:
-            strcpy(string1, STRING_RESOURCE_TRANSACTION_UNSUCCESSFULL);
-            strcat(string1, " ");
+        case false: {
+            // strcpy(string1, STRING_RESOURCE_TRANSACTION_UNSUCCESSFULL);
+            // strcat(string1, " ");
+            // if (transaction_hasCommunicationError(__this__)) {
+            //     strcat(string1, transaction_getStringOfCommunicationError(__this__));
+            // } else {
+            //     //--------------------------------------------------------------------------
+            //     strcat(string1, STRING_RESOURCE_ERROR_CODE_WITH_QUOTATION_MARKS);
+            //     strcat(string1, " ");
+            //     uint8_t stringOfErrorCode[2 + 1] = {0};
+            //     sprintf(stringOfErrorCode, "%02d", __this__->responseCode);
+            //     strcat(string1, stringOfErrorCode);
+            //     //--------------------------------------------------------------------------
+            //     strcat(string2, transaction_getStringOfresponseCode(__this__));
+            //     //--------------------------------------------------------------------------
+            // }
             if (transaction_hasCommunicationError(__this__)) {
-                strcat(string1, transaction_getStringOfCommunicationError(__this__));
+                strcpy(string1, transaction_getStringOfCommunicationError(__this__));
             } else {
                 //--------------------------------------------------------------------------
-                strcat(string1, STRING_RESOURCE_ERROR_CODE_WITH_QUOTATION_MARKS);
+                strcpy(string1, STRING_RESOURCE_ERROR_CODE_WITH_QUOTATION_MARKS);
                 strcat(string1, " ");
                 uint8_t stringOfErrorCode[2 + 1] = {0};
                 sprintf(stringOfErrorCode, "%02d", __this__->responseCode);
@@ -1267,8 +1279,7 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
                 strcat(string2, transaction_getStringOfresponseCode(__this__));
                 //--------------------------------------------------------------------------
             }
-
-            break;
+        } break;
     }
     bool result1 = string_hasCapacityFor(outputString1, outputString1TotalCapacity, string_length(string1));
     strcpy(outputString1, string1);
@@ -1419,7 +1430,6 @@ uint8_t* transaction_getTopupOperatorString(const Transaction* const __this__) {
     }
     return p;
 }
-
 
 void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber) {
     if (!__this__ || !string_hasContent(mobileNumber) || (string_length(mobileNumber) > (sizeof(__this__->topup.mobileNumber) - 1))) {

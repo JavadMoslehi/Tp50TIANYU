@@ -3990,13 +3990,6 @@ static int resPriData44(const uint8_t* res, uint8_t* field44) {
 
     memcpy(field44, res + 2, len);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field44: %s", field44);
-    // switch (m_trn) {
-    //     case isoGetTerminalKey:
-    //         parseField48ResponseToGetKeys(field44);
-    //         break;
-    //     default:
-    //         break;
-    // }
 
     return len + _LEN_LLVAR;
 }
@@ -4727,11 +4720,12 @@ void cnv_Convert2PAXCPS(char* szText, int nLen, int bRev) {
 //============================================================================================================================================================================================================================
 //============================================================================================================================================================================================================================
 //============================================================================================================================================================================================================================
-static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outputTransaction) {
+
+static void parseField48Response(uint8_t* hexString, Transaction* outputTransaction) {
     switch (m_trn) {
         case isoGetTerminalInformation: {
             //=================================================================================
-            uint8_t* inputHexStringTag[] = {"59", "62", "63"};
+            uint8_t* inputHexStringTag[] = {"50", "59", "60"};
             //=================================================================================
             // uint8_t* hexString = "3435343644394638304433443235424638463037463243433046373532454339333743412C4B43563A2031464331453939353045343239314336384644344337313133384231323130383436343637393436373037334130413038314442383138433031314342304238393545332C4B43563A2041393936463932394631453333323930343142454535354632313735323331303437343630453435454132373130394546353742324533423045394633334130453834442C4B43563A20303034444535303346353544314431383437353142323245363130383332334500173134393936304E35303030374135323731";
             SimpleTlv thisEcdTlvArray[3] = {0};
@@ -4747,51 +4741,58 @@ static void parseField48ResponseToGetKeys(uint8_t* hexString, Transaction* outpu
                     uint8_t valueHexString[SIMPLE_TLV_MAXIMUM_LENGTH_OF_VALUE + 1];
                     simpleTlv_getValue(&thisEcdTlvArray[foundIndex], valueHexString, ARRAY_LENGTH(valueHexString));
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "valueHexString: %s", valueHexString);
+                    if (strcmp(inputHexStringTag[i], "50") == 0) {
+                        uint8_t temporary[32 + 1] = {0};
+                        terminalConfig_setMainMerchantName(valueHexString);
+                        // // strncpy(temporary, valueHexString, sizeof(temporary) - 1);
+                        // cnv_Convert2PAXCPS(valueHexString, -1, true);
+                        // MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // // common_HexStringToBinary(temporary, ARRAY_LENGTH(temporary), valueHexString);
+                        // // MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // uint8_t value[32 + 1] = {0};
+                        // _ConvertUTF8_2_IranSystem(temporary, value);
+                        // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // if (string_hasContent(value)) {
+                        //     Lib_PrnStrEx(0, value, string_length(value));
+                        // }
+                    }
                     if (strcmp(inputHexStringTag[i], "59") == 0) {
-                        uint8_t temporary[32 + 1] = {0};
-                        // strncpy(temporary, valueHexString, sizeof(temporary) - 1);
-                        cnv_Convert2PAXCPS(valueHexString, -1, true);
-                        MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        // common_HexStringToBinary(temporary, ARRAY_LENGTH(temporary), valueHexString);
-                        // MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        uint8_t value[32 + 1] = {0};
-                        _ConvertUTF8_2_IranSystem(temporary, value);
-                        MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        if (string_hasContent(value)) {
-                            Lib_PrnStrEx(0, value, string_length(value));
-                        }
+                        terminalConfig_setMainMerchantPhoneNumber(valueHexString);
+                        // uint8_t temporary[32 + 1] = {0};
+                        // // strncpy(temporary, valueHexString, sizeof(temporary) - 1);
+                        // cnv_Convert2PAXCPS(valueHexString, -1, true);
+                        // MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // // common_HexStringToBinary(temporary, ARRAY_LENGTH(temporary), valueHexString);
+                        // //  MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // uint8_t value[32 + 1] = {0};
+                        // _ConvertUTF8_2_IranSystem(temporary, value);
+                        // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // if (string_hasContent(value)) {
+                        //     Lib_PrnStrEx(0, value, string_length(value));
+                        // }
                     }
-                    if (strcmp(inputHexStringTag[i], "62") == 0) {
-                        uint8_t temporary[32 + 1] = {0};
-                        // strncpy(temporary, valueHexString, sizeof(temporary) - 1);
-                        cnv_Convert2PAXCPS(valueHexString, -1, true);
-                        MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        // common_HexStringToBinary(temporary, ARRAY_LENGTH(temporary), valueHexString);
-                        //  MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        uint8_t value[32 + 1] = {0};
-                        _ConvertUTF8_2_IranSystem(temporary, value);
-                        MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        if (string_hasContent(value)) {
-                            Lib_PrnStrEx(0, value, string_length(value));
-                        }
-                    }
-                    if (strcmp(inputHexStringTag[i], "63") == 0) {
-                        uint8_t temporary[32 + 1] = {0};
-                        // strncpy(temporary, valueHexString, sizeof(temporary) - 1);
-                        cnv_Convert2PAXCPS(valueHexString, -1, true);
-                        MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        // common_HexStringToBinary(temporary, ARRAY_LENGTH(temporary), valueHexString);
-                        //  MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        uint8_t value[32 + 1] = {0};
-                        _ConvertUTF8_2_IranSystem(temporary, value);
-                        MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                        if (string_hasContent(value)) {
-                            Lib_PrnStrEx(0, value, string_length(value));
-                        }
+                    if (strcmp(inputHexStringTag[i], "60") == 0) {
+                        terminalConfig_setMainMerchantPostalCode(valueHexString);
+                        // uint8_t temporary[32 + 1] = {0};
+                        // // strncpy(temporary, valueHexString, sizeof(temporary) - 1);
+                        // cnv_Convert2PAXCPS(valueHexString, -1, true);
+                        // MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // // common_HexStringToBinary(temporary, ARRAY_LENGTH(temporary), valueHexString);
+                        // //  MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // uint8_t value[32 + 1] = {0};
+                        // _ConvertUTF8_2_IranSystem(temporary, value);
+                        // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                        // if (string_hasContent(value)) {
+                        //     Lib_PrnStrEx(0, value, string_length(value));
+                        // }
                     }
                 }
             }
             terminalConfig_save();
+
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_getMainMerchantName(): %s", terminalConfig_getMainMerchantName());
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_getMainMerchantPhoneNumber(): %s", terminalConfig_getMainMerchantPhoneNumber());
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "terminalConfig_getMainMerchantPostalCode(): %s", terminalConfig_getMainMerchantPostalCode());
 
         } break;
 
@@ -4916,13 +4917,6 @@ static int resPriData48(const uint8_t* res, uint8_t* field48) {
 
     memcpy(field48, res + 2, len);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field48: %s", field48);
-    // switch (m_trn) {
-    //     case isoGetTerminalKey:
-    //         parseField48ResponseToGetKeys(field48);
-    //         break;
-    //     default:
-    //         break;
-    // }
 
     return len + _LEN_LLVAR;
 }
@@ -5579,7 +5573,8 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                         return -1;
                     }
 
-                    parseField48ResponseToGetKeys(field48, outputTransaction);
+                    parseField48Response(field48, outputTransaction);
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field 48: %s", field48);
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 48");
                 } break;
                 case 49: {
