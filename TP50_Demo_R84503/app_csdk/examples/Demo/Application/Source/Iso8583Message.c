@@ -54,6 +54,8 @@
 #define _LEN_FIELD61 _LEN_ans_999
 #define _LEN_FIELD62 _LEN_ans_999
 #define _LEN_FIELD63 _LEN_ans_999
+#define _LEN_ans_120 120
+#define _LEN_FIELD54 _LEN_ans_120
 //==================================================================================================
 
 // TransactionUniqueData thisSendingTransactionUniqueData;
@@ -4996,6 +4998,38 @@ static int resPriData54(const uint8_t* res) {
     // printBuffer(res,len + lenLLLVAR -1,"54");
     return len + _LEN_LLLVAR - 1;
 }
+
+static void parseField54Response(Transaction* outputTransaction, uint8_t* inputAsciiString) {
+    // uint8_t* inputAsciiString = "0001364C0000025878170002364D000007777777";
+    uint8_t* inputSearchTags[] = {"0001", "0002"};
+    uint8_t* inputSearchCurrencies[] = {"364", "364"};
+    TagCurrencyTypeAmount tagCurrencyTypeAmountArray[2] = {0};
+    size_t tagCurrencyTypeAmountArrayLngth = tagCurrencyTypeAmountArray_parseByTagsAndCurrencysArrays(tagCurrencyTypeAmountArray, ARRAY_LENGTH(tagCurrencyTypeAmountArray), inputAsciiString, inputSearchTags, ARRAY_LENGTH(inputSearchTags), inputSearchCurrencies, ARRAY_LENGTH(inputSearchCurrencies));
+    for (size_t i = 0; i < tagCurrencyTypeAmountArrayLngth; i++) {
+        uint8_t string[100 + 1] = {0};
+        tagCurrencyTypeAmount_toString(&tagCurrencyTypeAmountArray[i], string, ARRAY_LENGTH(string), false);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "string: %s", string);
+        if (strcmp(tagCurrencyTypeAmount_getTag(&tagCurrencyTypeAmountArray[i]), "0001") == 0) {
+            transaction_setBalanceInquieryRealBalance(outputTransaction, tagCurrencyTypeAmount_getAmount(&tagCurrencyTypeAmountArray[i]));
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction_getBalanceInquieryRealBalance(outputTransaction): %s", transaction_getBalanceInquieryRealBalance(outputTransaction));
+        }
+        if (strcmp(tagCurrencyTypeAmount_getTag(&tagCurrencyTypeAmountArray[i]), "0002") == 0) {
+            transaction_setBalanceInquieryAccessableBalance(outputTransaction, tagCurrencyTypeAmount_getAmount(&tagCurrencyTypeAmountArray[i]));
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "transaction_getBalanceInquieryAccessableBalance(outputTransaction): %s", transaction_getBalanceInquieryAccessableBalance(outputTransaction));
+        }
+    }
+}
+static int resPriData54_new(const uint8_t* res, uint8_t* field54) {
+    if (!res || !field54) return -1;
+    uint8_t lenAd[_LEN_LLLVAR + 1] = {0};
+    memcpy(lenAd, res, _LEN_LLLVAR);
+    unsigned long len;
+    int ret = bcd2num(lenAd, &len, _LEN_LLVAR);
+    if (ret < 0) return -1;
+    memcpy(field54, res + 2, len);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field54: %s", field54);
+    return len + _LEN_LLVAR;
+}
 static int resPriData55(const uint8_t* res) {
     if (!res) return -1;
     uint8_t lenAd[_LEN_LLLVAR + 1];
@@ -5619,14 +5653,46 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
                     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 52");
                     break;
 
-                case 54:  //<! Private Use
-                    ret = resPriData54(thisByteArray);
-                    if (ret < 0) {
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "");
-                        return -1;
-                    }
-                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 54");
-                    break;
+                case 54: {  //<! Private Use
+                    // ret = resPriData54(thisByteArray);
+                    // if (ret < 0) {
+                    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "");
+                    //     return -1;
+                    // }
+                    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 54");
+
+
+
+
+                        uint8_t field54[_LEN_FIELD54 + 1] = {0};
+                        ret = resPriData54_new(thisByteArray, field54);
+                        if (ret < 0) {
+                            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "");
+                            return -1;
+                        }
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field 54: %s", field54);
+                        switch (m_trn) {
+                            case isoBalanceInquiry:
+                                parseField54Response(outputTransaction,field54);
+                                break;
+                            case isoPurchaseFinancial:
+                            case isoBillFinancial:
+                            case isoVoucherFinancial:
+                            case isoTopupFinancial:
+                            case isoThe10LastTransactions:
+                            case isoPinConfirmation:
+                                break;
+                            default:
+                                break;
+                        }
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "Parsing field 54");
+                    
+
+
+
+                } break;
+
+
 
                 case 55:  //<! Private Use
                     ret = resPriData55(thisByteArray);

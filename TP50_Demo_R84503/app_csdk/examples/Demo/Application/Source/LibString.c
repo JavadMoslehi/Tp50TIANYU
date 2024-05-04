@@ -374,62 +374,62 @@ int string_convertHexStringToAsciiString(unsigned char* outputAsciiString, int o
     return ret;
 }
 
-char* string_subStringFromFirstString(const char* const inputString, const char* const subString) {
-    if (inputString == NULL) {
-        // exception_throwException(NULL, "input string is NULL");
-        return NULL;
-    }
-    if (subString == NULL) {
-        // exception_throwException(NULL, "sub string is NULL");
-        return NULL;
-    }
-    char* pointerToFirstCharacterOfString;
-    pointerToFirstCharacterOfString = ((char*)inputString);
-    while (*pointerToFirstCharacterOfString) {
-        if (strncmp(pointerToFirstCharacterOfString, subString, strlen(subString)) == 0) {
-            return pointerToFirstCharacterOfString;
-        }
-        pointerToFirstCharacterOfString++;
-    }
-    return NULL;
-}
-long long string_indexOfStringFromIndex(const char* const thisString, const unsigned long long fromIndex, const char* const subString) {
-    if (thisString == NULL) {
-        return -1;
-    }
-    if (strcmp(thisString, "\0") == 0)
-        return -2;
-    if (((long long)fromIndex) < 0) {
-        return -3;
-    }
-    if (fromIndex > string_length(thisString) - 1) {
-        return -4;
-    }
-    if (subString == NULL) {
-        return -5;
-    }
-    if (strcmp(subString, "\0") == 0) {
-        return -6;
-    }
-    const char* extractedString = string_subStringFromFirstString(thisString + fromIndex, subString);
-    if (extractedString == NULL) {
-        return -1;
-    }
-    return (extractedString - thisString);
-}
+// char* string_subStringFromFirstString(const char* const inputString, const char* const subString) {
+//     if (inputString == NULL) {
+//         // exception_throwException(NULL, "input string is NULL");
+//         return NULL;
+//     }
+//     if (subString == NULL) {
+//         // exception_throwException(NULL, "sub string is NULL");
+//         return NULL;
+//     }
+//     char* pointerToFirstCharacterOfString;
+//     pointerToFirstCharacterOfString = ((char*)inputString);
+//     while (*pointerToFirstCharacterOfString) {
+//         if (strncmp(pointerToFirstCharacterOfString, subString, strlen(subString)) == 0) {
+//             return pointerToFirstCharacterOfString;
+//         }
+//         pointerToFirstCharacterOfString++;
+//     }
+//     return NULL;
+// }
+// long long string_indexOfStringFromIndex(const char* const thisString, const unsigned long long fromIndex, const char* const subString) {
+//     if (thisString == NULL) {
+//         return -1;
+//     }
+//     if (strcmp(thisString, "\0") == 0)
+//         return -2;
+//     if (((long long)fromIndex) < 0) {
+//         return -3;
+//     }
+//     if (fromIndex > string_length(thisString) - 1) {
+//         return -4;
+//     }
+//     if (subString == NULL) {
+//         return -5;
+//     }
+//     if (strcmp(subString, "\0") == 0) {
+//         return -6;
+//     }
+//     const char* extractedString = string_subStringFromFirstString(thisString + fromIndex, subString);
+//     if (extractedString == NULL) {
+//         return -1;
+//     }
+//     return (extractedString - thisString);
+// }
 
-char* string_substringFromIndexToLength(char* outputString, const char* inputString, int startIndex, int length) {
-    int currentIndex = 0;
-    while (currentIndex < length) {
-        *(outputString + currentIndex) = *(inputString + startIndex + currentIndex);
-        currentIndex++;
-    }
-    outputString[currentIndex] = '\0';
-    return outputString;
-}
-char* string_subStringFromIndex(char* outputString, const char* inputString, int startIndex) {
-    return string_substringFromIndexToLength(outputString, inputString, startIndex, strlen(inputString) - startIndex);
-}
+// char* string_substringFromIndexToLength(char* outputString, const char* inputString, int startIndex, int length) {
+//     int currentIndex = 0;
+//     while (currentIndex < length) {
+//         *(outputString + currentIndex) = *(inputString + startIndex + currentIndex);
+//         currentIndex++;
+//     }
+//     outputString[currentIndex] = '\0';
+//     return outputString;
+// }
+// char* string_subStringFromIndex(char* outputString, const char* inputString, int startIndex) {
+//     return string_substringFromIndexToLength(outputString, inputString, startIndex, strlen(inputString) - startIndex);
+// }
 
 void string_convertAsciiStringToUnsignedCharArray(unsigned char outputArray[], int* outputArrayLength, char* inputAsciiString) {
     int loop = 0;
@@ -509,3 +509,946 @@ uint8_t* string_removeLeftCharacters(const uint8_t* const __this__, uint8_t* out
     }
     return outputString;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//============================================================================================================================================================
+// This function acts like strstr
+uint8_t* string_subStringFromFirstString(const uint8_t* const __thisString__, const uint8_t* const subString) {
+    if (string_isEmpty(__thisString__)) {
+        // exception_throwException(NULL, "input string is NULL");
+        return NULL;
+    }
+    if (string_isEmpty(subString)) {
+        // exception_throwException(NULL, "sub string is NULL");
+        return NULL;
+    }
+    uint8_t* pointerToFirstCharacterOfString = NULL;
+    pointerToFirstCharacterOfString = ((uint8_t*)__thisString__);
+    while (*pointerToFirstCharacterOfString) {
+        if (strncmp(pointerToFirstCharacterOfString, subString, strlen(subString)) == 0) {
+            return pointerToFirstCharacterOfString;
+        }
+        pointerToFirstCharacterOfString++;
+    }
+    return NULL;
+}
+int64_t string_indexOfStringFromIndex(const uint8_t* const __thisString__, const size_t fromIndex, const uint8_t* const subString) {
+    int64_t index = -1;
+    if (string_isEmpty(__thisString__) || (((int64_t)fromIndex) < 0) || (fromIndex > string_length(__thisString__) - 1) || string_isEmpty(subString)) {
+        return index;
+    }
+    const uint8_t* extractedString = string_subStringFromFirstString(__thisString__ + fromIndex, subString);
+    if (extractedString == NULL) {
+        return index;
+    }
+    index = (extractedString - __thisString__);
+    return index;
+}
+
+int64_t string_indexOfString(const uint8_t* const thisString, const uint8_t* const subString) {
+    return string_indexOfStringFromIndex(thisString, 0, subString);
+}
+// size_t string_splittedCountsByString(uint8_t* const inputString, const uint8_t* const deliminatorString) {
+//     size_t count = 0;
+//     if (inputString == NULL) {
+//         return count;
+//     }
+//     if (strcmp(inputString, "") == 0) {
+//         return count;
+//     }
+//     if ((deliminatorString == NULL) || strcmp(deliminatorString, "") == 0) {
+//         return count;
+//     }
+//     if (string_length(inputString) < string_length(deliminatorString)) {
+//         return count;
+//     }
+//
+//     uint8_t* pointerToString = inputString;
+//     uint8_t* pointerToRemainOfString = NULL;
+//     while ((pointerToRemainOfString = string_subStringFromFirstString(pointerToString, deliminatorString)) != NULL) {
+//         pointerToString = pointerToRemainOfString + string_length(deliminatorString);
+//         count++;
+//     }
+//     if (strcmp(pointerToString, "") == 0 || pointerToString == NULL) {
+//         return count;
+//     }
+//     if (pointerToString != NULL) {
+//         count++;
+//     }
+//     return count;
+// }
+// uint8_t* string_splittedIndexByString(uint8_t* outputString, size_t outputStringTotalCapacity, const uint8_t* inputString, size_t index, const uint8_t* sepratorString) {
+//     if (!outputString || ((int64_t)outputStringTotalCapacity <= 0) || string_isEmpty(inputString) || (((int64_t)index) < 0)) {
+//         return NULL;
+//     }
+//     uint8_t* pointerToInputString = NULL;
+//     uint8_t* pointerToRemainOfInputString = NULL;
+//     size_t i = 0;
+//     pointerToInputString = (uint8_t*)inputString;
+//     for (i = 0; i < index; i++) {
+//         if ((pointerToRemainOfInputString = string_subStringFromFirstString(pointerToInputString, sepratorString)) == NULL) {
+//             return NULL;
+//         }
+//         pointerToInputString = pointerToRemainOfInputString + string_length(sepratorString);
+//     }
+//     if ((pointerToRemainOfInputString = string_subStringFromFirstString(pointerToInputString, sepratorString)) == NULL) {
+//         string_copy(outputString, outputStringTotalCapacity, pointerToInputString);
+//     } else {
+//         size_t len = (size_t)(pointerToRemainOfInputString - pointerToInputString);
+//         string_copyFromIndexToLength(outputString, outputStringTotalCapacity, pointerToInputString, 0, len);
+//     }
+//     return outputString;
+// }
+//
+// //=============================================================================================================================================================
+// // This function acts like strrstr
+// uint8_t* string_subStringFromLastString(const uint8_t* const __thisString__, const uint8_t* const subString) {
+//     if (string_isEmpty(__thisString__) || string_isEmpty(subString)) {
+//         // exception_throwException(NULL, "input string is NULL");
+//         return NULL;
+//     }
+//     uint8_t* pointerToLastCharacterOfString;
+//     pointerToLastCharacterOfString = ((char*)__thisString__) + (string_length(__thisString__) - 1);
+//     while (*pointerToLastCharacterOfString) {
+//         if (strncmp(pointerToLastCharacterOfString, subString, string_length(subString)) == 0) {
+//             return (uint8_t*)pointerToLastCharacterOfString;
+//         }
+//         pointerToLastCharacterOfString--;
+//     }
+//     return NULL;
+// }
+// void demo_string_subStringFromLastString() {
+//     // {
+//     // 	char string[] = "This is a test string for testing";
+//     // 	char *subString = "test";
+//     // 	char *p2 = string_subStringFromLastString(string, subString);
+//     // 	fprintf(stdout, "string: %s\n", string);
+//     // 	fprintf(stdout, "p2: %s\n", p2);
+//     // }
+//
+//     {
+//         char* string = NULL;
+//         char* subString = "|||";
+//         const char* p2 = string_subStringFromLastString(NULL, subString);
+//         fprintf(stdout, "string: %s\n", string);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* string = "123456780731122537|||2k595107|||2.3.49|||1|||000000025000|||000000035000";
+//         char* subString = NULL;
+//         const char* p2 = string_subStringFromLastString(string, NULL);
+//         fprintf(stdout, "string: %s\n", string);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* string = "123456780731122537|||2k595107|||2.3.49|||1|||000000025000|||000000035000";
+//         char* subString = "\0";
+//         const char* p2 = string_subStringFromLastString(string, subString);
+//         fprintf(stdout, "string: %s\n", string);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* string = "123456780731122537|||2k595107|||2.3.49|||1|||000000025000|||000000035000";
+//         char* subString = "|||";
+//         const char* p2 = string_subStringFromLastString(string, subString);
+//         fprintf(stdout, "string: %s\n", string);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+// }
+// int64_t string_lastIndexOfStringFromIndex(const uint8_t* const __thisString__, const size_t fromIndex, const uint8_t* const subString) {
+//     int64_t index = -1;
+//     if (string_isEmpty(__thisString__) || (((int64_t)fromIndex) < 0) || (fromIndex > string_length(__thisString__) - 1) || string_isEmpty(subString)) {
+//         return index;
+//     }
+//     const uint8_t* extractedString = string_subStringFromLastString(__thisString__ + fromIndex, subString);
+//     if (extractedString == NULL) {
+//         return index;
+//     }
+//     index = (int64_t)(extractedString - __thisString__);
+//     return index;
+// }
+// void demo_string_lastIndexOfStringFromIndex() {
+//     {
+//         char* string = "{111,222},{333,444}";
+//         int firstIndex;
+//         firstIndex = string_lastIndexOfStringFromIndex(NULL, -80, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex("\0", -80, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, -80, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 10000, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 10000, NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "{");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, ",");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "}");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 9, "{");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 9, ",");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 9, "}");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "a");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     }
+//     fprintf(stdout, "------------------------------------\n");
+//     {
+//         char* string = "111|||222|||333|||444|||555";
+//         int firstIndex;
+//         firstIndex = string_lastIndexOfStringFromIndex(NULL, 0, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex("\0", 0, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, -50, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 80, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 5, NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "|||");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 0, "a");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 9, "|||");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfStringFromIndex(string, 9, "a");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     }
+// }
+// int64_t string_lastIndexOfString(const uint8_t* const thisString, const uint8_t* const subString) {
+//     return string_lastIndexOfStringFromIndex(thisString, 0, subString);
+// }
+// void demo_string_lastIndexOfString() {
+//     {
+//         char* string = "{111,222},{333,444}";
+//         int firstIndex;
+//         firstIndex = string_lastIndexOfString(NULL, NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString("\0", NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "{");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, ",");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "}");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "a");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     }
+//     fprintf(stdout, "------------------------------------\n");
+//     {
+//         char* string = "111|||222|||333|||444|||";
+//         int firstIndex;
+//         firstIndex = string_lastIndexOfString(NULL, NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString("\0", NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, NULL);
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "\0");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "|||");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//         firstIndex = string_lastIndexOfString(string, "a");
+//         fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     }
+// }
+// //=============================================================================================================================================================
+// uint8_t* const string_subStringFromIndexToIndex(uint8_t* const outputString, size_t outputStringTotalCapacity, const uint8_t* const inputString, const size_t startIndex, const size_t endIndex) {
+//     if (!outputString || ((int64_t)outputStringTotalCapacity <= 0) || string_isEmpty(inputString) || (((int64_t)startIndex < 0) || (startIndex > string_length(inputString) - 1)) || (((int64_t)endIndex < 0) || (endIndex > string_length(inputString) - 1)) || (endIndex <= startIndex)) {
+//         return outputString ? outputString : NULL;
+//     }
+//     memset(outputString, 0, outputStringTotalCapacity);
+//     outputStringTotalCapacity--;
+//     size_t currentIndex = 0;
+//     while (currentIndex < (endIndex - startIndex)) {
+//         if (outputStringTotalCapacity) {
+//             *(outputString + currentIndex) = *(inputString + startIndex + currentIndex);
+//             currentIndex++;
+//             outputStringTotalCapacity--;
+//         } else {
+//             break;
+//         }
+//     }
+//     *(outputString + currentIndex) = '\0';
+//     return (uint8_t* const)outputString;
+// }
+// void demo_string_subStringFromIndexToIndex() {
+//     unsigned long long startIndex;
+//     unsigned long long endIndex;
+//     char inputString[100 + 1] = "abcdefghijklmnopqrstuvwxyz";
+//     char outputString[100 + 1];
+//     fprintf(stdout, "input string: %s\n", inputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     endIndex = -6;
+//     string_subStringFromIndexToIndex(NULL, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     endIndex = -6;
+//     string_subStringFromIndexToIndex(outputString, 0, NULL, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     endIndex = -6;
+//     string_subStringFromIndexToIndex(outputString, 0, "", startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     endIndex = -6;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 26;
+//     endIndex = -6;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 25;
+//     endIndex = -6;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 25;
+//     endIndex = 80;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 25;
+//     endIndex = 80;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     endIndex = 3;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     endIndex = 3;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     endIndex = 20;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     endIndex = 70;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     endIndex = 5;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     endIndex = 6;
+//     string_subStringFromIndexToIndex(outputString, 0, inputString, startIndex, endIndex);
+//     fprintf(stdout, "startIndex: %llu, endIndex: %llu, outputString: %s\n", startIndex, endIndex, outputString);
+// }
+// uint8_t* const string_subStringFromIndexToLength(uint8_t* const outputString, size_t outputStringTotalCapacity, const uint8_t* const inputString, const size_t startIndex, const size_t length) {
+//     if (!outputString || ((int64_t)outputStringTotalCapacity <= 0) || string_isEmpty(inputString) || (((int64_t)startIndex < 0) || (startIndex > string_length(inputString) - 1)) || (((long long)length <= 0) || (length > string_length(inputString) - startIndex))) {
+//         return outputString ? outputString : NULL;
+//     }
+//     memset(outputString, 0, outputStringTotalCapacity);
+//     outputStringTotalCapacity--;
+//     size_t currentIndex = 0;
+//     while (currentIndex < length) {
+//         if (outputStringTotalCapacity) {
+//             *(outputString + currentIndex) = *(inputString + startIndex + currentIndex);
+//             currentIndex++;
+//             outputStringTotalCapacity--;
+//         } else {
+//             break;
+//         }
+//     }
+//     *(outputString + currentIndex) = '\0';
+//     return (uint8_t* const)outputString;
+// }
+// void demo_string_subStringFromIndexToLength() {
+//     unsigned long long startIndex;
+//     unsigned long long length;
+//     char inputString[100 + 1] = "abcdefghijklmnopqrstuvwxyz";
+//     char outputString[100 + 1] = {0};
+//     fprintf(stdout, "input string: %s\n", inputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     length = -6;
+//     string_subStringFromIndexToLength(NULL, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     length = -6;
+//     string_subStringFromIndexToLength(outputString, 0, NULL, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     length = -6;
+//     string_subStringFromIndexToLength(outputString, 0, "", startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = -5;
+//     length = -6;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 0;
+//     length = -6;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     length = 0;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     length = 1;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     length = 6;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     length = 21;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 5;
+//     length = 50;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 27;
+//     length = 5;
+//     string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//
+//     memset(outputString, 0, sizeof(outputString));
+//     startIndex = 0;
+//     length = 10;
+//     char* p = string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length);
+//     fprintf(stdout, "startIndex: %llu, length: %llu, outputString: %s\n", startIndex, length, outputString);
+//     fprintf(stdout, "%s\n", p);
+//     char po[50 + 1] = {0};
+//
+//     strcpy(po, string_subStringFromIndexToLength(outputString, 0, inputString, startIndex, length));
+//     fprintf(stdout, "po: %s\n", po);
+// }
+// uint8_t* const string_subStringFromIndex(uint8_t* const outputString, size_t outputStringTotalCapacity, const uint8_t* const inputString, const size_t startIndex) {
+//     return string_subStringFromIndexToLength(outputString, outputStringTotalCapacity, inputString, startIndex, string_length(inputString) - startIndex);
+// }
+// //=============================================================================================================================================================
+// // OK// This function acts like strchr
+// uint8_t* string_subStringFromFirstCharacter(const uint8_t* __thisString__, const uint8_t subCharacter) {
+//     uint8_t* pointerToRemainOfString = NULL;
+//     if (string_isEmpty(__thisString__) || (subCharacter == '\0')) {
+//         return pointerToRemainOfString;
+//     }
+//     while ((*(__thisString__) != '\0')) {
+//         if ((*(__thisString__) == (char)subCharacter)) {
+//             pointerToRemainOfString = (char*)__thisString__;
+//             break;
+//         }
+//         __thisString__++;
+//     }
+//     return pointerToRemainOfString;
+// }
+// void demo_string_subStringFromFirstCharacter() {
+//     // {
+//     // 	char *inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//     // 	char deliminatorCharacter = '|';
+//     // 	char *p1 = strchr(NULL, deliminatorCharacter);
+//     // 	fprintf(stdout, "p1: %s\n", p1);
+//     // }
+//     {
+//         char* inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//         char deliminatorCharacter = '\0';
+//         const char* p1 = strchr(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p1: %s\n", p1);
+//         const char* p2 = string_subStringFromFirstCharacter(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//         char deliminatorCharacter = 0;
+//         const char* p1 = strchr(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p1: %s\n", p1);
+//         const char* p2 = string_subStringFromFirstCharacter(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//         char deliminatorCharacter = '|';
+//         const char* p1 = strchr(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p1: %s\n", p1);
+//         const char* p2 = string_subStringFromFirstCharacter(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+// }
+// int64_t string_indexOfCharacterFromIndex(const uint8_t* const __thisString__, const size_t fromIndex, const uint8_t subCharacter) {
+//     int64_t index = -1;
+//     if (string_isEmpty(__thisString__) || (((int64_t)fromIndex < 0) || (fromIndex > string_length(fromIndex) - 1)) || (subCharacter == '\0')) {
+//         return index;
+//     }
+//     const uint8_t* extractedString = string_subStringFromFirstCharacter(__thisString__ + fromIndex, subCharacter);
+//     if (extractedString == NULL) {
+//         return index;
+//     }
+//     index = (extractedString - __thisString__);
+//     return index;
+// }
+// void demo_string_indexOfCharacterFromIndex() {
+//     char* string = "{111,222},{333,444}";
+//     int firstIndex;
+//     firstIndex = string_indexOfCharacterFromIndex(NULL, -80, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex("\0", -80, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, -80, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 10000, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 0, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 0, '{');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 0, ',');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 0, '}');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 9, '{');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 9, ',');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 9, '}');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacterFromIndex(string, 0, 'a');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+// }
+// int64_t string_indexOfCharacter(const uint8_t* const __thisString__, const uint8_t subCharacter) {
+//     return string_indexOfCharacterFromIndex(__thisString__, 0, subCharacter);
+// }
+// void demo_string_indexOfCharacter() {
+//     char* string = "{111,222},{333,444}";
+//     int firstIndex;
+//     firstIndex = string_indexOfCharacter(NULL, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacter("\0", '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacter(string, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacter(string, '{');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacter(string, ',');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_indexOfCharacter(string, '}');
+//     firstIndex = string_indexOfCharacter(string, 'a');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+// }
+//
+// //=============================================================================================================================================================
+// // This function acts like strrchr
+// uint8_t* string_subStringFromLastCharacter(const uint8_t* __thisString__, const uint8_t subCharacter) {
+//     uint8_t* pointerToRemainOfString = NULL;
+//     if (string_isEmpty(__thisString__) || (subCharacter == '\0')) {
+//         return pointerToRemainOfString;
+//     }
+//     while ((*(__thisString__) != '\0')) {
+//         if ((*(__thisString__) == (uint8_t)subCharacter)) {
+//             pointerToRemainOfString = (uint8_t*)__thisString__;
+//         }
+//         __thisString__++;
+//     }
+//     return pointerToRemainOfString;
+// }
+// void demo_string_subStringFromLastCharacter() {
+//     // {
+//     // 	char *inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//     // 	char deliminatorCharacter = '|';
+//     // 	char *p1 = strchr(NULL, deliminatorCharacter);
+//     // 	fprintf(stdout, "p1: %s\n", p1);
+//     // }
+//     {
+//         char* inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//         char deliminatorCharacter = '\0';
+//         const char* p1 = strrchr(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p1: %s\n", p1);
+//         const char* p2 = string_subStringFromLastCharacter(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//         char deliminatorCharacter = 0;
+//         const char* p1 = strrchr(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p1: %s\n", p1);
+//         const char* p2 = string_subStringFromLastCharacter(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+//     {
+//         char* inputString = "Javad|Moslehi|Is|A|Good|C|Programmer|In|Kiccc";
+//         char deliminatorCharacter = '|';
+//         const char* p1 = strrchr(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p1: %s\n", p1);
+//         const char* p2 = string_subStringFromLastCharacter(inputString, deliminatorCharacter);
+//         fprintf(stdout, "p2: %s\n", p2);
+//     }
+// }
+// int64_t string_lastIndexOfCharacterFromIndex(const uint8_t* const thisString, const size_t fromIndex, const uint8_t subCharacter) {
+//     int64_t index = -1;
+//     if (string_isEmpty(thisString) || (((int64_t)fromIndex < 0) || (fromIndex > string_length(fromIndex) - 1)) || (subCharacter == '\0')) {
+//         return index;
+//     }
+//     const uint8_t* extractedString = string_subStringFromLastCharacter(thisString + fromIndex, subCharacter);
+//     if (extractedString == NULL) {
+//         return index;
+//     }
+//     index = (int64_t)(extractedString - thisString);
+//     return index;
+// }
+// void demo_string_lastIndexOfCharacterFromIndex() {
+//     char* string = "{111,222},{333,444}";
+//     int firstIndex;
+//     firstIndex = string_lastIndexOfCharacterFromIndex(NULL, -80, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex("\0", -80, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, -80, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 10000, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 0, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 0, '{');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 0, ',');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 0, '}');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 9, '{');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 9, ',');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 9, '}');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacterFromIndex(string, 0, 'a');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+// }
+// int64_t string_lastIndexOfCharacter(const uint8_t* const thisString, const uint8_t subCharacter) {
+//     return string_lastIndexOfCharacterFromIndex(thisString, 0, subCharacter);
+// }
+// void demo_string_lastIndexOfCharacter() {
+//     char* string = "{111,222},{333,444}";
+//     int firstIndex;
+//     firstIndex = string_lastIndexOfCharacter(NULL, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacter("\0", '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacter(string, '\0');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacter(string, '{');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacter(string, ',');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacter(string, '}');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+//     firstIndex = string_lastIndexOfCharacter(string, 'a');
+//     fprintf(stdout, "firstIndex: %d\n", firstIndex);
+// }
+// //=============================================================================================================================================================
+// uint8_t* string_copyFromIndexToLength(uint8_t* __thisString__, size_t __thisStringTotalLength__, const uint8_t* inputString, size_t fromIndex, size_t length) {
+//     if (!__thisString__ || ((int64_t)__thisStringTotalLength__ <= 0) || string_isEmpty(inputString) || (((int64_t)fromIndex < 0) || (fromIndex > string_length(inputString) - 1)) || (((long long)length <= 0) || (length > string_length(inputString) - fromIndex))) {
+//         return __thisString__ ? __thisString__ : NULL;
+//     }
+//     memset(__thisString__, 0, __thisStringTotalLength__);
+//     __thisStringTotalLength__--;
+//     size_t inputStringLength = string_length(inputString);
+//     size_t lengthCanBeCopied = 0;
+//
+//     if (length > __thisStringTotalLength__ - 1) {
+//         lengthCanBeCopied = __thisStringTotalLength__ - 1;
+//     } else {
+//         if (length > inputStringLength) {
+//             lengthCanBeCopied = inputStringLength - fromIndex;
+//         } else if (length == inputStringLength) {
+//             if (fromIndex == 0) {
+//                 lengthCanBeCopied = inputStringLength;
+//             } else if (fromIndex > 0) {
+//                 lengthCanBeCopied = length - fromIndex;
+//             }
+//         } else {
+//             lengthCanBeCopied = length;
+//         }
+//     }
+//     //=============================================================================================================================
+//     size_t i = 0;
+//     while ((*(inputString + fromIndex + i) != '\0') && (i < lengthCanBeCopied)) {
+//         if (__thisStringTotalLength__) {
+//             *(__thisString__ + i) = *(inputString + fromIndex + i);
+//             i++;
+//             __thisStringTotalLength__--;
+//         } else {
+//             break;
+//         }
+//     }
+//     *(__thisString__ + i) = '\0';
+//     //=============================================================================================================================
+//     return __thisString__;
+// }
+// void demo_string_copyFromIndexToLength() {
+//     {
+//         char inputString[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+//         char outputString[50] = {0};
+//         int indexFrom;
+//         int length;
+//         char* p = NULL;
+//         p = string_copyFromIndexToLength(NULL, ARRAY_LENGTH(outputString), inputString, indexFrom = -50, length = -60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(NULL, 0, inputString, indexFrom = -50, length = -60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, 0, inputString, indexFrom = -50, length = -60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, -50, inputString, indexFrom = -50, length = -60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = -50, length = -60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = -60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = -50, length = 0);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = 0);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 60, length = 5);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = ARRAY_LENGTH(outputString) + 22);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = string_length(inputString) + 22);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 24, length = string_length(inputString) + 22);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = string_length(inputString));
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 24, length = string_length(inputString));
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = 25);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 24, length = 25);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 24, length = 80);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//     }
+//     {
+//         char inputString[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+//
+//         char outputString[5 + 1] = {0};
+//         int indexFrom;
+//         int length;
+//         char* p = NULL;
+//         // result = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = 6);
+//         // 		fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         // result = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 0, length = 60);
+//         // 		fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copyFromIndexToLength(outputString, ARRAY_LENGTH(outputString), inputString, indexFrom = 7, length = 60);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//     }
+//     {
+//         char inputString[32 + 1] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+//         fprintf(stdout, "myyyyyyyyyyy: %s\n", inputString);
+//         char outputString[50 + 1] = "Javad Moslehi is a C programmer, he is 33.........";
+//         fprintf(stdout, "%d\n", string_length(outputString));
+//     }
+// }
+//
+// // testing demo is correct and error codes are ok
+// uint8_t* string_copy(uint8_t* __thisString__, size_t __thisStringTotalLength__, const uint8_t* inputString) {
+//     return string_copyFromIndexToLength(__thisString__, __thisStringTotalLength__, inputString, 0, string_length(inputString));
+// }
+// void demo_string_copy() {
+//     char inputString[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+//     {
+//         char outputString[50] = {0};
+//         int length;
+//         char* p = NULL;
+//         p = string_copy(NULL, ARRAY_LENGTH(outputString), inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, 0, inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, 0, inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, ARRAY_LENGTH(outputString), NULL);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, ARRAY_LENGTH(outputString), inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//     }
+//     {
+//         char outputString[5 + 1] = {0};
+//         int length;
+//         char* p = NULL;
+//         p = string_copy(NULL, ARRAY_LENGTH(outputString), inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, 0, inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, 0, inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, ARRAY_LENGTH(outputString), NULL);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//         p = string_copy(outputString, ARRAY_LENGTH(outputString), inputString);
+//         fprintf(stdout, "p: %s, outputString: %s\n", p, outputString);
+//     }
+// }
+//
+// //=============================================================================================================================================================
+
+

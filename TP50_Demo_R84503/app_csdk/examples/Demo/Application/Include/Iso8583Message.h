@@ -19,6 +19,7 @@
 #include "Ped.h"
 #include "Crypto.h"
 #include "MessageBox.h"
+#include "TagCurrencyTypeAmount.h"
 
 //==================================================================================================
 #define ISO_8583_MAXIMUM_BUFFER_LENGTH    (DEBUG_BUFFER_LENGTH / 2)

@@ -4,8 +4,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "Operator.h"
 #include "libString.h"
+#include "Operator.h"
+
 //=================================================================================================================================
 #define TAG_CURRENCY_TYPE_AMOUNT_LENGTH_OF_TAG_STRING 4
 #define TAG_CURRENCY_TYPE_AMOUNT_LENGTH_OF_CURRENCY_STRING 3

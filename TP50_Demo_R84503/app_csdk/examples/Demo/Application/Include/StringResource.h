@@ -77,6 +77,7 @@
 #define STRING_RESOURCE_TERMINAL systemLanguage_getString("پایانه:", "TerminalId:", "TerminalId:")
 #define STRING_RESOURCE_TRACE_REFERENCE systemLanguage_getString("پیگیری/مرجع:", "Trace/Refrence:", "de rastreamento/de referência:")
 #define STRING_RESOURCE_BALANCE_RIALS systemLanguage_getString("موجودی (ریال):", "Balance(Rials):", "Equilíbrio(Riais):")
+#define STRING_RESOURCE_BALANCE_ACCESSABLE_RIALS systemLanguage_getString("قابل برداشت (ریال):", "ََAccessable(Rials):", "ََAcessível(Riais):")
 #define STRING_RESOURCE_AMOUNT_RIALS systemLanguage_getString("مبلغ (ریال):", "Amount(Rials):", "Quantia(Riais):")
 #define STRING_RESOURCE_RIALS systemLanguage_getString("ریال", "Rials", "Riais")
 #define STRING_RESOURCE_AMOUNT systemLanguage_getString("مبلغ", "amount", "quantia")

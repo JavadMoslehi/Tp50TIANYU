@@ -327,6 +327,9 @@ Transaction* const transaction_init(Transaction* const __this__, int8_t transact
     __this__->communicationError = TRANSACTION_COMMUNICATION_ERROR_SUCCESSFUL;
     __this__->bIsReversal = false;
     strcpy(__this__->balance, "000000000000");
+
+    transaction_setBalanceInquieryAccessableBalance(__this__, "000000000000");
+    transaction_setBalanceInquieryRealBalance(__this__, "000000000000");
     //-----------------------------------------------------------------------------------------------------------------------
     switch (__this__->cIsoMsgType) {
         case isoGetTerminalInformation:
@@ -1454,7 +1457,34 @@ bool transaction_isTopupOperatorRightel(Transaction* __this__) {
     uint8_t* p = transaction_getTopupOperator(__this__);
     return (string_hasContent(p) && (strcmp(TRANSACTION_OPERATOR_RIGHTEL, p) == 0));
 }
+//==============================================================================================================================================
+void transaction_setBalanceInquieryAccessableBalance(const Transaction* const __this__, uint8_t* accessableBalance) {
+    if (!__this__ || !string_hasContent(accessableBalance) || (string_length(accessableBalance) > (sizeof(__this__->balanceInquiery.accessableBalance) - 1))) {
+        return;
+    }
+    size_t amountLength = string_length(accessableBalance);
+    if (amountLength > 0) {
+        strcpy(__this__->balanceInquiery.accessableBalance, "000000000000");
+        memcpy(__this__->balanceInquiery.accessableBalance + (12 - amountLength), accessableBalance, amountLength);
+    }
+}
+uint8_t* transaction_getBalanceInquieryAccessableBalance(const Transaction* const __this__) {
+    return __this__->balanceInquiery.accessableBalance;
+}
 
+void transaction_setBalanceInquieryRealBalance(const Transaction* const __this__, uint8_t* realBalance) {
+    if (!__this__ || !string_hasContent(realBalance) || (string_length(realBalance) > (sizeof(__this__->balanceInquiery.realBalance) - 1))) {
+        return;
+    }
+    size_t amountLength = string_length(realBalance);
+    if (amountLength > 0) {
+        strcpy(__this__->balanceInquiery.realBalance, "000000000000");
+        memcpy(__this__->balanceInquiery.realBalance + (12 - amountLength), realBalance, amountLength);
+    }
+}
+uint8_t* transaction_getBalanceInquieryRealBalance(const Transaction* const __this__) {
+    return __this__->balanceInquiery.realBalance;
+}
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__) {
     uint8_t* p = NULL;

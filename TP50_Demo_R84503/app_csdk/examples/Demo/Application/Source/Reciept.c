@@ -225,9 +225,9 @@ bool reciept_printMainMerchantNameAndPhoneNumber(RecieptSetting *recieptSetting)
     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
     uint8_t *p = STRING_EMPTY;
     //====================================================================================================================================================================
-    p=terminalConfig_getMainMerchantName();
+    p = terminalConfig_getMainMerchantName();
     uint8_t merchantName[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
-    //strcpy(merchantName, p);
+    // strcpy(merchantName, p);
     string_convertHexStringToUint8Array(merchantName, ARRAY_LENGTH(merchantName), p);
     cnv_Convert2PAXCPS(merchantName, -1, true);
     // uint8_t iranSystem[50+1]={0};
@@ -710,6 +710,7 @@ bool reciept_printTopupMobileNumber(const Transaction *const thisTransaction, Re
 //     return reciept_printField(recieptSetting, title, value);
 // }
 
+// true version
 bool reciept_printAmountTransaction(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
@@ -724,25 +725,6 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
         strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
     }
     //=================================================================================================================================================
-    // uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
-    // switch (thisTransaction->cIsoMsgType) {
-    //     case isoBalanceInquiry:
-    //     case isoPurchaseFinancial:
-    //     case isoBillFinancial:
-    //         strcpy(amount, transaction_getAmount(thisTransaction));
-    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amount: %s", amount);
-    //         break;
-    //     case isoVoucherFinancial:
-    //         strcpy(amount, transaction_getVoucherAmount(thisTransaction));
-    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amount: %s", amount);
-    //         break;
-    //     case isoTopupFinancial:
-    //         strcpy(amount, transaction_getTopupAmount(thisTransaction));
-    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amount: %s", amount);
-    //         break;
-    //     default:
-    //         break;
-    // }
     uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
     strcpy(amount, transaction_getAmount(thisTransaction));
     uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
@@ -750,6 +732,49 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
     //=================================================================================================================================================
     return reciept_printField(recieptSetting, title, value);
+}
+
+bool reciept_printAmount(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+    if (!thisTransaction || !recieptSetting) {
+        return false;
+    }
+    bool result = false;
+    //=================================================================================================================================================
+    if (thisTransaction->cIsoMsgType == isoBalanceInquiry) {
+        uint8_t title1[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title1, STRING_RESOURCE_BALANCE_RIALS);
+        uint8_t amount1[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount1, transaction_getBalanceInquieryRealBalance(thisTransaction));
+        uint8_t value1[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value1, ARRAY_LENGTH(value1), amount1 /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "1: %s", value1);
+        result = reciept_printField(recieptSetting, title1, value1);
+        //=================================================================================================================================================
+        uint8_t title2[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title2, STRING_RESOURCE_BALANCE_ACCESSABLE_RIALS);
+        uint8_t amount2[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount2, transaction_getBalanceInquieryAccessableBalance(thisTransaction));
+        uint8_t value2[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value2, ARRAY_LENGTH(value2), amount2 /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value2: %s", value2);
+        result = reciept_printField(recieptSetting, title2, value2);
+    } else {
+        uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
+        uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount, transaction_getAmount(thisTransaction));
+        uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), amount /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
+        result = reciept_printField(recieptSetting, title, value);
+    }
+    //=================================================================================================================================================
+
+    //=================================================================================================================================================
+    return result;
 }
 
 bool reciept_printWage(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
@@ -1088,7 +1113,8 @@ Again:
                 return TY_ERR;
             }
             recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
-            if (!reciept_printAmountTransaction(__this__, &recieptSetting)) {
+            //if (!reciept_printAmountTransaction(__this__, &recieptSetting)) {
+            if (!reciept_printAmount(__this__, &recieptSetting)) {                
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;

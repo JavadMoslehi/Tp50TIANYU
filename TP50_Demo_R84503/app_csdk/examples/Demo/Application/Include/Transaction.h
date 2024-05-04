@@ -221,6 +221,11 @@ typedef struct {
     // } service;
 
     struct {
+        uint8_t accessableBalance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+        uint8_t realBalance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    } balanceInquiery;
+
+    struct {
         uint8_t id[TRANSACTION_MAXIMUM_LENGTH_OF_PURCHASE_ID + 1];
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     } purchase;
@@ -389,9 +394,14 @@ bool transaction_isTopupOperatorMtn(Transaction* __this__);
 bool transaction_isTopupOperatorRightel(Transaction* __this__);
 void transaction_setTopupMobileNumber(Transaction* const __this__, const uint8_t* const mobileNumber);
 uint8_t* transaction_getTopupMobileNumber(const Transaction* const __this__);
-bool transaction_isTopupOperatorMci(Transaction* __this__) ;
-bool transaction_isTopupOperatorMtn(Transaction* __this__) ;
-bool transaction_isTopupOperatorRightel(Transaction* __this__) ;
+bool transaction_isTopupOperatorMci(Transaction* __this__);
+bool transaction_isTopupOperatorMtn(Transaction* __this__);
+bool transaction_isTopupOperatorRightel(Transaction* __this__);
+//==============================================================================================================================================
+void transaction_setBalanceInquieryAccessableBalance(const Transaction* const __this__, uint8_t* accessableBalance) ;
+uint8_t* transaction_getBalanceInquieryAccessableBalance(const Transaction* const __this__) ;
+void transaction_setBalanceInquieryRealBalance(const Transaction* const __this__, uint8_t* realBalance) ;
+uint8_t* transaction_getBalanceInquieryRealBalance(const Transaction* const __this__) ;
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__);
 //==============================================================================================================================================
