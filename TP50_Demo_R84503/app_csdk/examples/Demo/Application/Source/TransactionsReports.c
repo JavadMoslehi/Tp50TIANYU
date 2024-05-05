@@ -1,9 +1,7 @@
 #include "TransactionsReports.h"
 
-
-
 bool transactionsReports_readCurrentTransaction(Transaction *outputTransaction, FileManagement *inputFileManagement) {
-    return fileManagement_readCurrentObject(inputFileManagement, outputTransaction,sizeof(Transaction));
+    return fileManagement_readObjectFromCurrentPositionToBackward(inputFileManagement, outputTransaction, sizeof(Transaction));
 }
 
 /*

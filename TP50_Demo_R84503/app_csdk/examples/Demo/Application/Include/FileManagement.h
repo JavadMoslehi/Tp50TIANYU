@@ -57,7 +57,7 @@ int32_t fileManagement_read(FileManagement* const __this__, void* outputObject, 
 //=======================================================================================================================================
 bool fileManagement_readByFileName(const char* const fileName, void* outputObject, size_t outputObjectLength);
 //=======================================================================================================================================
-bool fileManagement_readCurrentObject(FileManagement* __this__, void* outputObject, size_t outputObjectLength);
+bool fileManagement_readObjectFromCurrentPositionToBackward(FileManagement* __this__, void* outputObject, size_t outputObjectLength);
 //=======================================================================================================================================
 int32_t fileManagement_write(FileManagement* const __this__, void* inputObject, size_t inputObjectLength);
 //=======================================================================================================================================
@@ -81,7 +81,9 @@ bool fileManagement_isExist(const FileManagement* const __this__);
 bool fileManagement_isOpenedFile(FileManagement* __this__);
 //=======================================================================================================================================
 TODO(must be tested correctly)
-int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* inputObject, size_t inputObjectLength);
+bool fileManagement_readObjectFrom(FileManagement* __this__, void* outputObject, size_t outputObjectLength, DirectionOfMoveInFile directionOfMoveInFile, FileSeek fromWhere) ;
+bool fileManagement_readObjectFromCurrentPositionToBackward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) ;
+bool fileManagement_readObjectFromCurrentPositionToForward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) ;
 //=======================================================================================================================================
 
 #endif

@@ -21,6 +21,7 @@
 #include "TerminalConfig.h"
 #include "Trade.h"
 #include "TradeRecord.h"
+#include "TheLastTransaction.h"
 //===============================================================================================================================================================================
 #define TRANSACTION_MAXIMUM_LENGTH_OF_REFERENCE_NUMBER 30
 #define TRANSACTION_MAXIMUM_LENGTH_OF_PURCHASE_ID 30
@@ -123,6 +124,7 @@
 #define TRANSACTION_COMMUNICATION_ERROR_IN_PACKING_DATA (-109)
 #define TRANSACTION_COMMUNICATION_ERROR_IN_UNPACKING_DATA_BAD_FORMAT (-110)
 //===============================================================================================================================================================================
+#define TRANSACTION_MAXIMUM_LENGTH_OF_THE_LAST_TRANSACTION_ARRAY 10
 
 //===============================================================================================================================================================================
 typedef struct {
@@ -248,6 +250,9 @@ typedef struct {
         uint8_t id[TRANSACTION_MAXIMUM_LENGTH_OF_BILL_ID + 1];
         uint8_t payId[TRANSACTION_MAXIMUM_LENGTH_OF_BILL_PAY_ID + 1];
     } bill;
+
+
+    TheLastTransaction theLastTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_THE_LAST_TRANSACTION_ARRAY];
 
     //==============================================================================================
     TODOVAR(must be deleted from transaction object to decrease size of transaction object)

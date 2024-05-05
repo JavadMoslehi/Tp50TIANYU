@@ -276,7 +276,7 @@ bool fileManagement_isExist(const FileManagement* const __this__) {
 }
 //=======================================================================================================================================
 bool fileManagement_isOpenedFile(FileManagement* __this__) {
-    return (fileManagement_isValid(__this__)) ?  (fileManagement_getHandle(__this__) >= 0) : false;
+    return (fileManagement_isValid(__this__)) ? (fileManagement_getHandle(__this__) >= 0) : false;
 }
 //=======================================================================================================================================
 TODO(must be tested correctly)
@@ -296,14 +296,20 @@ int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* in
 }
 //=======================================================================================================================================
 TODOVAR(write it for write function)
-bool fileManagement_readCurrentObject(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
+bool fileManagement_readObjectFrom(FileManagement* __this__, void* outputObject, size_t outputObjectLength, DirectionOfMoveInFile directionOfMoveInFile, FileSeek fromWhere) {
     bool result = false;
-    if (fileManagement_isValid(__this__) && outputObject && fileManagement_isSeeked(__this__, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, outputObjectLength), FILE_SEEK_FROM_CURRENT)) {
+    if (fileManagement_isValid(__this__) && outputObject && fileManagement_isSeeked(__this__, fileManagement_getOffset(directionOfMoveInFile, outputObjectLength), fromWhere)) {
         memset(outputObject, 0, outputObjectLength);
         if (fileManagement_read(__this__, &outputObject, outputObjectLength) == outputObjectLength) {
             result = true;
         }
     }
     return result;
+}
+bool fileManagement_readObjectFromCurrentPositionToBackward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
+    return fileManagement_readObjectFrom(__this__, outputObject, outputObjectLength, DIRECTION_OF_MOVE_IN_FILE_BACKWARD, FILE_SEEK_FROM_CURRENT);
+}
+bool fileManagement_readObjectFromCurrentPositionToForward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
+    return fileManagement_readObjectFrom(__this__, outputObject, outputObjectLength, DIRECTION_OF_MOVE_IN_FILE_FORWARD, FILE_SEEK_FROM_CURRENT);
 }
 //=======================================================================================================================================

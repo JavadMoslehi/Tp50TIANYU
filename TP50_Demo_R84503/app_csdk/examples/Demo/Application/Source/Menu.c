@@ -2776,6 +2776,7 @@ static short UIMoreMenu_1(int timeout) {
 static short UIReports(int timeout) {
     OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
     STMenu menuList[] = {
+        
         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_TRANSACTIONS_TOTALLY, UIEnterMaintenanceMode, timeout},
         //         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_MAINTENANCE, UIEnterMaintenanceMode, timeout},
         //         {/*MENU_SELF_CHECK*/ STRING_RESOURCE_SELF_CHECK, UISelfCheckMenu, timeout},

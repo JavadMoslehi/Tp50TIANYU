@@ -1,4 +1,4 @@
-# Install script for directory: D:/Git-Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/TP50_Demo_R84503/app_csdk/examples
+# Install script for directory: D:/GitRepository/Tp50TIANYU/TP50_Demo_R84503/app_csdk/examples
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,7 +34,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("D:/Git-Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/TP50_Demo_R84503/app_csdk/out/TP50_debug/examples/Demo/cmake_install.cmake")
+  include("D:/GitRepository/Tp50TIANYU/TP50_Demo_R84503/app_csdk/out/TP50_debug/examples/Demo/cmake_install.cmake")
 
 endif()
 

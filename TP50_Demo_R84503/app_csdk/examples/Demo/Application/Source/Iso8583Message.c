@@ -1059,7 +1059,7 @@ uint8_t defaultTpdu[] = {0x60, 0x01, 0x29, 0x01, 0x29};  //{0x60, 0x01, 0x0C, 0x
 static int reqTpdu(Iso8583Message* thisIso8583Message) {
     if (!thisIso8583Message) return -1;
 
-    unsigned char tpdu[_LEN_TPDU + 1];
+    uint8_t tpdu[_LEN_TPDU + 1];
     memset(tpdu, 0, sizeof(tpdu));
     /*
      * tpdu is consisted of 3 section;
@@ -5000,7 +5000,6 @@ static int resPriData54(const uint8_t* res) {
 }
 
 static void parseField54Response(Transaction* outputTransaction, uint8_t* inputAsciiString) {
-    // uint8_t* inputAsciiString = "0001364C0000025878170002364D000007777777";
     uint8_t* inputSearchTags[] = {"0001", "0002"};
     uint8_t* inputSearchCurrencies[] = {"364", "364"};
     TagCurrencyTypeAmount tagCurrencyTypeAmountArray[2] = {0};
@@ -5664,16 +5663,16 @@ int32_t iso8583Message_unpack(uint8_t thisByteArray[], uint16_t thisByteArrayLen
 
 
 
-                        uint8_t field54[_LEN_FIELD54 + 1] = {0};
-                        ret = resPriData54_new(thisByteArray, field54);
+                        uint8_t responseField54[_LEN_FIELD54 + 1] = {0};
+                        ret = resPriData54_new(thisByteArray, responseField54);
                         if (ret < 0) {
                             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "");
                             return -1;
                         }
-                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "field 54: %s", field54);
+                        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_ISO8583_VALUE, "responseField54: %s", responseField54);
                         switch (m_trn) {
                             case isoBalanceInquiry:
-                                parseField54Response(outputTransaction,field54);
+                                parseField54Response(outputTransaction,responseField54);
                                 break;
                             case isoPurchaseFinancial:
                             case isoBillFinancial:
