@@ -7,6 +7,7 @@
 #include "SystemLanguage.h"
 #include "StringResource.h"
 #include "Operator.h"
+#include "Keyboard.h"
 #define RECIEPT_TIMEOUT     (60 TIMER_SECONDS)
 typedef enum {
     RECIEPT_OWNER_START,
@@ -32,4 +33,8 @@ int32_t reciept_printBody(const Transaction *const __this__, RecieptOwner reciep
 int32_t reciept_printFooter(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) ;
 int32_t reciept_print(const Transaction *const thisTransaction, RecieptOwner recieptOwner);
 
+//===========================================================================================================================================================================
+
+bool reciept_demo(Transaction*transaction, int32_t timeout) ;
+//==========================================================================================================================================================================
 #endif

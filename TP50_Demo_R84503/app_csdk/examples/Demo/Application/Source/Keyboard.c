@@ -265,3 +265,22 @@ int16_t keyboard_waitForPressingKey(int timeout) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_KEYBOARD_VALUE, "result: %hd", result);
     return result;
 }
+
+bool keyboard_getConfigm(int32_t timeout) {
+    bool result = false;
+    
+
+    switch (UIWaitKey(timeout, false)) {
+        //------------------------------------------
+        case UI_INPUT_ENTER:
+            result = true;
+            break;
+        //------------------------------------------
+        case UI_INPUT_CANCEL:
+        case UI_INPUT_TIMEOUT:
+        default:
+            break;
+            //------------------------------------------
+    }
+    return result;
+}

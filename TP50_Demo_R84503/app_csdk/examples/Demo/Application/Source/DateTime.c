@@ -153,6 +153,7 @@ uint8_t* dateTime_toStatndardFormat(DateTime* __this__, uint8_t* outputString, s
     strncpy(outputString + string_length(outputString), stringOfYyyyMmDdHhMmSs + 4 + 2 + 2 + 2, 2);
     strncpy(outputString + string_length(outputString), timeSeparatorString, string_length(timeSeparatorString));
     strncpy(outputString + string_length(outputString), stringOfYyyyMmDdHhMmSs + 4 + 2 + 2 + 2 + 2, 2);
+        //=============================================================================
     return outputString;
 }
 

@@ -371,6 +371,52 @@ Transaction* const transaction_initWithAmountAndTrack2(Transaction* const __this
     return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__, NULL);
 }
 
+Transaction* transaction_getSampleTransaction(Transaction* __this__, uint8_t transactionIsoType, DateTime* gregorianDateTime, uint8_t* terminalId, uint8_t* merchantId, uint8_t* amount, uint8_t* track2, int32_t traceNumber, uint8_t* referenceNumber) {
+    if (!__this__) {
+        return NULL;
+    }
+    //-----------------------------------------------------------------------------------------------------------------------
+    __this__->cIsoMsgType = transactionIsoType;
+    __this__->processCode = -1;
+    __this__->responseCode = -1;
+    __this__->communicationError = TRANSACTION_COMMUNICATION_ERROR_SUCCESSFUL;
+    __this__->bIsReversal = false;
+    strcpy(__this__->balance, "000000000000");
+
+    transaction_setBalanceInquieryAccessableBalance(__this__, "000000000000");
+    transaction_setBalanceInquieryRealBalance(__this__, "000000000000");
+    //-----------------------------------------------------------------------------------------------------------------------
+    string_hasContent(terminalId) ? strcpy(__this__->terminalId, terminalId) : NULL;
+    string_hasContent(merchantId) ? strcpy(__this__->merchantId, merchantId) : NULL;
+    //-----------------------------------------------------------------------------------------------------------------------
+    dateTime_getCurrentDateTime(&__this__->gregorianDateTime);
+    dateTime_convertDateFromGregorianToPersian(&__this__->solarDateTime, &__this__->gregorianDateTime);
+    //-----------------------------------------------------------------------------------------------------------------------
+    uint8_t dateTimeString[14 + 1] = {0};
+    memset(dateTimeString, 0, sizeof(dateTimeString));
+    dateTime_toStringInFormatYyyyMmDdHhMmSs(&__this__->gregorianDateTime, dateTimeString, sizeof(dateTimeString));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "gregorianDateTimeString: %s\n", dateTimeString);
+    memset(dateTimeString, 0, sizeof(dateTimeString));
+    dateTime_toStringInFormatYyyyMmDdHhMmSs(&__this__->solarDateTime, dateTimeString, sizeof(dateTimeString));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "solarDateTimeString: %s\n", dateTimeString);
+    //-----------------------------------------------------------------------------------------------------------------------
+    transaction_setAmountTransaction(__this__, amount);
+    //-----------------------------------------------------------------------------------------------------------------------
+    transaction_setTrack2(__this__, track2);
+    //-----------------------------------------------------------------------------------------------------------------------
+    if (traceNumber <= terminalConfig_transactionSetting_getCurrentTraceNumber()) {
+        __this__->traceNumber = terminalConfig_transactionSetting_getCurrentTraceNumber() + 1;
+    } else {
+        __this__->traceNumber = traceNumber;
+    }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "__this__->traceNumber: %d\n", __this__->traceNumber);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "terminalConfig_transactionSetting_getCurrentTraceNumber(): %d\n", terminalConfig_transactionSetting_getCurrentTraceNumber());
+    //-----------------------------------------------------------------------------------------------------------------------
+    transaction_setReferenceNumber(__this__, referenceNumber);
+    //-----------------------------------------------------------------------------------------------------------------------
+    return __this__;
+}
+
 Transaction* const transaction_getSampleTerminalInformation(Transaction* const __this__) {
     memset(__this__, 0, sizeof(Transaction));
     __this__->cIsoMsgType = isoGetTerminalInformation;  // 12;
@@ -1567,20 +1613,126 @@ uint8_t* transaction_getCardNumberString(Transaction* __this__, uint8_t* outputS
     //     strcat(buffer, fieldValue);
     // }
 
-    uint8_t title[64+1]={0};
-    strcpy(title, STRING_RESOURCE_CARD);
-    
+    uint8_t title[64 + 1] = {0};
+    //strcpy(title, STRING_RESOURCE_CARD);
+    strcpy(title, transaction_getBankName(__this__));
     uint8_t temporaryCardNumber[19 + 1] = {0};
     transaction_getCardNumber(__this__, temporaryCardNumber, ARRAY_LENGTH(temporaryCardNumber));
     uint8_t value[19 + 1] = {0};
-    strncpy(value, temporaryCardNumber, 6);
-    strncat(value, "**", string_length("**"));
+
     if (string_length(temporaryCardNumber) == 16) {
-        strncat(value, temporaryCardNumber + 14, 2);
+        strncpy(value, temporaryCardNumber + 12, 4);
     } else {
-        strncat(value, temporaryCardNumber + 17, 2);
+        strncpy(value, temporaryCardNumber + 15, 4);
     }
+    strncat(value, "**", string_length("**"));
+    strncat(value, temporaryCardNumber, 6);
     // string_reverse(cardNumber);
+    sprintf((char*)outputString, "%s %s", title, value);
+    return outputString;
+}
+
+uint8_t* transaction_getTerminalIdAndTimeString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) {
+    if (!__this__ || !outputString || ((int64_t)outputStringTotalCapacity <= 0)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
+    }
+    // {
+    //     size_t fieldNameLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldName, &recieptSetting->printerFont);
+    //     size_t fieldValueLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldValue, &recieptSetting->printerFont);
+    //     size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont("\x20", &recieptSetting->printerFont);
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
+    //     //=====================================================================================================================================================================
+    //     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    //     //=====================================================================================================================================================================
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "(fieldNameLength + fieldValueLength + spaceLength): %d", (fieldNameLength + fieldValueLength + spaceLength));
+    //     strcpy(buffer, fieldName);
+    //     while (fieldNameLength + fieldValueLength + spaceLength < 380) {
+    //         strcat(buffer, "\x20");
+    //         fieldNameLength += spaceLength;
+    //         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+    //     }
+    //     strcat(buffer, fieldValue);
+    // }
+
+    uint8_t title[64 + 1] = {0};
+    strcpy(title, STRING_RESOURCE_TERMINAL_DATE);
+
+
+
+    DateTime solarDateTime = {0};
+    dateTime_convertDateFromGregorianToPersian(&solarDateTime, &__this__->gregorianDateTime);
+
+   
+    uint8_t timeString[64 + 1] = {0};
+    dateTime_toStatndardFormat(&solarDateTime, timeString, ARRAY_LENGTH(timeString));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "timeString: %s", timeString);
+    uint8_t value[64+1]={0};
+    sprintf(value, "%s-%s", transaction_getTerminalId(__this__), timeString);
+    sprintf((char*)outputString, "%s %s", title, value);
+
+    return outputString;
+}
+
+uint8_t* transactions_getTraceAndReferencenumberString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) {
+    if (!__this__ || !outputString || ((int64_t)outputStringTotalCapacity <= 0)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
+    }
+    // {
+    //     size_t fieldNameLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldName, &recieptSetting->printerFont);
+    //     size_t fieldValueLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldValue, &recieptSetting->printerFont);
+    //     size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont("\x20", &recieptSetting->printerFont);
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
+    //     //=====================================================================================================================================================================
+    //     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    //     //=====================================================================================================================================================================
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "(fieldNameLength + fieldValueLength + spaceLength): %d", (fieldNameLength + fieldValueLength + spaceLength));
+    //     strcpy(buffer, fieldName);
+    //     while (fieldNameLength + fieldValueLength + spaceLength < 380) {
+    //         strcat(buffer, "\x20");
+    //         fieldNameLength += spaceLength;
+    //         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+    //     }
+    //     strcat(buffer, fieldValue);
+    // }
+
+    uint8_t title[64 + 1] = {0};
+    strcpy(title, STRING_RESOURCE_TRACE_REFERENCE);
+    uint8_t value[64 + 1] = {0};
+    sprintf(value, "%d/%s", transaction_getTraceNumber(__this__), transaction_getReferenceNumber(__this__));
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "value: %s", value);
+    sprintf((char*)outputString, "%s %s", title, value);
+    return outputString;
+}
+
+uint8_t* transactions_getAmountString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) {
+    if (!__this__ || !outputString || ((int64_t)outputStringTotalCapacity <= 0)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
+    }
+    // {
+    //     size_t fieldNameLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldName, &recieptSetting->printerFont);
+    //     size_t fieldValueLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldValue, &recieptSetting->printerFont);
+    //     size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont("\x20", &recieptSetting->printerFont);
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
+    //     //=====================================================================================================================================================================
+    //     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    //     //=====================================================================================================================================================================
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "(fieldNameLength + fieldValueLength + spaceLength): %d", (fieldNameLength + fieldValueLength + spaceLength));
+    //     strcpy(buffer, fieldName);
+    //     while (fieldNameLength + fieldValueLength + spaceLength < 380) {
+    //         strcat(buffer, "\x20");
+    //         fieldNameLength += spaceLength;
+    //         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+    //     }
+    //     strcat(buffer, fieldValue);
+    // }
+
+    uint8_t title[64 + 1] = {0};
+    strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
+    uint8_t amount[12 + 1] = {0};
+    strcpy(amount, transaction_getAmount(__this__));
+    uint8_t value[64 + 1] = {0};
+    transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), amount);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "value: %s", value);
     sprintf((char*)outputString, "%s %s", title, value);
     return outputString;
 }

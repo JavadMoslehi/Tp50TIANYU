@@ -347,17 +347,17 @@ static short UIEnterFwOta(int timeout) {
     unsigned char ucSleepEnableF;
 
     STMenu menuList[] =
-    {
-        {MENU_OS_UPDATE, UITmsGprsMoudleDownOnline, timeout},
+        {
+            {MENU_OS_UPDATE, UITmsGprsMoudleDownOnline, timeout},
 #if (FUNCTION_TMS_ENABLE == 1)
-        {MENU_APP_FW_UPDATE, TmsRyxDownload, timeout},
-        {MENU_FILE_UPDATE, UITmsFsMoudleDownOnline, timeout},
-        {MENU_WIFI_UPDATE, UITmsWifiMoudleDownOnline, timeout},
-        {MENU_SE_UPDATE, UITmsSeMoudleDownOnline, timeout},
+            {MENU_APP_FW_UPDATE, TmsRyxDownload, timeout},
+            {MENU_FILE_UPDATE, UITmsFsMoudleDownOnline, timeout},
+            {MENU_WIFI_UPDATE, UITmsWifiMoudleDownOnline, timeout},
+            {MENU_SE_UPDATE, UITmsSeMoudleDownOnline, timeout},
 #else
-        {MENU_APP_FW_UPDATE, UIUnsupport, timeout},
+            {MENU_APP_FW_UPDATE, UIUnsupport, timeout},
 #endif
-    };
+        };
 
     ucSleepEnableF = DeviceSleepEnDisableGet();
     if (ucSleepEnableF) {
@@ -2811,8 +2811,7 @@ static short UIMoreMenu(int timeout) {
 #if (MULTI_LANGUAGE_EN == 1)
         {STRING_RESOURCE_LANGUAGE /*MENU_LANGUAGE_SETTING*/, LanguageMenuSet, timeout},
 #endif
-        {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
-    };
+        {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}};
     return UICreatSubMenu(timeout, /*MENU_MORE*/ STRING_RESOURCE_MORE, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
 //-----------------------------------------------------------------------------
@@ -2833,8 +2832,7 @@ static int16_t UIDeviceSetMenu(int32_t timeout) {
 #if (MULTI_LANGUAGE_EN == 1)
         {STRING_RESOURCE_LANGUAGE /*MENU_LANGUAGE_SETTING*/, LanguageMenuSet, timeout},
 #endif
-        {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
-    };
+        {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}};
     return UICreatSubMenu(timeout, STRING_RESOURCE_SETTING /*MENU_SET_TITLE*/, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
 
@@ -2850,8 +2848,7 @@ static int16_t menu_normalCharge(int32_t timeout) {
 #if (MULTI_LANGUAGE_EN == 1)
         {STRING_RESOURCE_LANGUAGE /*MENU_LANGUAGE_SETTING*/, LanguageMenuSet, timeout},
 #endif
-        {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
-    };
+        {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}};
     return UICreatSubMenu(timeout, STRING_RESOURCE_SETTING /*MENU_SET_TITLE*/, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
 
@@ -3130,6 +3127,90 @@ int16_t menu_selectItem(int iTimeout) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "result: %hd", result);
     return result;
 }
+void userInterface_string_demo() {
+    uint8_t valueHexString[50 + 1] = {0};
+    // strcpy(valueHexString, terminalConfig_getMainMerchantName());
+    strcpy(valueHexString, "ff90f3ee97a4f8f7feedffee91a496ff");
+    // strncpy(valueHexString, "\xff\x90\xf3\xee\x97\xa4\xf8\xf7\xfe\xed\xff\xee\x91\xa4\x96\xff", strlen("\xff\x90\xf3\xee\x97\xa4\xf8\xf7\xfe\xed\xff\xee\x91\xa4\x96\xff"));
+    //  memmove(valueHexString, "\xff\x90\xf3\xee\x97\xa4\xf8\xf7\xfe\xed\xff\xee\x91\xa4\x96\xff",strlen("\xff\x90\xf3\xee\x97\xa4\xf8\xf7\xfe\xed\xff\xee\x91\xa4\x96\xff"));
+    MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    {
+        uint8_t temporary[50 + 1] = {0};
+        string_convertHexStringToUint8Array(temporary, ARRAY_LENGTH(temporary), valueHexString);
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+    {
+        uint8_t temporary[50 + 1] = {0};
+        _ConvertUTF8_2_IranSystem(valueHexString, temporary);
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+    {
+        uint8_t temporary[50 + 1] = {0};
+        common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+        uint8_t outputString[50 + 1] = {0};
+        _ConvertUTF8_2_IranSystem(temporary, outputString);
+        MessageBox(outputString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+    {
+        uint8_t temporary[50 + 1] = {0};
+        common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+        cnv_Convert2AsciiS(temporary, -1, true);
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+    {
+        uint8_t temporary[50 + 1] = {0};
+        common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+        cnv_Convert2PAXCPS(temporary, -1, true);
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+    {
+        uint8_t temporary[50 + 1] = {0};
+        strcpy(temporary, valueHexString);
+        cnv_Convert2AsciiS(temporary, -1, true);
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+    {
+        uint8_t temporary[50 + 1] = {0};
+        strcpy(temporary, valueHexString);
+        cnv_Convert2PAXCPS(temporary, -1, true);
+        MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    }
+
+    // uint8_t value[32 + 1] = {0};
+    // _ConvertUTF8_2_IranSystem(temporary, value);
+    // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+    // if (string_hasContent(value)) {
+    //     Lib_PrnStrEx(0, value, string_length(value));
+    // }
+}
+
+bool userinterface_transaction_addSample() {
+    Transaction transaction;
+    DateTime dateTime;
+    transaction_getSampleTransaction(&transaction, isoPurchaseFinancial, dateTime_dateTime(&dateTime, 2024, 5, 9, 13, 24, 34), "11111111", "123456789123456", "2150", "5859831180581323=04125010000073210", 11, "999999999999");
+    if (terminalConfig_saveAtAllTransactions(&transaction)) {
+        transaction_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "transaction:", &transaction);
+    }
+    transaction_reset(&transaction);
+    transaction_getSampleTransaction(&transaction, isoPurchaseFinancial, dateTime_dateTime(&dateTime, 2024, 5, 9, 13, 24, 34), "22222222", "987654321098765", "15980", "6063731101988849=26031006220234908298", 13, "555555555555");
+    if (terminalConfig_saveAtAllTransactions(&transaction)) {
+        transaction_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "transaction:", &transaction);
+    }
+    return true;
+}
+
+bool userInterface_transaction_demo(int32_t timeout) {
+    Transaction transaction;
+    DateTime dateTime;
+    transaction_getSampleTransaction(&transaction, isoPurchaseFinancial, dateTime_dateTime(&dateTime, 2024, 5, 8, 13, 24, 34), "11111111", "123456789123456", "2150", "5859831180581323=04125010000073210", 11, "999999999999");
+    //return reciept_demo(&transaction, timeout);
+    int32_t result = TY_ERR;
+    if (reciept_demo(&transaction, timeout)) {
+        result =reciept_print(&transaction, RECIEPT_OWNER_CUSTOMER);
+    }
+    return (result == TY_OK);
+}
 short UIICCardPayMenu(int timeout) {
     //===========================================================================================================================
     const uint8_t *menuTitles[] = {
@@ -3259,10 +3340,15 @@ short UIICCardPayMenu(int timeout) {
                     UIMoreMenu(timeout);
                     break;
                 case 0x09:
+                    // userinterface_transaction_addSample();
+
                     // bool userInterface_validator_enterPassword(uint8_t* validatePassword, timeout);
                     userInterface_transaction_getTerminalConfig(timeout);
                     break;
                 case 0x00: {
+                    // userInterface_string_demo();
+                    userInterface_transaction_demo(timeout);
+
                     // {
                     //     // sRC = userInterface_magneticCard_demo();
                     //     //  switch (sRC) {
@@ -3373,33 +3459,6 @@ short UIICCardPayMenu(int timeout) {
                     //     // if (string_hasContent(value)) {
                     //     //     Lib_PrnStrEx(0, value, string_length(value));
                     //     // }
-                    // }
-
-                    
-
-                    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "%s", terminalConfig_getMainMerchantName());
-                    // {
-                    //     uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
-                    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "fileName: %s", fileName);
-                    //     int64_t fileSize = fileManagement_getSizeByFileName(fileName);
-                    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "fileSize: %lld", fileSize);
-                    //     FileManagement *fm = fileManagement_open(fileName);
-                    //     if (fm) {
-                    //         fileSize = fileManagement_getSize(fm);
-                    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "fileSize: %lld", fileSize);
-                    //         Transaction transaction = {0};
-                    //         if (fileManagement_isSeeked(fm, 0, FILE_SEEK_FROM_END)) {  // seekToTheEndOfFile
-                    //             while (fileManagement_readToBackward(fm, &transaction, sizeof(Transaction))) {
-                    //                 transaction_debug(DEBUG_LEVEL_ON_MENU_VALUE, __FILE__, __func__, __LINE__, "transaction read from file: ", &transaction);
-                    //                 reciept_print(&transaction, RECIEPT_OWNER_AGAIN);
-                    //                 if (!fileManagement_isSeeked(fm, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, sizeof(Transaction)), FILE_SEEK_FROM_CURRENT)) {
-                    //                     break;
-                    //                 }
-                    //             }
-                    //             // reading from file========================================================================================================
-                    //         }
-                    //         fileManagement_close(fm);
-                    //     }
                     // }
 
                 } break;

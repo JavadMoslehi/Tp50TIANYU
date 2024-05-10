@@ -288,6 +288,7 @@ typedef struct {
 } Transaction;
 Transaction* const transaction_init(Transaction* const __this__, int8_t transactionIsoType);
 Transaction* const transaction_initWithAmountAndTrack2(Transaction* const __this__, int8_t transactionIsoType, uint8_t* amount, uint8_t* track2);
+Transaction* transaction_getSampleTransaction(Transaction* __this__,uint8_t transactionIsoType, DateTime* gregorianDateTime, uint8_t* terminalId, uint8_t* merchantId, uint8_t* amount, uint8_t* track2, int32_t traceNumber, uint8_t* referenceNumber) ;
 Transaction* const transaction_getSampleTerminalInformation(Transaction* const __this__);
 Transaction* const transaction_reset(Transaction* const __this__);
 void transaction_setTransactionType(Transaction* const __this__, int32_t transactionType);
@@ -421,6 +422,9 @@ uint8_t* transaction_getThe10LastTransactionsInquieryRealBalance(const Transacti
 //==============================================================================================================================================
 uint8_t* transaction_getTransactionOwnerAndTitleAndResult(Transaction*__this__, uint8_t*outputString, size_t outputStringTotalCapacity,int32_t recieptOwner) ;
 uint8_t* transaction_getCardNumberString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) ;
+uint8_t* transaction_getTerminalIdAndTimeString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) ;
+uint8_t* transactions_getTraceAndReferencenumberString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) ;
+uint8_t* transactions_getAmountString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) ;
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__);
 //==============================================================================================================================================

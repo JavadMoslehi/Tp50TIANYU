@@ -1088,6 +1088,7 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
     return result;
 }
 
+
 // size_t terminalConfig_readAllTransactionsByTerminalId(Transaction outputArray[], size_t outputArrayTotalCapacity,uint8_t *terminalId) {
 //     size_t outputArrayRealLength = 0;
 //     //=================================================================================================================================

@@ -39,6 +39,11 @@
         "printerfont.h": "c",
         "libalgorithm.h": "c",
         "typeinfo": "c",
-        "istream": "c"
+        "istream": "c",
+        "userinterface.h": "c",
+        "array": "c",
+        "functional": "c",
+        "tuple": "c",
+        "string": "c"
     }
 }

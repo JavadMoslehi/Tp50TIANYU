@@ -1836,3 +1836,44 @@ Again:
         return TY_ERR;
     }
 }
+//===========================================================================================================================================================================
+static void reciept_demoTransactionOwnerAndTitleAndResult(Transaction *transaction, RecieptOwner recieptOwner, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transaction_getTransactionOwnerAndTitleAndResult(transaction, string, ARRAY_LENGTH(string), recieptOwner);
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
+}
+static void reciept_demoCardNumber(Transaction *transaction, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transaction_getCardNumberString(transaction, string, ARRAY_LENGTH(string));
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
+}
+static void reciept_demoDateTime(Transaction *transaction, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transaction_getTerminalIdAndTimeString(transaction, string, ARRAY_LENGTH( string)); 
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
+}
+static void reciept_demoTraceAndReferencenumber(Transaction *transaction, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transactions_getTraceAndReferencenumberString(transaction, string, ARRAY_LENGTH( string)); 
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
+}
+static void reciept_demoAmount(Transaction *transaction, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transactions_getAmountString(transaction, string, ARRAY_LENGTH( string)); 
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
+}
+
+bool reciept_demo(Transaction*transaction, int32_t timeout) {
+   Lib_LcdClrScreen();
+    UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
+    {
+        reciept_demoTransactionOwnerAndTitleAndResult(transaction, RECIEPT_OWNER_MERCHANT, 0);
+        reciept_demoCardNumber(transaction, 1);
+        reciept_demoDateTime(transaction, 2);
+        reciept_demoTraceAndReferencenumber(transaction, 3);
+        reciept_demoAmount(transaction, 4);
+    }
+    UIUpdataRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
+    userInterface_lcd_showText(ALIGN_M, 5, DISP_MODE_NORMAL, STRING_RESOURCE_CONFIRM_O_CANCEL_X);
+    return keyboard_getConfigm(timeout);
+}

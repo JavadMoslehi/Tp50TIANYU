@@ -9,7 +9,14 @@
 #include "UserInterface.h"
 
 typedef int32_t(*ReprotFunction)(Transaction*thisTransaction, int32_t recieptOwner);
-uint64_t transactionsReports_getTransactionCount(uint8_t *fileName) ;
+
+
+
+
+
+
+
+size_t transactionsReports_getTransactionCount(uint8_t *fileName) ;
 
 
 int16_t transactionsReports_getReportWithLastTransaction(int32_t timeout) ;

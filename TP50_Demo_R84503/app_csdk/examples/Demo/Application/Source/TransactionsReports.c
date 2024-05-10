@@ -1,33 +1,10 @@
 #include "TransactionsReports.h"
 
-void transactionsReports_demoTransactionOwnerAndTitleAndResult(Transaction *transaction, RecieptOwner recieptOwner, uint16_t lineNumber) {
-    uint8_t string[LCD_WIDTH + 1] = {0};
-    transaction_getTransactionOwnerAndTitleAndResult(transaction, string, ARRAY_LENGTH(string), recieptOwner);
-    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
-}
-void transactionsReports_demoCardNumberString(Transaction *transaction, uint16_t lineNumber) {
-    uint8_t string[LCD_WIDTH + 1] = {0};
-    transaction_getCardNumberString(transaction, string, ARRAY_LENGTH(string));
-    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
-}
 
-bool userinter_getConfigm(int32_t timeout) {
-    bool result = false;
 
-    switch (UIWaitKey(timeout, false)) {
-        //------------------------------------------
-        case UI_INPUT_ENTER:
-            result = true;
-            break;
-        //------------------------------------------
-        case UI_INPUT_CANCEL:
-        case UI_INPUT_TIMEOUT:
-        default:
-            break;
-            //------------------------------------------
-    }
-    return result;
-}
+
+
+
 // bool userInterface_transaction_confirmToPrint(Transaction *transaction, RecieptOwner recieptOwner, int32_t timeout) {
 //     transactionsReports_demoTransactionOwnerAndTitleAndResult(transaction, recieptOwner, 0);
 //     uint8_t string[200] = {0};
@@ -42,28 +19,28 @@ bool userinter_getConfigm(int32_t timeout) {
 //     // bool result = (MessageBox(string, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, timeout) == TY_OK);
 //     bool result = (MessageBox(string, MB_COLOR_BLUE | MB_CENTER | MB_YESNO, timeout) == TY_OK);
 //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %s", string_boolalpha(result));
-
+//
 //     return result;
 // }
 
-uint64_t transactionsReports_getTransactionCount(uint8_t *fileName) {
-    int64_t fileSize = fileManagement_getSizeByFileName(fileName);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileSize: %lld", fileSize);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transaction Size: %lld", sizeof(Transaction));
-    uint64_t transactionCount = fileSize / sizeof(Transaction);
-    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transactionCount: %llu", transactionCount);
+
+
+
+size_t transactionsReports_getTransactionCount(uint8_t *fileName) {
+    size_t fileSize = fileManagement_getSizeByFileName(fileName);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileSize: %lld", fileSize);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transaction Size: %lld", sizeof(Transaction));
+    size_t transactionCount = fileSize / sizeof(Transaction);
+    //debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transactionCount: %llu", transactionCount);
     return transactionCount;
 }
 
 int16_t transactionsReports_getReportWithLastTransaction(int32_t timeout) {
     int16_t result = TY_ERR;
-
     uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileName: %s", fileName);
-
-    uint64_t transactionCount = transactionsReports_getTransactionCount(fileName);
-    uint64_t readTransactions = 0;
-
+    size_t transactionCount = transactionsReports_getTransactionCount(fileName);
+    size_t readTransactions = 0;
     FileManagement *fm = NULL;
     if (fm = fileManagement_open(fileName)) {
         if (fileManagement_isSeeked(fm, 0, FILE_SEEK_FROM_END)) {  // seekToTheEndOfFile
@@ -72,14 +49,13 @@ int16_t transactionsReports_getReportWithLastTransaction(int32_t timeout) {
                 readTransactions++;
                 result = TY_OK;
                 transaction_debug(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, __FILE__, __func__, __LINE__, "transaction read from file: ", &transaction);
+                // {
+                //     transactionsReports_demoTransactionOwnerAndTitleAndResult(&transaction, RECIEPT_OWNER_AGAIN, 0);
+                //     transactionsReports_demoCardNumberString(&transaction, 1);
+                // }
 
-                {
-                    transactionsReports_demoTransactionOwnerAndTitleAndResult(&transaction, RECIEPT_OWNER_AGAIN, 0);
-                    transactionsReports_demoCardNumberString(&transaction, 1);
-                }
-
-                // timer_createDelay(5 TIMER_SECONDS);
-                if (userinter_getConfigm(timeout)) {
+                
+                if (keyboard_getConfigm(timeout)) {
                     reciept_print(&transaction, RECIEPT_OWNER_AGAIN);
                 }
 
@@ -106,8 +82,8 @@ int16_t transactionsReports_getReportWithFullReciept(int32_t timeout) {
     uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileName: %s", fileName);
 
-    uint64_t transactionCount = transactionsReports_getTransactionCount(fileName);
-    uint64_t readTransactions = 0;
+    size_t transactionCount = transactionsReports_getTransactionCount(fileName);
+    size_t readTransactions = 0;
 
     FileManagement *fm = NULL;
     if (fm = fileManagement_open(fileName)) {
@@ -141,8 +117,8 @@ int16_t transactionsReports_getReportWithFullReciept(int32_t timeout) {
 //     uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
 //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileName: %s", fileName);
 
-//     uint64_t transactionCount = transactionsReports_getTransactionCount(fileName);
-//     uint64_t readTransactions = 0;
+//     size_t transactionCount = transactionsReports_getTransactionCount(fileName);
+//     size_t readTransactions = 0;
 
 //     FileManagement *fm = NULL;
 //     if (fm = fileManagement_open(fileName)) {

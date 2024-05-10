@@ -49,5 +49,8 @@
 uint8_t keyboard_getKey();
 int16_t keyboard_getKeyWithTimeout(uint8_t *outputKeyPressed, int32_t timeout);
 int16_t keyboard_waitForPressingKey(int timeout);
+bool keyboard_getConfigm(int32_t timeout) ;
+
+
 
 #endif

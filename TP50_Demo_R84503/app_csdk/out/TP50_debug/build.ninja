@@ -102,8 +102,6 @@ build examples/Demo/CMakeFiles/mainapp_flash_ldscript.dir/__/__/ldscripts/app_fl
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash_ldscript.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash_ldscript.dir\__\__\ldscripts
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash_ldscript.dir\
-  TARGET_PDB = ""
 
 
 
@@ -127,8 +125,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BarcodeTrade
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BusinessId.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/BusinessId.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\BusinessId.c.obj.d
@@ -136,8 +132,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/BusinessId.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardReader.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/CardReader.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\CardReader.c.obj.d
@@ -145,8 +139,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardReader.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/CardTrade.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\CardTrade.c.obj.d
@@ -154,8 +146,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CardTrade.c.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/CommandApdu.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\CommandApdu.c.obj.d
@@ -163,8 +153,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CommandApdu.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Coordinate.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Coordinate.c.obj.d
@@ -172,8 +160,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Coordinate.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Crypto.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Crypto.c.obj.d
@@ -181,8 +167,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Crypto.c.obj
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/CryptoTest.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\CryptoTest.c.obj.d
@@ -190,8 +174,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/CryptoTest.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DES.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/DES.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\DES.c.obj.d
@@ -199,8 +181,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DES.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DateTime.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/DateTime.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\DateTime.c.obj.d
@@ -208,8 +188,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/DateTime.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Debug.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Debug.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Debug.c.obj.d
@@ -217,8 +195,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Debug.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Ecd.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Ecd.c.obj.d
@@ -226,8 +202,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ecd.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/EcdTlv.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\EcdTlv.c.obj.d
@@ -235,8 +209,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EcdTlv.c.obj
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Emv.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Emv.c.obj.d
@@ -244,8 +216,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Emv.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Esig.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Esig.c.obj.d
@@ -253,8 +223,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Esig.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagement.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/EventManagement.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\EventManagement.c.obj.d
@@ -262,8 +230,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/EventManagem
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/FileManagement.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/FileManagement.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\FileManagement.c.obj.d
@@ -271,8 +237,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/FileManageme
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Gprs.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Gprs.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Gprs.c.obj.d
@@ -280,8 +244,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Gprs.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Icc.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Icc.c.obj.d
@@ -289,8 +251,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Icc.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/IccReader.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/IccReader.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\IccReader.c.obj.d
@@ -298,8 +258,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/IccReader.c.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Iso14443.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Iso14443.c.obj.d
@@ -307,8 +265,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso14443.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Iso7816.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Iso7816.c.obj.d
@@ -316,8 +272,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso7816.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Message.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Iso8583Message.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Iso8583Message.c.obj.d
@@ -325,8 +279,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Iso8583Messa
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Kahroba.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Kahroba.c.obj.d
@@ -334,8 +286,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Kahroba.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Keyboard.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Keyboard.c.obj.d
@@ -343,8 +293,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Keyboard.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageProcess.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/LanguageProcess.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\LanguageProcess.c.obj.d
@@ -352,8 +300,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageProc
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageResource.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/LanguageResource.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\LanguageResource.c.obj.d
@@ -361,8 +307,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LanguageReso
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Lcd.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Lcd.c.obj.d
@@ -370,8 +314,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Lcd.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Led.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Led.c.obj.d
@@ -379,8 +321,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Led.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibArray.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/LibArray.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\LibArray.c.obj.d
@@ -388,8 +328,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibArray.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibString.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/LibString.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\LibString.c.obj.d
@@ -397,8 +335,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/LibString.c.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Logon.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Logon.c.obj.d
@@ -406,8 +342,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Logon.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCard.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/MagneticCard.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\MagneticCard.c.obj.d
@@ -415,8 +349,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCard
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCardReader.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/MagneticCardReader.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\MagneticCardReader.c.obj.d
@@ -424,8 +356,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MagneticCard
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Main.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Main.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Main.c.obj.d
@@ -433,8 +363,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Main.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Menu.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Menu.c.obj.d
@@ -442,8 +370,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Menu.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/MenuWidget.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\MenuWidget.c.obj.d
@@ -451,8 +377,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MenuWidget.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Merchant.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Merchant.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Merchant.c.obj.d
@@ -460,8 +384,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Merchant.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneOperator.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/MobilePhoneOperator.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\MobilePhoneOperator.c.obj.d
@@ -469,8 +391,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/MobilePhoneO
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Network.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Network.c.obj.d
@@ -478,8 +398,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Network.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/OnlineTest.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\OnlineTest.c.obj.d
@@ -487,8 +405,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/OnlineTest.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Owner.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Owner.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Owner.c.obj.d
@@ -496,8 +412,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Owner.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Ped.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Ped.c.obj.d
@@ -505,8 +419,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Ped.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Picc.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Picc.c.obj.d
@@ -514,8 +426,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Picc.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PiccReader.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/PiccReader.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\PiccReader.c.obj.d
@@ -523,8 +433,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PiccReader.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Printer.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Printer.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Printer.c.obj.d
@@ -532,8 +440,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Printer.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PrinterFont.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/PrinterFont.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\PrinterFont.c.obj.d
@@ -541,8 +447,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/PrinterFont.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Reciept.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Reciept.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Reciept.c.obj.d
@@ -550,8 +454,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Reciept.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/ResponsApdu.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\ResponsApdu.c.obj.d
@@ -559,8 +461,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponsApdu.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/ResponseApdu.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\ResponseApdu.c.obj.d
@@ -568,8 +468,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/ResponseApdu
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Security.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Security.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Security.c.obj.d
@@ -577,8 +475,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Security.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Service.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Service.c.obj.d
@@ -586,8 +482,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Service.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SimpleTlv.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/SimpleTlv.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\SimpleTlv.c.obj.d
@@ -595,8 +489,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SimpleTlv.c.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SystemLanguage.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/SystemLanguage.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\SystemLanguage.c.obj.d
@@ -604,8 +496,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/SystemLangua
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyTypeAmount.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TagCurrencyTypeAmount.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TagCurrencyTypeAmount.c.obj.d
@@ -613,8 +503,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TagCurrencyT
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConfig.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TerminalConfig.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TerminalConfig.c.obj.d
@@ -622,8 +510,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TerminalConf
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TextWidget.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TextWidget.c.obj.d
@@ -631,8 +517,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TextWidget.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TheLastTransaction.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TheLastTransaction.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TheLastTransaction.c.obj.d
@@ -640,8 +524,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TheLastTrans
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Timer.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Timer.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Timer.c.obj.d
@@ -649,8 +531,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Timer.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Tlv.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Tlv.c.obj.d
@@ -658,8 +538,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tlv.c.obj: C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFileDownload.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Tms_DL_ZipFileDownload.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Tms_DL_ZipFileDownload.c.obj.d
@@ -667,8 +545,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_DL_ZipFi
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisDownload.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Tms_LongDisDownload.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Tms_LongDisDownload.c.obj.d
@@ -676,8 +552,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_LongDisD
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Tms_Moudle.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Tms_Moudle.c.obj.d
@@ -685,8 +559,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Moudle.c
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Tms_Ryx.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Tms_Ryx.c.obj.d
@@ -694,8 +566,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Tms_Ryx.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Trade.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Trade.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Trade.c.obj.d
@@ -703,8 +573,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Trade.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TradeRecord.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TradeRecord.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TradeRecord.c.obj.d
@@ -712,8 +580,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TradeRecord.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Transaction.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Transaction.c.obj.d
@@ -721,8 +587,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transaction.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TransactionsReports.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TransactionsReports.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TransactionsReports.c.obj.d
@@ -730,8 +594,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Transactions
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TripleDes.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/TripleDes.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\TripleDes.c.obj.d
@@ -739,8 +601,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/TripleDes.c.
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterface.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/UserInterface.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\UserInterface.c.obj.d
@@ -748,8 +608,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/UserInterfac
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/VAN_security.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\VAN_security.c.obj.d
@@ -757,8 +615,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/VAN_security
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Voice.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Voice.c.obj.d
@@ -766,8 +622,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Voice.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/Wifi.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\Wifi.c.obj.d
@@ -775,8 +629,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/Wifi.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/libChar.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\libChar.c.obj.d
@@ -784,8 +636,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libChar.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Application/Source/libInt8.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source\libInt8.c.obj.d
@@ -793,8 +643,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Application/Source/libInt8.c.ob
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Application\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Battery.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Battery.c.obj.d
@@ -802,8 +650,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Battery.c.obj: C_
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Card.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Card.c.obj.d
@@ -811,8 +657,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Card.c.obj: C_COM
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Communication.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Communication.c.obj.d
@@ -820,8 +664,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Communication.c.o
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Idle.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Idle.c.obj.d
@@ -829,8 +671,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Idle.c.obj: C_COM
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Key.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Key.c.obj.d
@@ -838,8 +678,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Key.c.obj: C_COMP
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/MessageBox.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\MessageBox.c.obj.d
@@ -847,8 +685,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/MessageBox.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Power.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Power.c.obj.d
@@ -856,8 +692,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Power.c.obj: C_CO
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Print.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Print.c.obj.d
@@ -865,8 +699,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Print.c.obj: C_CO
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/Ui.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\Ui.c.obj.d
@@ -874,8 +706,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/Ui.c.obj: C_COMPI
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Driver/Source/WiFiConfig.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source\WiFiConfig.c.obj.d
@@ -883,8 +713,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Driver/Source/WiFiConfig.c.obj:
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Driver\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Emv/EmvDemo.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Emv\EmvDemo.c.obj.d
@@ -892,8 +720,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Emv/EmvDemo.c.obj: C_COMPILER__
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Emv
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Middle/Source/Algorithm.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source\Algorithm.c.obj.d
@@ -901,8 +727,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Algorithm.c.obj: 
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Middle/Source/Common.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source\Common.c.obj.d
@@ -910,8 +734,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Common.c.obj: C_C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Middle/Source/DevTime.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source\DevTime.c.obj.d
@@ -919,8 +741,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/DevTime.c.obj: C_
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Middle/Source/Input.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source\Input.c.obj.d
@@ -928,8 +748,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/Input.c.obj: C_CO
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Middle/Source/ParamManage.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source\ParamManage.c.obj.d
@@ -937,8 +755,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/ParamManage.c.obj
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj: C_COMPILER__mainapp_flash ../../examples/Demo/Middle/Source/net_if.c || cmake_object_order_depends_target_mainapp_flash
   DEP_FILE = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source\net_if.c.obj.d
@@ -946,8 +762,6 @@ build examples/Demo/CMakeFiles/mainapp_flash.dir/Middle/Source/net_if.c.obj: C_C
   INCLUDES = -I../../components/include -I../../components/newlib/include -I../../examples/Demo/Application/include -I../../examples/Demo/Driver/include -I../../examples/Demo/Middle/include -I../../examples/Demo/Lib/include -I../../examples/Demo/Emv
   OBJECT_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir
   OBJECT_FILE_DIR = examples\Demo\CMakeFiles\mainapp_flash.dir\Middle\Source
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
-  TARGET_PDB = hex\mainapp_flash.pdb
 
 
 # =============================================================================
@@ -964,9 +778,8 @@ build hex/mainapp_flash.elf hex/mainapp_flash.img hex/mainapp_flash.map: C_EXECU
   POST_BUILD = cmd.exe /C "cd /D D:\Git-Tp50TIANYU\Tp50TIANYU\Tp50TIANYU\Tp50TIANYU\TP50_Demo_R84503\app_csdk\out\TP50_debug\examples\Demo && dtools mkappimg D:/Git-Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/TP50_Demo_R84503/app_csdk/out/TP50_debug/hex/mainapp_flash.elf D:/Git-Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/TP50_Demo_R84503/app_csdk/out/TP50_debug/hex/mainapp_flash.img"
   PRE_LINK = cd .
   RESTAT = 1
-  TARGET_COMPILE_PDB = examples\Demo\CMakeFiles\mainapp_flash.dir\
   TARGET_FILE = hex\mainapp_flash.elf
-  TARGET_PDB = hex\mainapp_flash.pdb
+  TARGET_PDB = mainapp_flash.elf.dbg
   RSP_FILE = CMakeFiles\mainapp_flash.rsp
 
 
@@ -1061,14 +874,14 @@ default all
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | ../../CMakeLists.txt ../../cmake/core_config.cmake ../../cmake/extension.cmake ../../cmake/toolchain-gcc.cmake ../../components/lib/fdl1.img ../../components/lib/fdl2.img ../../examples/CMakeLists.txt ../../examples/Demo/CMakeLists.txt C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeASMCompiler.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeASMInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCCompiler.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCXXCompiler.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCXXInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCommonLanguageInclude.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCompilerIdDetection.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineASMCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCXXCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCompilerId.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineSystem.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeFindBinUtils.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeGenericSystem.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeInitializeConfigs.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeLanguageInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeNinjaFindMake.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystem.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInitialize.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeTestASMCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeTestCCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeTestCXXCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-ASM.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-C.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-CXX.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-FindBinUtils.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/TI-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.16.4/CMakeASMCompiler.cmake CMakeFiles/3.16.4/CMakeCCompiler.cmake CMakeFiles/3.16.4/CMakeCXXCompiler.cmake CMakeFiles/3.16.4/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | ../../CMakeLists.txt ../../cmake/core_config.cmake ../../cmake/extension.cmake ../../cmake/toolchain-gcc.cmake ../../components/lib/fdl1.img ../../components/lib/fdl2.img ../../examples/CMakeLists.txt ../../examples/Demo/CMakeLists.txt C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeASMInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCXXInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCommonLanguageInclude.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeGenericSystem.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeInitializeConfigs.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeLanguageInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInitialize.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-ASM.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-C.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-CXX.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.16.4/CMakeASMCompiler.cmake CMakeFiles/3.16.4/CMakeCCompiler.cmake CMakeFiles/3.16.4/CMakeCXXCompiler.cmake CMakeFiles/3.16.4/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build ../../CMakeLists.txt ../../cmake/core_config.cmake ../../cmake/extension.cmake ../../cmake/toolchain-gcc.cmake ../../components/lib/fdl1.img ../../components/lib/fdl2.img ../../examples/CMakeLists.txt ../../examples/Demo/CMakeLists.txt C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeASMCompiler.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeASMInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCCompiler.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCXXCompiler.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCXXInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCommonLanguageInclude.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCompilerIdDetection.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineASMCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCXXCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineCompilerId.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeDetermineSystem.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeFindBinUtils.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeGenericSystem.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeInitializeConfigs.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeLanguageInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeNinjaFindMake.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystem.cmake.in C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInitialize.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeTestASMCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeTestCCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeTestCXXCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-ASM.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-C.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-CXX.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-FindBinUtils.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/TI-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.16.4/CMakeASMCompiler.cmake CMakeFiles/3.16.4/CMakeCCompiler.cmake CMakeFiles/3.16.4/CMakeCXXCompiler.cmake CMakeFiles/3.16.4/CMakeSystem.cmake: phony
+build ../../CMakeLists.txt ../../cmake/core_config.cmake ../../cmake/extension.cmake ../../cmake/toolchain-gcc.cmake ../../components/lib/fdl1.img ../../components/lib/fdl2.img ../../examples/CMakeLists.txt ../../examples/Demo/CMakeLists.txt C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeASMInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCXXInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeCommonLanguageInclude.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeGenericSystem.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeInitializeConfigs.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeLanguageInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInformation.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/CMakeSystemSpecificInitialize.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-ASM.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-C.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU-CXX.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Compiler/GNU.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Internal/CMakeCheckCompilerFlag.cmake C$:/prebuilts/win32/cmake/share/cmake-3.16/Modules/Platform/Generic.cmake CMakeCache.txt CMakeFiles/3.16.4/CMakeASMCompiler.cmake CMakeFiles/3.16.4/CMakeCCompiler.cmake CMakeFiles/3.16.4/CMakeCXXCompiler.cmake CMakeFiles/3.16.4/CMakeSystem.cmake: phony
 
 
 #############################################

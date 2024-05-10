@@ -106,8 +106,8 @@ short PowerOffOp(int iTimeout) {
         BeepOn();
 
         UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
-        UITextAlign(ALIGN_M, 2, DISP_MODE_NORMAL, TIP_IS_SHUT_DOWN);
-        UITextAlign(ALIGN_M, MAX_COM_LINES - 1, DISP_MODE_NORMAL, TIP_O_CONFIRM_X_CANCEL);
+        UITextAlign(ALIGN_M, 2, DISP_MODE_NORMAL, /*TIP_IS_SHUT_DOWN*/STRING_RESOURCE_CONFIRM_SHUTDOWN);
+        UITextAlign(ALIGN_M, MAX_COM_LINES - 1, DISP_MODE_NORMAL, /*TIP_O_CONFIRM_X_CANCEL*/STRING_RESOURCE_CONFIRM_O_CANCEL_X);
         UIUpdataRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
 
         DeviceSleepEnDisableSet(false);

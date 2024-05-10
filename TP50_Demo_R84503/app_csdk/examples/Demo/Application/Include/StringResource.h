@@ -6,6 +6,7 @@
 #define STRING_RESOURCE_NTP systemLanguage_getString("ان تی پی", "NTP", "NTP")
 #define STRING_RESOURCE_TIME_ZONE systemLanguage_getString("منطقه زمانی", "Time zone", "fuso horário")
 #define STRING_RESOURCE_DATE_AND_TIME systemLanguage_getString("تاریخ و زمان", "Date and time", "Data e hora")
+#define STRING_RESOURCE_TIME systemLanguage_getString("زمان:", "Time:", "Tempo:")
 #define STRING_RESOURCE_NTP_SERVER systemLanguage_getString("ان تی پی سرور", "NTP server", "O servidor NTP")
 #define STRING_RESOURCE_SYNCHRONIZATION systemLanguage_getString("هماهنگ سازی", "Synchronization", "Sincronização")
 #define STRING_RESOURCE_NTP_AUTO_SYNC systemLanguage_getString("هماهنگ سازی خودکار", "Auto Synchronization", "sincronização automática")
@@ -266,6 +267,12 @@
 
 #define STRING_RESOURCE_FILE_WAS_NOT_OPENED systemLanguage_getString("فایل باز نشد", "File was not opened", "O arquivo não foi aberto")
 #define STRING_RESOURCE_NO_TRANSACTION_EXIST systemLanguage_getString("تراکنش دیگری وجود ندارد", "There are no other transactions", "Não há outras transações")
+
+
+#define STRING_RESOURCE_CONFIRM_SHUTDOWN systemLanguage_getString("خاموش شود؟", "Confirm shutdown?", "Confirmar desligamento?")
+
+
+#define STRING_RESOURCE_CONFIRM_O_CANCEL_X systemLanguage_getString("تایید(کلید سبز) لغو(کلید قرمز)", "[O]:confirm, [X]:cancel", "[O]:confirmar, [X]:cancelar")
 
 
 
