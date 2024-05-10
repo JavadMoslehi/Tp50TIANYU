@@ -22,7 +22,7 @@ int main(void) {
     DevFactoryCheck();
     Lib_LcdClrScreen();
     //=========================================================================================
-    // terminalConfig_initialize(terminalConfig_delete);
+    //terminalConfig_initialize(terminalConfig_delete);
     terminalConfig_initialize(NULL);
     //=========================================================================================
     timer_initialize();
@@ -31,7 +31,8 @@ int main(void) {
     cardReader_open(&slot, sizeof(slot), iccReader_open);
     cardReader_open(NULL, 0, piccReader_open);
     cardReader_open(NULL, 0, magneticCardReader_open);
-//=========================================================================================
+    //=========================================================================================
+
 #if defined(EMV_KERNEL)
     CardDemoInit();
 #endif
@@ -44,8 +45,8 @@ int main(void) {
     UiRefreshNow();
 #endif
     //=========================================================================================
-    short sRC = TY_OK;
-    int timeout = 60 TIMER_SECONDS;  
+    int16_t sRC = TY_OK;
+    int32_t timeout = 5 TIMER_MINUTES;
     //=========================================================================================
     while (true) {
         // // // UIClearRect(0, 2, LCD_MAX_SEG, MAX_COM_LINES - 2);
@@ -77,9 +78,12 @@ int main(void) {
 
         sRC = userinterface_eventManagement_detectKeyPressed(NULL, 0, NULL, 0, timeout);
         if ((UI_INPUT_TIMEOUT == sRC) || (UI_INPUT_CANCEL == sRC)) {
-
         }
-        //dateTime_debugCurrentDateTimeInFormatYyyyMmDdHhMmSs(DEBUG_LEVEL_ON_DATE_TIME_VALUE, __FILE__, __func__, __LINE__, "CurrentDateTime: ", NULL);
+        // dateTime_debugCurrentDateTimeInFormatYyyyMmDdHhMmSs(DEBUG_LEVEL_ON_DATE_TIME_VALUE, __FILE__, __func__, __LINE__, "CurrentDateTime: ", NULL);
+
+
+
+userinterface_eventManagement_detectTimeToSynchronizedDateTime(timeout);
     }
     //=========================================================================================
 

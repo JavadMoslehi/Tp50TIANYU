@@ -4,11 +4,11 @@
 #include "BusinessId.h"
 #include "Communication.h"
 #include "DateTime.h"
+#include "Debug.h"
 #include "FileManagement.h"
 #include "Gprs.h"
 #include "Security.h"
 #include "Transaction.h"
-#include "Debug.h"
 //==========================================================================================================
 #define BUSINESS_ID_MAXIMUM_SUB_COUNT 3
 //==========================================================================================================
@@ -120,8 +120,11 @@ typedef struct {
         //-----------------
     } businessId;  // this is for test
     //====================================================================================================================
-    DateTime gregorianDateTime;
-    DateTime solarDateTime;
+    struct {
+        DateTime gregorian;
+        DateTime solar;
+    } lastTerminalConfigDateTime;
+
     //====================================================================================================================
     TransactionSetting transactionSetting;
     //====================================================================================================================
@@ -189,7 +192,7 @@ const uint8_t* const terminalConfig_security_getPasswordMerchant();
 //===================================================================================================================================
 void terminalConfig_transactionSetting_setCurrentTraceNumber(int32_t traceNumber);
 int32_t terminalConfig_transactionSetting_getCurrentTraceNumber();
-void terminalConfig_transactionSetting_resetCurrentTraceNumber() ;
+void terminalConfig_transactionSetting_resetCurrentTraceNumber();
 
 //===================================================================================================================================
 void terminalConfig_netSetting_setConnectionType(int8_t connectionType);
@@ -365,8 +368,9 @@ const uint8_t* const terminalConfig_netSetting_gprs_getIp();
 void terminalConfig_netSetting_gprs_setPort(uint16_t port);
 uint16_t terminalConfig_netSetting_gprs_getPort();
 //===================================================================================================================================
-
-
-
+void terminalConfig_lastTerminalConfigDateTime_setGregorian(const DateTime* const gregorianDateTime);
+const DateTime* const terminalConfig_lastTerminalConfigDateTime_getGregorian();
+void terminalConfig_lastTerminalConfigDateTime_setSolar(const DateTime* const solarDateTime);
+const DateTime* const terminalConfig_lastTerminalConfigDateTime_getSolar();
 
 #endif

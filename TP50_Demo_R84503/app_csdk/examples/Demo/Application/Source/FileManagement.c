@@ -30,7 +30,43 @@ static const int8_t* const fileManagement_getName(FileManagement* __this__) {
     }
     return __this__->name;
 }  //=======================================================================================================================================
-static FileManagement* const fileManagement_fileManagement(const int8_t* const fileName, bool creatingModeStatus) {
+// static FileManagement* const fileManagement_fileManagement(const int8_t* const fileName, bool creatingModeStatus) {
+//     if (!string_hasContent(fileName)) {
+//         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+//         return (FileManagement* const)NULL;
+//     }
+//
+//     FileManagement* fileManagement = (FileManagement*)Lib_malloc(sizeof(FileManagement));
+//     if (!fileManagement) {
+//         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+//         return (FileManagement* const)NULL;
+//     }
+//     memset(fileManagement, 0, sizeof(FileManagement));
+//
+//     int32_t mode = 0;
+//     switch (creatingModeStatus) {
+//         case true:
+//             mode = FILE_OPENING_MODE_READ_AND_WRITE | FILE_OPENING_MODE_CREATE_IF_IT_DOES_NOT_EXIST | FILE_OPENING_MODE_APPEND;
+//             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "mode: %d", mode);
+//             break;
+//         case false:
+//             mode = FILE_OPENING_MODE_READ_AND_WRITE;
+//             debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "mode: %d", mode);
+//             break;
+//     }
+//     fileManagement_setName(fileManagement, fileName);
+//     int32_t handle = Lib_FileOpen(fileName, mode);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "handle :%d", handle);
+//     if (handle < 0) {
+//         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+//         Lib_free(fileManagement);
+//         return NULL;
+//     }
+//     fileManagement->handle = handle;
+//     return (FileManagement* const)fileManagement;
+// }
+
+static FileManagement* const fileManagement_fileManagement(const int8_t* const fileName, int32_t mode) {
     if (!string_hasContent(fileName)) {
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
         return (FileManagement* const)NULL;
@@ -42,18 +78,6 @@ static FileManagement* const fileManagement_fileManagement(const int8_t* const f
         return (FileManagement* const)NULL;
     }
     memset(fileManagement, 0, sizeof(FileManagement));
-
-    int32_t mode = 0;
-    switch (creatingModeStatus) {
-        case true:
-            mode = FILE_OPENING_MODE_READ_AND_WRITE | FILE_OPENING_MODE_CREATE_IF_IT_DOES_NOT_EXIST | FILE_OPENING_MODE_APPEND;
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "mode: %d", mode);
-            break;
-        case false:
-            mode = FILE_OPENING_MODE_READ_AND_WRITE;
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "mode: %d", mode);
-            break;
-    }
     fileManagement_setName(fileManagement, fileName);
     int32_t handle = Lib_FileOpen(fileName, mode);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "handle :%d", handle);
@@ -65,19 +89,39 @@ static FileManagement* const fileManagement_fileManagement(const int8_t* const f
     fileManagement->handle = handle;
     return (FileManagement* const)fileManagement;
 }
+
 //=======================================================================================================================================
 bool fileManagement_isValid(const FileManagement* const __this__) {
     return __this__ && (fileManagement_getHandle(__this__) >= 0) && string_hasContent(fileManagement_getName(__this__));
 }
+// //=======================================================================================================================================
+// FileManagement* fileManagement_create(const int8_t* const fileName) {
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+//     return fileManagement_fileManagement(fileName, true);
+// }
+// //=======================================================================================================================================
+// FileManagement* fileManagement_open(const int8_t* const fileName) {
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+//     return fileManagement_fileManagement(fileName, false);
+// }
+// //=======================================================================================================================================
+// FileManagement* fileManagement_openOtherwiseCreate(const int8_t* const fileName) {
+//     FileManagement* fileManagement = fileManagement_open(fileName);
+//     if (!fileManagement) {
+//         fileManagement = fileManagement_create(fileName);
+//     }
+//     return fileManagement;
+// }
+
 //=======================================================================================================================================
 FileManagement* fileManagement_create(const int8_t* const fileName) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
-    return fileManagement_fileManagement(fileName, true);
+    return fileManagement_fileManagement(fileName, FILE_OPENING_MODE_READ_AND_WRITE | FILE_OPENING_MODE_CREATE_IF_IT_DOES_NOT_EXIST);
 }
 //=======================================================================================================================================
 FileManagement* fileManagement_open(const int8_t* const fileName) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
-    return fileManagement_fileManagement(fileName, false);
+    return fileManagement_fileManagement(fileName, FILE_OPENING_MODE_READ_AND_WRITE);
 }
 //=======================================================================================================================================
 FileManagement* fileManagement_openOtherwiseCreate(const int8_t* const fileName) {
@@ -87,6 +131,12 @@ FileManagement* fileManagement_openOtherwiseCreate(const int8_t* const fileName)
     }
     return fileManagement;
 }
+//=======================================================================================================================================
+FileManagement* fileManagement_openForAppending(const int8_t* const fileName) {
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+    return fileManagement_fileManagement(fileName, FILE_OPENING_MODE_READ_AND_WRITE | FILE_OPENING_MODE_CREATE_IF_IT_DOES_NOT_EXIST | FILE_OPENING_MODE_APPEND);
+}
+
 //=======================================================================================================================================
 bool fileManagement_close(FileManagement* const __this__) {
     bool result = false;
@@ -176,11 +226,13 @@ int32_t fileManagement_seek(FileManagement* const __this__, int32_t offset, File
             seekWhere = SEEK_CUR;
             break;
     }
-    return Lib_FileSeek(fileManagement_getHandle(__this__), (int32_t)offset, (uint8_t)seekWhere);
+    int32_t seekResult = Lib_FileSeek(fileManagement_getHandle(__this__), (int32_t)offset, (uint8_t)seekWhere);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "seekResult: %d", seekResult);
+    return seekResult;
 }
 
 bool fileManagement_isSeeked(FileManagement* const __this__, int32_t offset, FileSeek fromWhere) {
-    return (fileManagement_seek(__this__, offset, fromWhere) == 0);
+    return (fileManagement_seek(__this__, offset, fromWhere) >= 0);
 }
 int32_t fileManagement_getOffset(DirectionOfMoveInFile directionOfMoveInFile, int32_t numberOfBytes) {
     int32_t offset = 0;
@@ -281,35 +333,97 @@ bool fileManagement_isOpenedFile(FileManagement* __this__) {
 //=======================================================================================================================================
 TODO(must be tested correctly)
 int32_t fileManagement_addObjectAtTheEndOfFileByName(uint8_t* fileName, void* inputObject, size_t inputObjectLength) {
-    FileManagement* fileManagement = (FileManagement*)NULL;
-    fileManagement = fileManagement_open((char*)fileName);
-    if (!fileManagement) {
-        fileManagement = fileManagement_create((char*)fileName);
-    }
     int32_t writtenBytes = 0;
+    FileManagement* fileManagement = (FileManagement*)NULL;
+    // fileManagement = fileManagement_open((char*)fileName);
+    // if (!fileManagement) {
+    //     fileManagement = fileManagement_create((char*)fileName);
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "file was not opened, but it was created and after that was opened");
+    // } else {
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "file was opened");
+    // }
+    fileManagement = fileManagement_openForAppending((char*)fileName);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "file name: %s", fileManagement_getName(fileManagement));
+    if (!fileManagement) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "file was not opened");
+        return writtenBytes;
+    }
+    // int64_t fileSize = fileManagement_getSize(fileManagement);
+    int64_t fileSize = fileManagement_getSizeByFileName(fileManagement->name);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "before writting, fileSize: %lld", fileSize);
     if (fileManagement) {
-        fileManagement_seek(fileManagement, 0, FILE_SEEK_FROM_END);
-        writtenBytes = fileManagement_write(fileManagement, inputObject, inputObjectLength);
+        // if (fileManagement_isSeeked(fileManagement, 0, /*FILE_SEEK_FROM_END*/LFS_SEEK_SET)) {
+        if (Lib_FileSeek(fileManagement->handle, 0, LFS_SEEK_SET) == 0) {
+            writtenBytes = fileManagement_write(fileManagement, inputObject, inputObjectLength);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "object was written, writtenBytes: %d", writtenBytes);
+            // fileSize = fileManagement_getSize(fileManagement);
+            fileSize = Lib_FileSize(fileManagement->name);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "after writting, fileSize: %lld", fileSize);
+        }
     }
     fileManagement_close(fileManagement);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "writtenBytes: %d", writtenBytes);
+    return writtenBytes;
+}
+int32_t fileManagement_addObjectAtTheEndOfFileByName_1(uint8_t* fileName, void* inputObject, size_t inputObjectLength) {
+    int32_t writtenBytes = 0;
+    if (string_isEmpty(fileName)) {
+        return writtenBytes;
+    }
+    int32_t fileHandle = Lib_FileOpen(fileName, LFS_O_RDWR | LFS_O_CREAT | LFS_O_APPEND);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "fileHandle: %d", fileHandle);
+    if (fileHandle < 0) {
+        return writtenBytes;
+    }
+    int64_t fileSize = Lib_FileSize(fileName);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "before writting, fileSize: %lld", fileSize);
+
+    if (fileHandle >= 0) {
+        int32_t ret = Lib_FileSeek(fileHandle, 0, LFS_SEEK_SET);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "ret: %d", ret);
+        if (ret < 0) {
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "");
+            return writtenBytes;
+        }
+
+        writtenBytes = Lib_FileWrite(fileHandle, inputObject, inputObjectLength);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "object was written, writtenBytes: %d", writtenBytes);
+        fileSize = Lib_FileSize(fileName);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "after writting, fileSize: %lld", fileSize);
+    }
+    Lib_FileClose(fileHandle);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "writtenBytes: %d", writtenBytes);
     return writtenBytes;
 }
 //=======================================================================================================================================
 TODOVAR(write it for write function)
-bool fileManagement_readObjectFrom(FileManagement* __this__, void* outputObject, size_t outputObjectLength, DirectionOfMoveInFile directionOfMoveInFile, FileSeek fromWhere) {
+bool fileManagement_readTo(FileManagement* __this__, void* outputObject, size_t outputObjectLength, bool fowardStatus) {
     bool result = false;
-    if (fileManagement_isValid(__this__) && outputObject && fileManagement_isSeeked(__this__, fileManagement_getOffset(directionOfMoveInFile, outputObjectLength), fromWhere)) {
-        memset(outputObject, 0, outputObjectLength);
-        if (fileManagement_read(__this__, &outputObject, outputObjectLength) == outputObjectLength) {
-            result = true;
+    DirectionOfMoveInFile directionOfMoveInFile = fowardStatus ? DIRECTION_OF_MOVE_IN_FILE_FORWARD : DIRECTION_OF_MOVE_IN_FILE_BACKWARD;
+    if (fileManagement_isValid(__this__) && outputObject && (outputObjectLength > 0)) {
+        if (fileManagement_isSeeked(__this__, fileManagement_getOffset(directionOfMoveInFile, outputObjectLength), FILE_SEEK_FROM_CURRENT)) {
+            if (fileManagement_read(__this__, outputObject, outputObjectLength) == outputObjectLength) {
+                result = true;
+            }
         }
     }
+
     return result;
 }
-bool fileManagement_readObjectFromCurrentPositionToBackward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
-    return fileManagement_readObjectFrom(__this__, outputObject, outputObjectLength, DIRECTION_OF_MOVE_IN_FILE_BACKWARD, FILE_SEEK_FROM_CURRENT);
+bool fileManagement_readToBackward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
+    // bool result = false;
+    // if (fileManagement_isValid(__this__) && outputObject && (outputObjectLength > 0)) {
+    //     if (fileManagement_isSeeked(__this__, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, outputObjectLength), FILE_SEEK_FROM_CURRENT)) {
+    //         if (fileManagement_read(__this__, outputObject, outputObjectLength) == outputObjectLength) {
+    //             result = true;
+    //         }
+    //     }
+    // }
+    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_FILE_MANAGEMENT_VALUE, "result: %s", string_boolalpha(result));
+    // return result;
+    return fileManagement_readTo(__this__, outputObject, outputObjectLength, false);
 }
-bool fileManagement_readObjectFromCurrentPositionToForward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
-    return fileManagement_readObjectFrom(__this__, outputObject, outputObjectLength, DIRECTION_OF_MOVE_IN_FILE_FORWARD, FILE_SEEK_FROM_CURRENT);
+bool fileManagement_readToForward(FileManagement* __this__, void* outputObject, size_t outputObjectLength) {
+    return fileManagement_readTo(__this__, outputObject, outputObjectLength, true);
 }
 //=======================================================================================================================================

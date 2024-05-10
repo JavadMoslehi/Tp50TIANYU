@@ -251,6 +251,7 @@ bool reciept_printTransactionOwnerAndTitleAndResult(const Transaction *const thi
     }
     //====================================================================================================================================================================
     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    //====================================================================================================================================================================
     uint8_t *p = STRING_EMPTY;
     //====================================================================================================================================================================
     p = reciept_getTransactionTitle(thisTransaction);
@@ -369,6 +370,7 @@ bool reciept_printField(RecieptSetting *recieptSetting, uint8_t *fieldName, uint
 //==============================================================================================================================================================================
 
 bool reciept_printCardNumber(const Transaction *const __this__) {
+    
     uint8_t temporaryCardNumber[19 + 1] = {0};
     transaction_getCardNumber(__this__, temporaryCardNumber, ARRAY_LENGTH(temporaryCardNumber));
     uint8_t cardNumber[19 + 1] = {0};
@@ -734,7 +736,7 @@ bool reciept_printAmountTransaction(const Transaction *const thisTransaction, Re
     return reciept_printField(recieptSetting, title, value);
 }
 
-bool reciept_printAmount(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+bool reciept_printAmount_1(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
     }
@@ -777,6 +779,132 @@ bool reciept_printAmount(const Transaction *const thisTransaction, RecieptSettin
     return result;
 }
 
+bool reciept_printAmount(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
+    if (!thisTransaction || !recieptSetting) {
+        return false;
+    }
+    bool result = false;
+    //=================================================================================================================================================
+    if (thisTransaction->cIsoMsgType == isoBalanceInquiry) {
+        uint8_t title1[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title1, STRING_RESOURCE_BALANCE_RIALS);
+        uint8_t amount1[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount1, transaction_getBalanceInquieryRealBalance(thisTransaction));
+        uint8_t value1[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value1, ARRAY_LENGTH(value1), amount1 /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "1: %s", value1);
+        result = reciept_printField(recieptSetting, title1, value1);
+        //=================================================================================================================================================
+        uint8_t title2[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title2, STRING_RESOURCE_BALANCE_ACCESSABLE_RIALS);
+        uint8_t amount2[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount2, transaction_getBalanceInquieryAccessableBalance(thisTransaction));
+        uint8_t value2[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value2, ARRAY_LENGTH(value2), amount2 /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value2: %s", value2);
+        result = reciept_printField(recieptSetting, title2, value2);
+    } else if (thisTransaction->cIsoMsgType == isoThe10LastTransactions) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArrayLength: %d", thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArrayLength);
+        uint8_t align = recieptSetting->align;
+        for (size_t i = 0; i < thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArrayLength; i++) {
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "i: %d", i);
+
+            uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+            strcpy(title, theLastTransaction_getDateTime(&thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArray[i]));
+            DateTime dateTime;
+            dateTime_convertYyyyMmDdHhMmSsFormatStringToDateTime(&dateTime, title);
+            dateTime_debug(DEBUG_LEVEL_ON_RECIEPT_VALUE, __FILE__, __func__, __LINE__, "Here", &dateTime, true);
+            memset(title, 0, sizeof(title));
+            dateTime_toStatndardFormat(&dateTime, title, ARRAY_LENGTH(title));
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "title: %s", title);
+
+            uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+            if (strcmp(theLastTransaction_getOperationType1(&thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArray[i]), "D") == 0) {
+                strcpy(value, "-");
+            } else {
+                strcpy(value, "+");
+            }
+            uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+            strcpy(amount, theLastTransaction_getOperationType1Amount(&thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArray[i]));
+            uint8_t amountWithSeparatorWithoutLeftZeroes[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 4 + 1] = {0};
+            transaction_getAmountWithSeparatorWithoutLeftZeroes(amountWithSeparatorWithoutLeftZeroes, ARRAY_LENGTH(amountWithSeparatorWithoutLeftZeroes), amount);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "amountWithSeparatorWithoutLeftZeroes: %s", amountWithSeparatorWithoutLeftZeroes);
+            strcat(value, amountWithSeparatorWithoutLeftZeroes);
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
+
+            result = reciept_printField(recieptSetting, title, value);
+            if (!result) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "result: %s", string_boolalpha(result));
+                return result;
+            }
+
+            uint8_t align = recieptSetting->align;
+            recieptSetting_setAlign(recieptSetting, PRINTER_ALIGN_TO_CENTER);
+            uint8_t transactionTitle[100 + 1] = {0};
+            strcpy(transactionTitle, theLastTransaction_getTitle(&thisTransaction->the10LastTransactionsInquiery.theLastTransactionsArray[i]));
+            reciept_printLine(recieptSetting, transactionTitle);
+            // {
+            //     uint8_t output[100 + 1] = {0};
+            //     common_HexStringToBinary(transactionTitle, output, string_length(transactionTitle));
+            //     reciept_printLine(recieptSetting, output);
+            //     cnv_Convert2PAXCPS(output, -1, true);
+            //     reciept_printLine(recieptSetting, output);
+            // }
+            // {
+            //     uint8_t output[100 + 1] = {0};
+            //     strcpy(output, transactionTitle);
+            //     cnv_Convert2PAXCPS(output, -1, true);
+            //     reciept_printLine(recieptSetting, output);
+            // }
+            // {
+            //     uint8_t output[100 + 1] = {0};
+            //     strcpy(output, transactionTitle);
+            //     uint8_t iransystem[100 + 1];
+            //     _ConvertUTF8_2_IranSystem(output, iransystem);
+            //     reciept_printLine(recieptSetting, iransystem);
+            // }
+        }
+        recieptSetting_setAlign(recieptSetting, align);
+
+        //================================================================================================
+        uint8_t title1[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title1, STRING_RESOURCE_BALANCE_RIALS);
+        uint8_t amount1[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount1, transaction_getThe10LastTransactionsInquieryRealBalance(thisTransaction));
+        uint8_t value1[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value1, ARRAY_LENGTH(value1), amount1 /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "1: %s", value1);
+        result = reciept_printField(recieptSetting, title1, value1);
+        //=================================================================================================================================================
+        uint8_t title2[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title2, STRING_RESOURCE_BALANCE_ACCESSABLE_RIALS);
+        uint8_t amount2[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount2, transaction_getThe10LastTransactionsInquieryAccessableBalance(thisTransaction));
+        uint8_t value2[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value2, ARRAY_LENGTH(value2), amount2 /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value2: %s", value2);
+        result = reciept_printField(recieptSetting, title2, value2);
+        //================================================================================================
+    } else {
+        uint8_t title[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        strcpy(title, STRING_RESOURCE_AMOUNT_RIALS);
+        uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+        strcpy(amount, transaction_getAmount(thisTransaction));
+        uint8_t value[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+        transaction_getAmountWithSeparatorWithoutLeftZeroes(value, ARRAY_LENGTH(value), amount /*thisTransaction->amountTransaction*/);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "value: %s", value);
+        result = reciept_printField(recieptSetting, title, value);
+    }
+    //=================================================================================================================================================
+
+    //=================================================================================================================================================
+    return result;
+}
 bool reciept_printWage(const Transaction *const thisTransaction, RecieptSetting *recieptSetting) {
     if (!thisTransaction || !recieptSetting) {
         return false;
@@ -848,16 +976,411 @@ bool reciept_printTransactionErrorResult(const Transaction *const thisTransactio
     string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
     //====================================================================================================================================================================
     if (!transaction_isOk(thisTransaction)) {
-        p = "-";
-        string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
-        //====================================================================================================================================================================
-        p = string2;
-        string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
-        //====================================================================================================================================================================
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+
+        if (string_hasContent(string2)) {
+            //====================================================================================================================================================================
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+            p = "-";
+            string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
+            //====================================================================================================================================================================
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+            p = string2;
+            string_hasContent(p) ? strncpy(buffer + string_length(buffer), p, string_length(p)) : NULL;
+            //====================================================================================================================================================================
+        }
     }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
     return reciept_printLine(recieptSetting, buffer);
 }
 //==============================================================================================================================================================================
+int32_t reciept_printHeader(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) {
+recieptSetting_initBasedOnSystemLanguage(&recieptSetting);
+    printerFont_write(&recieptSetting->printerFont);   
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlign(&recieptSetting, PRINTER_ALIGN_TO_CENTER);
+            if (!reciept_printMainMerchantNameAndPhoneNumber(&recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
+    return TY_OK;
+}
+int32_t reciept_printBody(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) {
+        recieptSetting_initBasedOnSystemLanguage(&recieptSetting);
+    printerFont_write(&recieptSetting->printerFont);   
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlign(recieptSetting, PRINTER_ALIGN_TO_CENTER);
+            if (!reciept_printTransactionOwnerAndTitleAndResult(__this__, recieptOwner, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printTimeAndTerminalId(__this__, recieptSetting)) {
+                // if (!reciept_printTimeAndTerminalId_older(__this__, &recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printTraceAndReferenceNumber(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
+
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        case isoGetTerminalInformation:
+        case isoGetTerminalKey:
+            break;
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printCard(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
+    //========================================================================================
+
+    switch (__this__->cIsoMsgType) {
+        case isoBillFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printBillIdTransaction(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    switch (__this__->cIsoMsgType) {
+        case isoBillFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printBillPayIdTransaction(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    //========================================================================================
+    // From here
+    switch (__this__->cIsoMsgType) {
+        case isoVoucherFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printVoucherSerialCodeTransaction(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    switch (__this__->cIsoMsgType) {
+        case isoVoucherFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printVoucherChargeCodeTransaction(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+    switch (__this__->cIsoMsgType) {
+        case isoVoucherFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printVoucherOperatorTransaction(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    //========================================================================================
+    // For topup
+    switch (__this__->cIsoMsgType) {
+        case isoTopupFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printTopupOperator(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    switch (__this__->cIsoMsgType) {
+        case isoTopupFinancial:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            if (!reciept_printTopupMobileNumber(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+        default:
+            break;
+    }
+
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        case isoGetTerminalInformation:
+        case isoGetTerminalKey:
+            break;
+        case isoBalanceInquiry:
+        case isoPurchaseFinancial:
+        case isoBillFinancial:
+        case isoVoucherFinancial:
+        case isoTopupFinancial:
+        case isoThe10LastTransactions:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            // if (!reciept_printAmountTransaction(__this__, recieptSetting)) {
+            if (!reciept_printAmount(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+        default:
+            break;
+    }
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        case isoBalanceInquiry:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            // recieptSetting_setAlignBasedOnSystemLanguage(recieptSetting);
+            recieptSetting_setAlign(recieptSetting, PRINTER_ALIGN_TO_CENTER);
+            if (!reciept_printWage(__this__, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+        default:
+            break;
+    }
+    return TY_OK;
+}
+int32_t reciept_printFooter(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) {
+    recieptSetting_initBasedOnSystemLanguage(&recieptSetting);
+    printerFont_write(&recieptSetting->printerFont);   
+    //========================================================================================
+    switch (__this__->cIsoMsgType) {
+        default:
+            if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            recieptSetting_setAlign(recieptSetting, PRINTER_ALIGN_TO_CENTER);
+            if (!reciept_printTransactionErrorResult(__this__, recieptOwner, recieptSetting)) {
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+                printer_close();
+                return TY_ERR;
+            }
+            break;
+    }
+
+    //========================================================================================
+    ////========================================================================================
+    // sprintf((char *)buffer, "%s %s", TIP_MERCHANT_ID, "Wal_Mart");
+    // iRc = Lib_PrintStr(ALIGN_L, buffer, strlen((char *)buffer));
+    ////========================================================================================
+    // uint8_t temporaryCardNumber[19 + 1] = {0};
+    // transaction_getCardNumber(__this__, temporaryCardNumber, ARRAY_LENGTH(temporaryCardNumber));
+    // uint8_t cardNumber[19 + 1] = {0};
+    // strncpy(cardNumber, temporaryCardNumber, 6);
+    // strncat(cardNumber, "**", string_length("**"));
+    // if (string_length(temporaryCardNumber) == 16) {
+    //     strncat(cardNumber, temporaryCardNumber + 14, 2);
+    // } else {
+    //     strncat(cardNumber, temporaryCardNumber + 17, 2);
+    // }
+    // string_reverse(cardNumber);
+    // sprintf((char *)buffer, "%s %s", systemLanguage_getString("کارت:", "Card:", "cartão:"), cardNumber);
+    // iRc = Lib_PrintStr(ALIGN_L, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // memset(buffer, 0, sizeof(buffer));
+    // sprintf((char *)buffer, "%s %s", TIP_MERCHANT_NO, "804020101");
+    // iRc = Lib_PrintStr(ALIGN_L, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // memset(buffer, 0, sizeof(buffer));
+    // sprintf((char *)buffer, "%s %s", TIP_TERMINAL_ID, "12345678");
+    // iRc = Lib_PrintStr(ALIGN_L, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // memset(buffer, 0, sizeof(buffer));
+    // sprintf((char *)buffer, "%s %s", TIP_CASHIER_NO, "01");
+    // iRc = Lib_PrintStr(ALIGN_L, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // // Lib_PrnSetFont(FONT16, 2, 3);
+    // memset(buffer, 0, sizeof(buffer));
+    // switch (globalTradeRecord.ulOpCode) {
+    //     case TT_CONSUMPTION:
+    //         sprintf((char *)buffer, "%s %s", TIP_PAY_TYPE, TIP_PAY_CARD);
+    //         break;
+    //     case TT_QR_CONSUMPTION:
+    //         sprintf((char *)buffer, "%s %s", TIP_PAY_TYPE, TIP_PAY_SCAN);
+    //         break;
+    //     default:
+    //         sprintf((char *)buffer, "%s %s", TIP_PAY_TYPE, TIP_PAY_UNKNOW);
+    //         break;
+    // }
+    // iRc = Lib_PrintStr(ALIGN_L, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // Lib_PrnSetFont(FONT24, 1, 1);
+    // unsigned char aucTemp[20];
+    // memset(aucTemp, 0, sizeof(aucTemp));
+    // memset(buffer, 0, sizeof(buffer));
+    // memcpy(buffer, globalTradeRecord.aucSum, 6);
+    // BcdSum2AscSum(buffer, (char *)aucTemp);
+    // memset(buffer, 0, sizeof(buffer));
+    // iRc = Lib_PrintStr(ALIGN_L, (unsigned char *)TIP_TOTAL, strlen(TIP_TOTAL));
+    // sprintf((char *)buffer, " %s", aucTemp);
+    // iRc = Lib_PrintStr(ALIGN_M, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // Lib_PrnSetFont(FONT24, 1, 1);
+    // //DATE/TIME:
+    // Lib_GetDateTime(aucTimeBcd);
+    // BcdToAsc(aucTimeBcd, (char *)aucTimeStr, 6);
+    // memset(buffer, 0, sizeof(buffer));
+    // memcpy(buffer, "2020-01-01 00:00:00", strlen("2020-01-01 00:00:00"));
+    // buffer[2] = aucTimeStr[0];
+    // buffer[3] = aucTimeStr[1];
+    //
+    // buffer[5] = aucTimeStr[2];
+    // buffer[6] = aucTimeStr[3];
+    //
+    // buffer[8] = aucTimeStr[4];
+    // buffer[9] = aucTimeStr[5];
+    //
+    // buffer[11] = aucTimeStr[6];
+    // buffer[12] = aucTimeStr[7];
+    //
+    // buffer[14] = aucTimeStr[8];
+    // buffer[15] = aucTimeStr[9];
+    //
+    // buffer[17] = aucTimeStr[10];
+    // buffer[18] = aucTimeStr[11];
+    //
+    // iRc = Lib_PrintStr(ALIGN_L, (unsigned char *)TIP_DATE_TIME, strlen(TIP_DATE_TIME));
+    // iRc = Lib_PrintStr(ALIGN_M, buffer, strlen((char *)buffer));
+    // //========================================================================================
+    // memset(buffer, 0, sizeof(buffer));
+    // usLen = strlen(TIP_PURCHASE);
+    // iRc = Lib_PrintStr(ALIGN_M, (unsigned char *)TIP_PURCHASE, usLen);
+    // if (TY_OK != iRc) {
+    //     return iRc;
+    // }
+    //========================================================================================
+    int32_t iRc = printer_close();
+    if (iRc == PRINTER_PAPER_STATUS_RAN_OUT_OF_PAPER) {
+        if (!reciept_showPaperHasRanOutOfAndGetApprovalByUser(RECIEPT_TIMEOUT)) {
+            return TY_ERR;
+        }
+    }
+    //========================================================================================
+    return TY_OK;
+}
+
+// main
 int32_t reciept_print(const Transaction *const __this__, RecieptOwner recieptOwner) {
     int32_t iRc = 0;
     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};  // 打印缓存
@@ -1107,14 +1630,15 @@ Again:
         case isoBillFinancial:
         case isoVoucherFinancial:
         case isoTopupFinancial:
+        case isoThe10LastTransactions:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
             }
             recieptSetting_setAlignBasedOnSystemLanguage(&recieptSetting);
-            //if (!reciept_printAmountTransaction(__this__, &recieptSetting)) {
-            if (!reciept_printAmount(__this__, &recieptSetting)) {                
+            // if (!reciept_printAmountTransaction(__this__, &recieptSetting)) {
+            if (!reciept_printAmount(__this__, &recieptSetting)) {
                 debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
                 printer_close();
                 return TY_ERR;
@@ -1143,7 +1667,6 @@ Again:
             break;
     }
     //=========================================================================================
-
     switch (__this__->cIsoMsgType) {
         default:
             if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
@@ -1260,4 +1783,56 @@ Again:
     }
     //========================================================================================
     return TY_OK;
+}
+
+RecieptSetting *recieptSetting_initiateForPrinting(RecieptSetting *recieptSetting) {
+    recieptSetting_initBasedOnSystemLanguage(recieptSetting);
+    printerFont_write(&recieptSetting->printerFont);
+    return recieptSetting;
+}
+// test
+int32_t reciept_print_2(const Transaction *const __this__, RecieptOwner recieptOwner) {
+    int32_t iRc = 0;
+    uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};  // 打印缓存
+    uint16_t usLen = 0;
+    uint8_t aucTimeBcd[7];
+    uint8_t aucTimeStr[12];
+    //========================================================================================
+    printer_open();
+    //========================================================================================
+    RecieptSetting recieptSetting;
+    recieptSetting_initBasedOnSystemLanguage(&recieptSetting);
+    printerFont_write(&recieptSetting.printerFont);    
+    //========================================================================================
+    // timer_createDelay( TIMER_CONVERT_MILLISECOND_TO_SECOND(50));
+    //========================================================================================
+    if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        printer_close();
+        return TY_ERR;
+    }
+    //========================================================================================
+Again:
+    //========================================================================================
+    // printer_setColumnSpace(2);
+    //========================================================================================
+    if (!reciept_checkPaper(RECIEPT_TIMEOUT)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+        printer_close();
+        return TY_ERR;
+    }
+    printer_printBitMap("printlogo.bmp");
+    //========================================================================================
+    if (reciept_printHeader(__this__, recieptOwner, &recieptSetting) == TY_ERR) {
+        return TY_ERR;
+    }
+    //========================================================================================
+
+    if (reciept_printBody(__this__, recieptOwner, &recieptSetting) == TY_ERR) {
+        return TY_ERR;
+    }
+
+    if (reciept_printFooter(__this__, recieptOwner, &recieptSetting) == TY_ERR) {
+        return TY_ERR;
+    }
 }

@@ -13,8 +13,10 @@
 #define STRING_RESOURCE_DOMAIN_NAME_MAIN systemLanguage_getString("نام سرور:", "Domain1 name:", "Dominio 1:")
 #define STRING_RESOURCE_PLEASE_WAIT systemLanguage_getString("منتظر بمانید ...", "Please Wait...", "Aguardando...")
 #define STRING_RESOURCE_WAIT_TIMEOUT systemLanguage_getString("در حال انتظار", "Wait Timeout", "Tempo limite de espera")
-#define STRING_RESOURCE_SET_FAILED systemLanguage_getString("تنظیمات انجام نشد", "Setting failed", "Falha na configuracao")
-#define STRING_RESOURCE_SET_SUCCESS systemLanguage_getString("تنظیمات انجام شد", "Setting done", "Definido com sucesso")
+
+#define STRING_RESOURCE_SET_FAILED systemLanguage_getString("تنظیمات زمانی انجام نشد", "Date and time setting failed", "Falha na configuração de data e hora")
+#define STRING_RESOURCE_SET_SUCCESS systemLanguage_getString("تنظیمات زمانی انجام شد", "Date and time setting success", "Êxito na configuração de data e hora")
+
 #define STRING_RESOURCE_NTP_SYNCHRONIZATION_SWITCH systemLanguage_getString("سوئیچ همگام سازی", "Sync Switch", "Mudar")
 #define STRING_RESOURCE_NTP_SYNCHRONIZATION_SETTING systemLanguage_getString("تنظیمات همگام سازی", "Sync Setting", "Configurações de sincronização")
 #define STRING_RESOURCE_ERROR systemLanguage_getString("خطا!", "Error!", "Erro!")
@@ -84,14 +86,19 @@
 #define STRING_RESOURCE_WAGE_RIALS systemLanguage_getString("کارمزد (ریال):", "Wage(Rials):", "Remuneração(Riais):")
 #define STRING_RESOURCE_PAPER_RAN_OUT_OF systemLanguage_getString("کاغذ تمام شده", "Out of paper", "Fora do papel")
 #define STRING_RESOURCE_PUT_A_NEW_ROLL systemLanguage_getString("رول جدید بگذارید", "Add paper[Enter]", "Adicionar papel[Enter]")
-#define STRING_RESOURCE_PRINTING systemLanguage_getString("اماده ی چاپ", "Printing ...", "Imprimindo ...")
+#define STRING_RESOURCE_PRINTING systemLanguage_getString("در حال چاپ", "Printing ...", "Imprimindo ...")
+#define STRING_RESOURCE_DISPLAYING systemLanguage_getString("در حال نمایش", "Displaying ...", "Exibindo ...")
 #define STRING_RESOURCE_REPORTS systemLanguage_getString("گزارشات", "Reports", "Relatórios")
 #define STRING_RESOURCE_MAINTENANCE systemLanguage_getString("دانلود اپلیکیشن", "Maintenance", "Manutencao")
 #define STRING_RESOURCE_SELF_CHECK systemLanguage_getString("تست سیستمی", "Self Check", "Verificacao dispositivo")
 #define STRING_RESOURCE_DEBUG_OUTPUT systemLanguage_getString("خروجی دیباگ", "Debug switch", "Depuracao")
 #define STRING_RESOURCE_USB_MODE systemLanguage_getString("حالت یو اس بی", "USB Mode", "Modo USB")
 
-#define STRING_RESOURCE_TRANSACTIONS_TOTALLY systemLanguage_getString("همه تراکنش ها", "Transactions totally", "transações totalmente")
+
+
+#define STRING_RESOURCE_NO_TRANSACTION_FOUND systemLanguage_getString("تراکنشی یافت نشد", "No transaction found", "Nenhuma transação encontrada")
+#define STRING_RESOURCE_ALL_TRANSACTIONS systemLanguage_getString("همه تراکنش ها", "All transactions", "Todas as transacções")
+#define STRING_RESOURCE_LAST_TRANSACTION systemLanguage_getString("آخرین تراکنش", "Last transaction", "Última transação")
 
 
 // #define STRING_RESOURCE_OFF_IN_THE_BRACE systemLanguage_getString("{خاموش}", "[OFF]", "[Desligado]")
@@ -253,6 +260,12 @@
 #define STRING_RESOURCE_FAILURE_TO_SEND_DATA  systemLanguage_getString("عدم ارسال داده", "Failure to send data", "Falha ao enviar dados")
 #define STRING_RESOURCE_FAILURE_TO_COMMUNICATE systemLanguage_getString("عدم برقراری ارتباط", "Failure to communicate", "Falha na comunicação")
 #define STRING_RESOURCE_NO_DATA_PREPARATION systemLanguage_getString("عدم آماده سازی داده", "No data preparation", "Sem preparação de dados")
+
+
+
+
+#define STRING_RESOURCE_FILE_WAS_NOT_OPENED systemLanguage_getString("فایل باز نشد", "File was not opened", "O arquivo não foi aberto")
+#define STRING_RESOURCE_NO_TRANSACTION_EXIST systemLanguage_getString("تراکنش دیگری وجود ندارد", "There are no other transactions", "Não há outras transações")
 
 
 

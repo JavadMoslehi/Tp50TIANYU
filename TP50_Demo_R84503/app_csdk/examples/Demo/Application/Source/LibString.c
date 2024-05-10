@@ -1450,5 +1450,25 @@ int64_t string_indexOfString(const uint8_t* const thisString, const uint8_t* con
 // }
 //
 // //=============================================================================================================================================================
+uint8_t* string_formatStringForTitleValue(uint8_t* outputString, size_t outputStringTotalCapacity, uint8_t* titleString,uint8_t* middleString, uint8_t* valueString) {
+    //=====================================================================================================================================================================
+    if (!outputString || ((int64_t)outputStringTotalCapacity <= 0) || string_isEmpty(titleString) ||string_isEmpty(middleString)|| string_isEmpty(valueString)) {
+        return outputString ? outputString : NULL;
+    }
+    //=====================================================================================================================================================================
+    size_t titleStringLength = string_length(titleString);
+    size_t valueStringLength = string_length(valueString);
 
+    size_t middleStringLength = string_length(middleString);
+    //=====================================================================================================================================================================
+
+    //=====================================================================================================================================================================
+    strcpy(outputString, titleString);
+    while (titleStringLength + valueStringLength + middleStringLength < outputStringTotalCapacity) {
+        strcat(outputString, middleString);
+        titleStringLength += middleStringLength;
+    }
+    strcat(outputString, valueString);
+    return outputString;
+}
 

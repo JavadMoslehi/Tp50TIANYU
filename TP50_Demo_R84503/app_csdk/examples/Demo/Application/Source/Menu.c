@@ -2776,8 +2776,9 @@ static short UIMoreMenu_1(int timeout) {
 static short UIReports(int timeout) {
     OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
     STMenu menuList[] = {
-        
-        {/*MENU_MAINTENANCE*/ STRING_RESOURCE_TRANSACTIONS_TOTALLY, UIEnterMaintenanceMode, timeout},
+
+        {STRING_RESOURCE_LAST_TRANSACTION, transactionsReports_getReportWithLastTransaction, timeout},
+        {STRING_RESOURCE_ALL_TRANSACTIONS, transactionsReports_getReportWithFullReciept, timeout},
         //         {/*MENU_MAINTENANCE*/ STRING_RESOURCE_MAINTENANCE, UIEnterMaintenanceMode, timeout},
         //         {/*MENU_SELF_CHECK*/ STRING_RESOURCE_SELF_CHECK, UISelfCheckMenu, timeout},
         //         {/*MENU_DEBUG_SWITCH*/ STRING_RESOURCE_DEBUG_OUTPUT, UIDebugSwitchSet, timeout},
@@ -2792,7 +2793,7 @@ static short UIReports(int timeout) {
         // #endif
         //         {STRING_RESOURCE_LAYER_DEMO /*MENU_LAYER_DEMO*/, UILayerDemo, timeout}
     };
-    return UICreatSubMenu(timeout, /*MENU_MORE*/ STRING_RESOURCE_MORE, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
+    return UICreatSubMenu(timeout, /*MENU_MORE*/ STRING_RESOURCE_REPORTS, (STMenu *)&menuList, ARRAY_LENGTH(menuList));
 }
 static short UIMoreMenu(int timeout) {
     OPERATOR_TERNARY_CONDITIONAL(timeout <= 0, 60 TIMER_SECONDS, timeout);
@@ -3320,26 +3321,85 @@ short UIICCardPayMenu(int timeout) {
                     //     // }
                     // }
 
-                    uint8_t valueHexString[50 + 1] = {0};
-                    strcpy(valueHexString, terminalConfig_getMainMerchantName());
-                    MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    // {
+                    //     uint8_t valueHexString1[50 + 1] = {0};
+                    //     strcpy(valueHexString1, terminalConfig_getMainMerchantName());
+                    //     MessageBox(valueHexString1, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     uint8_t valueHexString[50 + 1] = {0};
+                    //     string_convertHexStringToUint8Array(valueHexString,ARRAY_LENGTH(valueHexString), valueHexString1);
+                    //     MessageBox(valueHexString1, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     {
+                    //         uint8_t temporary[50 + 1] = {0};
+                    //         _ConvertUTF8_2_IranSystem(valueHexString, temporary);
+                    //         MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     }
+                    //     {
+                    //         uint8_t temporary[50 + 1] = {0};
+                    //         common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+                    //         MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //         uint8_t outputString[50 + 1] = {0};
+                    //         _ConvertUTF8_2_IranSystem(temporary, outputString);
+                    //         MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     }
+                    //     {
+                    //         uint8_t temporary[50 + 1] = {0};
+                    //         common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+                    //         cnv_Convert2AsciiS(temporary, -1, true);
+                    //         MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     }
+                    //     {
+                    //         uint8_t temporary[50 + 1] = {0};
+                    //         common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
+                    //         cnv_Convert2PAXCPS(temporary, -1, true);
+                    //         MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     }
+                    //
+                    //     {
+                    //         uint8_t temporary[50 + 1] = {0};
+                    //         strcpy(temporary, valueHexString);
+                    //         cnv_Convert2AsciiS(temporary, -1, true);
+                    //         MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     }
+                    //     {
+                    //         uint8_t temporary[50 + 1] = {0};
+                    //         strcpy(temporary, valueHexString);
+                    //         cnv_Convert2PAXCPS(temporary, -1, true);
+                    //         MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     }
+                    //
+                    //     // uint8_t value[32 + 1] = {0};
+                    //     // _ConvertUTF8_2_IranSystem(temporary, value);
+                    //     // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
+                    //     // if (string_hasContent(value)) {
+                    //     //     Lib_PrnStrEx(0, value, string_length(value));
+                    //     // }
+                    // }
 
-                    uint8_t temporary[50 + 1] = {0};
+                    
 
-                    _ConvertUTF8_2_IranSystem(valueHexString, temporary);
-                    MessageBox(valueHexString, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-
-                    // common_HexStringToBinary(valueHexString, temporary, string_length(valueHexString));
-                    // MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-
-                    // cnv_Convert2PAXCPS(temporary, -1, true);
-                    // MessageBox(temporary, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-
-                    // uint8_t value[32 + 1] = {0};
-                    // _ConvertUTF8_2_IranSystem(temporary, value);
-                    // MessageBox(value, MB_OK | MB_CENTER | MB_COLOR_GREEN, 3 TIMER_SECONDS);
-                    // if (string_hasContent(value)) {
-                    //     Lib_PrnStrEx(0, value, string_length(value));
+                    // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "%s", terminalConfig_getMainMerchantName());
+                    // {
+                    //     uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
+                    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "fileName: %s", fileName);
+                    //     int64_t fileSize = fileManagement_getSizeByFileName(fileName);
+                    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "fileSize: %lld", fileSize);
+                    //     FileManagement *fm = fileManagement_open(fileName);
+                    //     if (fm) {
+                    //         fileSize = fileManagement_getSize(fm);
+                    //         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_MENU_VALUE, "fileSize: %lld", fileSize);
+                    //         Transaction transaction = {0};
+                    //         if (fileManagement_isSeeked(fm, 0, FILE_SEEK_FROM_END)) {  // seekToTheEndOfFile
+                    //             while (fileManagement_readToBackward(fm, &transaction, sizeof(Transaction))) {
+                    //                 transaction_debug(DEBUG_LEVEL_ON_MENU_VALUE, __FILE__, __func__, __LINE__, "transaction read from file: ", &transaction);
+                    //                 reciept_print(&transaction, RECIEPT_OWNER_AGAIN);
+                    //                 if (!fileManagement_isSeeked(fm, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, sizeof(Transaction)), FILE_SEEK_FROM_CURRENT)) {
+                    //                     break;
+                    //                 }
+                    //             }
+                    //             // reading from file========================================================================================================
+                    //         }
+                    //         fileManagement_close(fm);
+                    //     }
                     // }
 
                 } break;

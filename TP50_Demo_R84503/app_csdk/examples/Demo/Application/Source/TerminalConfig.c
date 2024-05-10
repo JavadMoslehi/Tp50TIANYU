@@ -118,11 +118,59 @@ bool terminalConfig_save(void) {
     // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfSaving: %s", string_boolalpha(resultOfSaving));
     return resultOfSaving;
 }
+bool terminalConfig_deleteAllTransactionsByTerminalConfigFileName(uint8_t* terminalConfigFileName) {
+    bool resultOfDeletingAllTransactions = false;
+    //=============================================================================================================================================
+    if (string_hasContent(terminalConfigFileName)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "terminalConfigFileName: %s", terminalConfigFileName);
+        //=============================================================================================================================================
+        bool resultOfExistingTerminalConfigFileName = fileManagement_isExistByFileName(terminalConfigFileName);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfExistingTerminalConfigFileName: %s", string_boolalpha(resultOfExistingTerminalConfigFileName));
+        if (resultOfExistingTerminalConfigFileName) {
+            uint8_t* mainTerminalId = terminalConfig_getMainTerminalId();
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "mainTerminalId: %s", mainTerminalId);
+            if (string_hasContent(mainTerminalId)) {
+                uint8_t* allTransactionFileName = terminalConfig_getAllTransactionsFileName(mainTerminalId);
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "allTransactionFileName: %s", allTransactionFileName);
+                if (string_hasContent(allTransactionFileName)) {
+                    bool resultOfDeletingAllTransactionsFileName = fileManagement_deleteByFileName(allTransactionFileName);
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfDeletingAllTransactionsFileName: %s", string_boolalpha(resultOfDeletingAllTransactionsFileName));
+                    //=====================================================================================
+                    resultOfDeletingAllTransactions = resultOfDeletingAllTransactionsFileName;
+                    //=====================================================================================
+                    bool resultOfExistingAllTransactionsFileName = fileManagement_isExistByFileName(allTransactionFileName);
+                    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfExistingAllTransactionsFileName: %s", string_boolalpha(resultOfExistingAllTransactionsFileName));
+                    //=====================================================================================
+                }
+            }
+        } else {
+            resultOfDeletingAllTransactions = true;
+        }
+    }
+    //=============================================================================================================================================
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfDeletingAllTransactions: %s", string_boolalpha(resultOfDeletingAllTransactions));
+    return resultOfDeletingAllTransactions;
+}
 bool terminalConfig_delete() {
-    char fileName[64 + 1] = {0};
-    fileManagement_isExistByFileName(terminalconfig_getFileName(fileName, ARRAY_LENGTH(fileName)));
-    fileManagement_deleteByFileName(fileName);
-    return fileManagement_isExistByFileName(fileName);
+    //=====================================================================================================================
+    bool resultOfDeletingTerminalConfigFileName = false;
+    //=====================================================================================================================
+    uint8_t terminalConfigFileName[64 + 1] = {0};
+    terminalconfig_getFileName(terminalConfigFileName, ARRAY_LENGTH(terminalConfigFileName));
+    //=====================================================================================================================
+    terminalConfig_deleteAllTransactionsByTerminalConfigFileName(terminalConfigFileName);
+    fileManagement_deleteByFileName(terminalConfig_getMainAllTransactionsFileName());
+    //=====================================================================================================================
+    if (string_hasContent(terminalConfigFileName) && fileManagement_isExistByFileName(terminalConfigFileName)) {
+        resultOfDeletingTerminalConfigFileName = fileManagement_deleteByFileName(terminalConfigFileName);
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfDeletingTerminalConfigFileName: %s", string_boolalpha(resultOfDeletingTerminalConfigFileName));
+    } else {
+        resultOfDeletingTerminalConfigFileName = true;
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfDeletingTerminalConfigFileName: %s", string_boolalpha(resultOfDeletingTerminalConfigFileName));
+    }
+    //=====================================================================================================================
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "resultOfDeletingTerminalConfigFileName: %s", string_boolalpha(resultOfDeletingTerminalConfigFileName));
+    return resultOfDeletingTerminalConfigFileName;
 }
 void terminalConfig_initialize(bool (*deleteConfig)()) {
     char fileName[64 + 1] = {0};
@@ -990,12 +1038,14 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
     bool result = false;
     //=========================================================================================================
     if (!thisTransaction || string_isEmpty(thisTransaction->terminalId)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "");
         return result;
     }
     //=========================================================================================================
     const uint8_t* fileName = terminalConfig_getAllTransactionsFileName(thisTransaction->terminalId);
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "fileName: %s", fileName);
     if (string_isEmpty(fileName)) {
+        debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "");
         return result;
     }
     //=========================================================================================================
@@ -1010,14 +1060,20 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
     if (transaction_isFinancial(thisTransaction)) {
         Transaction transaction = {0};
         transaction_clearEncryptedPin1(&transaction, thisTransaction);
+        transaction_debug(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, __FILE__, __func__,__LINE__, "transaction that want to be saved:", &transaction);
         if (fileManagement_addObjectAtTheEndOfFileByName(fileName, &transaction, sizeof(Transaction)) > 0) {
             // TODO(must be implemented correctly)
             //  if (terminalConfig_getShiftStatus()) {
             //      merchant_AddTrans2Shift(transaction);
             //  }
             result = true;
-            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "result: %s", string_boolalpha(result));
+            debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "transaction added to end of file");
+
+
+
+            
         }
+
 
         // TODO(must be implemented correctly)
         //  if (fileManagement_saveTransactionObjectWithoutPassword(fileManagement, transaction)) {
@@ -1031,7 +1087,6 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TERMINAL_CONFIG_VALUE, "result: %s", string_boolalpha(result));
     return result;
 }
-
 
 // size_t terminalConfig_readAllTransactionsByTerminalId(Transaction outputArray[], size_t outputArrayTotalCapacity,uint8_t *terminalId) {
 //     size_t outputArrayRealLength = 0;
@@ -1048,4 +1103,19 @@ bool terminalConfig_saveAtAllTransactions(Transaction* thisTransaction) {
 //     return outputArrayRealLength;
 // }
 
-
+void terminalConfig_lastTerminalConfigDateTime_setGregorian(const DateTime* const gregorianDateTime) {
+    (gregorianDateTime && dateTime_isValidDateTime(gregorianDateTime))
+        ? dateTime_copy(&terminalConfig.lastTerminalConfigDateTime.gregorian, gregorianDateTime)
+        : NULL;
+}
+const DateTime* const terminalConfig_lastTerminalConfigDateTime_getGregorian() {
+    return &terminalConfig.lastTerminalConfigDateTime.gregorian;
+}
+void terminalConfig_lastTerminalConfigDateTime_setSolar(const DateTime* const solarDateTime) {
+    (solarDateTime && dateTime_isValidDateTime(solarDateTime))
+        ? dateTime_copy(&terminalConfig.lastTerminalConfigDateTime.solar, solarDateTime)
+        : NULL;
+}
+const DateTime* const terminalConfig_lastTerminalConfigDateTime_getSolar() {
+    return &terminalConfig.lastTerminalConfigDateTime.solar;
+}

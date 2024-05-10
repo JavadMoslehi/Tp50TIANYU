@@ -659,7 +659,7 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
     uint16_t sendingBufferLength = iso8583Message_packTransactionToUint8Array(thisTransaction, sendingBuffer, ARRAY_LENGTH(sendingBuffer));
     if (sendingBufferLength == 0) {
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "error in packing data, ", "result: %hu", result);
-        MessageBox(STRING_RESOURCE_NO_DATA_PREPARATION , MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+        MessageBox(STRING_RESOURCE_NO_DATA_PREPARATION, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_PACKING_DATA;
         return TY_ERR;
     }
@@ -712,8 +712,6 @@ int32_t userInterface_network_sendTransaction(Transaction *thisTransaction, uint
         debug_sendToPort(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "error in unpacking, ", "result: %hu", result);
         MessageBox(STRING_RESOURCE_ERROR_IN_RECIEVED_DATA, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
 
-
-
         thisTransaction->communicationError = TRANSACTION_COMMUNICATION_ERROR_IN_UNPACKING_DATA_BAD_FORMAT;
         return TY_ERR;
     }
@@ -740,22 +738,39 @@ int16_t userInterface_transaction_getTerminalKey(Transaction *__this__, int64_t 
 
 int16_t userInterface_transaction_getTerminalConfig(int64_t timeout) {
     Transaction transaction;
-    if (userInterface_transaction_getTerminalInformation(&transaction, timeout) == TY_OK && (transaction.responseCode == 0)) {
+    int16_t result = TY_ERR;
+    if (((result = userInterface_transaction_getTerminalInformation(&transaction, timeout)) == TY_OK) && (transaction.responseCode == 0)) {
         MessageBox(STRING_RESOURCE_SUCCESSFUL_GETTING_CONFIG, MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
         reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
         if (userInterface_transaction_getTerminalKey(&transaction, timeout) == TY_OK) {
             MessageBox(STRING_RESOURCE_SUCCESSFUL_KEY_INJECTION, MB_OK | MB_CENTER | MB_COLOR_GREEN, 2 TIMER_SECONDS);
-            reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
+            result = reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
+            //================================================================================================================================================
             TODOVAR(Adding terminalConfig_transactionSetting_resetCurrentTraceNumber() after successful terminal confg)
+            //================================================================================================================================================
+            result = userInterface_synchronizeDateTime(timeout);
+            //================================================================================================================================================
+            DateTime currentGregorianDateTime;
+            dateTime_getCurrentDateTime(&currentGregorianDateTime);
+            DateTime currentSolarDateTime;
+            dateTime_convertDateFromGregorianToPersian(&currentSolarDateTime, &currentGregorianDateTime);
+            terminalConfig_lastTerminalConfigDateTime_setGregorian(&currentGregorianDateTime);
+            terminalConfig_lastTerminalConfigDateTime_setSolar(&currentSolarDateTime);
+            terminalConfig_save();
+            dateTime_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "terminalConfig_lastTerminalConfigDateTime_getGregorian(): ", terminalConfig_lastTerminalConfigDateTime_getGregorian(), true);
+            dateTime_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "terminalConfig_lastTerminalConfigDateTime_getSolar(): ", terminalConfig_lastTerminalConfigDateTime_getSolar(), true);
+            //================================================================================================================================================
+
         } else {
             MessageBox(STRING_RESOURCE_UNSUCCESSFUL_KEY_INJECTION, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
             reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
         }
     } else {
         MessageBox(STRING_RESOURCE_UNSUCCESSFUL_GETTING_CONFIG, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 2 TIMER_SECONDS);
-        reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
+        result = reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
     }
     userInterface_network_closeSocket();
+    return result;
 }
 //=======================================================================================================================================================================================
 uint8_t *userInterface_network_valueOfSocketStatus_toString(uint8_t *outputString, size_t outputStringTotalLength) {
@@ -2027,7 +2042,7 @@ bool userInterface_transaction_selectVoucherChargeAmount(Transaction *thisTransa
 int16_t userInterface_transaction_initForVoucherWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
-    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
+    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = { 0 };
     if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
         return sRC;
     }
@@ -2154,7 +2169,7 @@ bool userInterface_transaction_selectTopupChargeAmount(Transaction *thisTransact
 int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
     int16_t sRC = TY_ERR;
     //====================================================================================================================
-    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = {0};
+    uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_OPERATOR + 1] = { 0 };
     if (!userInterface_transaction_getChargeOperator(operator, ARRAY_LENGTH(operator), timeout) || !string_hasContent(operator)) {
         return sRC;
     }
@@ -2192,7 +2207,7 @@ int16_t userInterface_transaction_initForTopupWithAmountAndTrack2(Transaction *t
 //====================================================================================================================================================================================
 
 int16_t userInterface_transaction_initForThe10LastTransactionsWithAmountAndTrack2(Transaction *thisTransaction, int8_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2) {
-  int16_t sRC = TY_ERR;
+    int16_t sRC = TY_ERR;
     //====================================================================================================================
     DeviceSleepEnDisableSet(false);
     //====================================================================================================================
@@ -2357,7 +2372,7 @@ int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType,
     // } else {
     //     MessageBox(STRING_RESOURCE_TRANSACTION_UNSUCCESSFULL, MB_ICONERROR | MB_CENTER | MB_COLOR_RED, 3 TIMER_SECONDS);
     // }
-    transaction_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "javad: ", &transaction);
+    transaction_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "transaction: ", &transaction);
 
     if (userInterface_transaction_checkResult(&transaction, timeout)) {
         sRC = TY_OK;
@@ -2477,6 +2492,28 @@ void userinterface_ped_injectKey_testInjectingDataKey() {
 //==============================================================================================================================================================================
 bool userInterface_lcd_showPaperHasRanOutOfAndGetApprovalByUser(int32_t timeout) {
     return reciept_showPaperHasRanOutOfAndGetApprovalByUser(timeout);
+}
+void userInterface_lcd_clearRectangle(Coordinate *coordinate, uint16_t width, uint16_t height) {
+    UIClearRect(coordinate->xCoordinate, coordinate->yCoordinate, width, width);
+}
+void userinterface_lcd_clearExceptMenuBar() {
+    Coordinate coordinate;
+    userInterface_lcd_clearRectangle(coordinate_coordinate(&coordinate, 0, 1), LCD_MAX_SEG, MAX_COM_LINES - 1);
+}
+void userInterface_lcd_showText(uint8_t alignMode, uint16_t lineNumber, uint8_t displayMode, uint8_t *string) {
+    // UIClearRect(0, 1, LCD_MAX_SEG, MAX_COM_LINES - 1);
+    // UITextAlign(ALIGN_M, LCD_OP_Y_S, DISP_MODE_NORMAL, string);
+
+    // userInterface_lcd_clearRectangle(coordinate, LCD_MAX_SEG, MAX_COM_LINES);
+    userinterface_lcd_clearExceptMenuBar();
+    // userInterface_lcd_clearRectangle(coordinate, LCD_MAX_SEG, MAX_COM_LINES - 1);
+    UITextAlign(alignMode, LCD_LINE_NUMBER(lineNumber), displayMode, string);
+}
+void userInterface_lcd_showText_demo(int32_t timeout) {
+    for (size_t i = 0; i < LCD_MAXIMUM_LINE_NUMBERS; i++) {
+        userInterface_lcd_showText(ALIGN_L, i, DISP_MODE_NORMAL, STRING_RESOURCE_DISPLAYING);
+        timer_createDelay(timeout);
+    }
 }
 //==============================================================================================================================================================================
 TODOVAR(complete this function)
@@ -2836,4 +2873,16 @@ int16_t userinterface_eventManagement_detectKeyPressed(uint8_t *outputObject, si
 }
 int16_t userinterface_eventManagement_detectSwipingMagneticCard(uint8_t *outputObject, size_t outputObjectLength, void *inputObject, size_t inputObjectLength, int32_t timeout) {
     return eventManagement_detectSwipingMagneticCard(outputObject, outputObjectLength, inputObject, inputObjectLength, timeout);
+}
+
+int16_t userinterface_eventManagement_detectTimeToSynchronizedDateTime(int32_t timeout) {
+    DateTime gregorianDateTime;
+    dateTime_getCurrentDateTime(&gregorianDateTime);
+    int16_t result = TY_ERR;
+    if (dateTime_getDay(&gregorianDateTime) >= terminalConfig_lastTerminalConfigDateTime_getGregorian()) {
+        result = userInterface_synchronizeDateTime(timeout);
+        dateTime_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "terminalConfig_lastTerminalConfigDateTime_getGregorian(): ", terminalConfig_lastTerminalConfigDateTime_getGregorian(), true);
+        dateTime_debug(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, __FILE__, __func__, __LINE__, "terminalConfig_lastTerminalConfigDateTime_getSolar(): ", terminalConfig_lastTerminalConfigDateTime_getSolar(), true);
+    }
+    return result;
 }

@@ -19,9 +19,9 @@
 #include "SimpleTlv.h"
 #include "StringResource.h"
 #include "TerminalConfig.h"
+#include "TheLastTransaction.h"
 #include "Trade.h"
 #include "TradeRecord.h"
-#include "TheLastTransaction.h"
 //===============================================================================================================================================================================
 #define TRANSACTION_MAXIMUM_LENGTH_OF_REFERENCE_NUMBER 30
 #define TRANSACTION_MAXIMUM_LENGTH_OF_PURCHASE_ID 30
@@ -222,6 +222,8 @@ typedef struct {
     //     } balance;
     // } service;
 
+    
+
     struct {
         uint8_t accessableBalance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
         uint8_t realBalance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
@@ -231,7 +233,11 @@ typedef struct {
         uint8_t id[TRANSACTION_MAXIMUM_LENGTH_OF_PURCHASE_ID + 1];
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
     } purchase;
-
+    //==============================================================================================
+    struct {
+        uint8_t id[TRANSACTION_MAXIMUM_LENGTH_OF_BILL_ID + 1];
+        uint8_t payId[TRANSACTION_MAXIMUM_LENGTH_OF_BILL_PAY_ID + 1];
+    } bill;
     //==============================================================================================
     struct {
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
@@ -239,20 +245,20 @@ typedef struct {
         uint8_t serialCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_SERIAL_CODE + 1];
         uint8_t chargeCode[TRANSACTION_MAXIMUM_LENGTH_OF_VOUCHER_CHARGE_CODE + 1];
     } voucher;
+    //==============================================================================================
     struct {
         uint8_t amount[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
         uint8_t operator[TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_OPERATOR + 1];
         uint8_t mobileNumber[TRANSACTION_MAXIMUM_LENGTH_OF_TOPUP_MOBILE_NUMBER + 1];
     } topup;
-
     //==============================================================================================
     struct {
-        uint8_t id[TRANSACTION_MAXIMUM_LENGTH_OF_BILL_ID + 1];
-        uint8_t payId[TRANSACTION_MAXIMUM_LENGTH_OF_BILL_PAY_ID + 1];
-    } bill;
-
-
-    TheLastTransaction theLastTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_THE_LAST_TRANSACTION_ARRAY];
+        //TheLastTransaction theLastTransaction[TRANSACTION_MAXIMUM_LENGTH_OF_THE_LAST_TRANSACTION_ARRAY];
+        TheLastTransaction theLastTransactionsArray[TRANSACTION_MAXIMUM_LENGTH_OF_THE_LAST_TRANSACTION_ARRAY];        
+        size_t theLastTransactionsArrayLength;
+        uint8_t accessableBalance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+        uint8_t realBalance[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1];
+    } the10LastTransactionsInquiery;
 
     //==============================================================================================
     TODOVAR(must be deleted from transaction object to decrease size of transaction object)
@@ -403,10 +409,18 @@ bool transaction_isTopupOperatorMci(Transaction* __this__);
 bool transaction_isTopupOperatorMtn(Transaction* __this__);
 bool transaction_isTopupOperatorRightel(Transaction* __this__);
 //==============================================================================================================================================
-void transaction_setBalanceInquieryAccessableBalance(const Transaction* const __this__, uint8_t* accessableBalance) ;
-uint8_t* transaction_getBalanceInquieryAccessableBalance(const Transaction* const __this__) ;
-void transaction_setBalanceInquieryRealBalance(const Transaction* const __this__, uint8_t* realBalance) ;
-uint8_t* transaction_getBalanceInquieryRealBalance(const Transaction* const __this__) ;
+void transaction_setBalanceInquieryAccessableBalance(const Transaction* const __this__, uint8_t* accessableBalance);
+uint8_t* transaction_getBalanceInquieryAccessableBalance(const Transaction* const __this__);
+void transaction_setBalanceInquieryRealBalance(const Transaction* const __this__, uint8_t* realBalance);
+uint8_t* transaction_getBalanceInquieryRealBalance(const Transaction* const __this__);
+//==============================================================================================================================================
+void transaction_setThe10LastTransactionsInquieryAccessableBalance(const Transaction* const __this__, uint8_t* accessableBalance);
+uint8_t* transaction_getThe10LastTransactionsInquieryAccessableBalance(const Transaction* const __this__);
+void transaction_setThe10LastTransactionsInquieryRealBalance(const Transaction* const __this__, uint8_t* realBalance);
+uint8_t* transaction_getThe10LastTransactionsInquieryRealBalance(const Transaction* const __this__);
+//==============================================================================================================================================
+uint8_t* transaction_getTransactionOwnerAndTitleAndResult(Transaction*__this__, uint8_t*outputString, size_t outputStringTotalCapacity,int32_t recieptOwner) ;
+uint8_t* transaction_getCardNumberString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) ;
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__);
 //==============================================================================================================================================

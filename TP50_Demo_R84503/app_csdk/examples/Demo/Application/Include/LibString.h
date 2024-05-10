@@ -123,7 +123,8 @@ uint8_t* string_subStringFromFirstString(const uint8_t* const __thisString__, co
 
 // //=============================================================================================================================================================
 
-
+uint8_t* string_formatStringForTitleValue(uint8_t* outputString, size_t outputStringTotalCapacity, uint8_t* titleString,uint8_t* middleString, uint8_t* valueString) ;
+//=============================================================================================================================================================
 
 
 

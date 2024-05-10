@@ -75,53 +75,6 @@ uint8_t* theLastTransaction_getRFU(TheLastTransaction* __this__) {
     return OPERATOR_TERNARY_CONDITIONAL(__this__, __this__->rfu, NULL);
 }
 
-size_t theLastTransaction_parseHexString(TheLastTransaction outputTheLastTransactionArray[], size_t outputTheLastTransactionArrayTotalCapacity, uint8_t* inputHexString) {
-    size_t outputTheLastTransactionArrayRealLength = 0;
-    if (!outputTheLastTransactionArray || ((int64_t)outputTheLastTransactionArrayTotalCapacity <= 0) || string_isEmpty(inputHexString)) {
-        return outputTheLastTransactionArrayRealLength;
-    }
-    
-
-    uint8_t asciiString[DEBUG_BUFFER_LENGTH + 1] = {0};
-    string_convertHexStringToAsciiString(asciiString, ARRAY_LENGTH(asciiString), inputHexString);
-    size_t asciiStringTraverser = 0;
-    for (size_t i = 0; string_hasContent(asciiString + asciiStringTraverser); i++) {
-        if (outputTheLastTransactionArrayTotalCapacity > 0) {
-            //============================================================================================================================================================================
-            strncpy((outputTheLastTransactionArray + i)->dataTime, asciiString + asciiStringTraverser, sizeof((outputTheLastTransactionArray + i)->dataTime) - 1);
-            asciiStringTraverser += sizeof((outputTheLastTransactionArray + i)->dataTime) - 1;
-            //============================================================================================================================================================================
-            uint8_t stringLength[2 + 1] = {0};
-            strncpy(stringLength, asciiString + asciiStringTraverser, sizeof(stringLength) - 1);
-            asciiStringTraverser += sizeof(stringLength) - 1;
-            strncpy((outputTheLastTransactionArray + i)->title, asciiString + asciiStringTraverser, atoi(stringLength));
-            asciiStringTraverser += atoi(stringLength);
-            //============================================================================================================================================================================
-            strncpy((outputTheLastTransactionArray + i)->operationType1, asciiString + asciiStringTraverser, sizeof((outputTheLastTransactionArray + i)->operationType1) - 1);
-            asciiStringTraverser += sizeof((outputTheLastTransactionArray + i)->operationType1) - 1;
-            //============================================================================================================================================================================
-            strncpy((outputTheLastTransactionArray + i)->operationType1Amount, asciiString + asciiStringTraverser, sizeof((outputTheLastTransactionArray + i)->operationType1Amount) - 1);
-            asciiStringTraverser += sizeof((outputTheLastTransactionArray + i)->operationType1Amount) - 1;
-            //============================================================================================================================================================================
-            strncpy((outputTheLastTransactionArray + i)->operationType2, asciiString + asciiStringTraverser, sizeof((outputTheLastTransactionArray + i)->operationType2) - 1);
-            asciiStringTraverser += sizeof((outputTheLastTransactionArray + i)->operationType2) - 1;
-            //============================================================================================================================================================================
-            strncpy((outputTheLastTransactionArray + i)->operationType2Amount, asciiString + asciiStringTraverser, sizeof((outputTheLastTransactionArray + i)->operationType2Amount) - 1);
-            asciiStringTraverser += sizeof((outputTheLastTransactionArray + i)->operationType2Amount) - 1;
-            //============================================================================================================================================================================
-            strncpy((outputTheLastTransactionArray + i)->rfu, asciiString + asciiStringTraverser, sizeof((outputTheLastTransactionArray + i)->rfu) - 1);
-            asciiStringTraverser += sizeof((outputTheLastTransactionArray + i)->rfu) - 1;
-            //============================================================================================================================================================================
-            outputTheLastTransactionArrayTotalCapacity--;
-            outputTheLastTransactionArrayRealLength++;
-            //============================================================================================================================================================================
-        } else {
-            break;
-        }
-    }
-    return outputTheLastTransactionArrayRealLength;
-}
-
 uint8_t* theLastTransaction_toString(TheLastTransaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity, bool simpleFormatStatus) {
     uint8_t* completeFormatString = "TheLastTransaction[dateTime: %s], [title: %s], [operationType1: %s], [operationType1Amount: %s], [operationType2: %s], [operationType2Amount: %s], [rfu: %s]";
     uint8_t* simpleFormatString = "%s%s%s%s%s%s%s";

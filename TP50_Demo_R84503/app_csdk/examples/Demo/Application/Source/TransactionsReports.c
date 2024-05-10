@@ -1,8 +1,175 @@
 #include "TransactionsReports.h"
 
-bool transactionsReports_readCurrentTransaction(Transaction *outputTransaction, FileManagement *inputFileManagement) {
-    return fileManagement_readObjectFromCurrentPositionToBackward(inputFileManagement, outputTransaction, sizeof(Transaction));
+void transactionsReports_demoTransactionOwnerAndTitleAndResult(Transaction *transaction, RecieptOwner recieptOwner, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transaction_getTransactionOwnerAndTitleAndResult(transaction, string, ARRAY_LENGTH(string), recieptOwner);
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
 }
+void transactionsReports_demoCardNumberString(Transaction *transaction, uint16_t lineNumber) {
+    uint8_t string[LCD_WIDTH + 1] = {0};
+    transaction_getCardNumberString(transaction, string, ARRAY_LENGTH(string));
+    userInterface_lcd_showText(ALIGN_M, lineNumber, DISP_MODE_NORMAL, string);
+}
+
+bool userinter_getConfigm(int32_t timeout) {
+    bool result = false;
+
+    switch (UIWaitKey(timeout, false)) {
+        //------------------------------------------
+        case UI_INPUT_ENTER:
+            result = true;
+            break;
+        //------------------------------------------
+        case UI_INPUT_CANCEL:
+        case UI_INPUT_TIMEOUT:
+        default:
+            break;
+            //------------------------------------------
+    }
+    return result;
+}
+// bool userInterface_transaction_confirmToPrint(Transaction *transaction, RecieptOwner recieptOwner, int32_t timeout) {
+//     transactionsReports_demoTransactionOwnerAndTitleAndResult(transaction, recieptOwner, 0);
+//     uint8_t string[200] = {0};
+//     strcpy(string, transaction_getBillName(thisTransaction));
+//     strcat(string, ":");
+//     strcat(string, " ");
+//     uint8_t outputAmountWithoutZeroes[TRANSACTION_MAXIMUM_LENGTH_OF_AMOUNT + 1] = {0};
+//     transaction_getAmountWithoutLeftZeroes(outputAmountWithoutZeroes, ARRAY_LENGTH(outputAmountWithoutZeroes), transaction_getAmountTransaction(thisTransaction));
+//     strcat(string, outputAmountWithoutZeroes);
+//     strcat(string, " ");
+//     strcat(string, STRING_RESOURCE_RIALS);
+//     // bool result = (MessageBox(string, MB_ICONINFORMATION | MB_COLOR_BLUE | MB_CENTER | MB_YESNO, timeout) == TY_OK);
+//     bool result = (MessageBox(string, MB_COLOR_BLUE | MB_CENTER | MB_YESNO, timeout) == TY_OK);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_USER_INTERFACE_VALUE, "result: %s", string_boolalpha(result));
+
+//     return result;
+// }
+
+uint64_t transactionsReports_getTransactionCount(uint8_t *fileName) {
+    int64_t fileSize = fileManagement_getSizeByFileName(fileName);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileSize: %lld", fileSize);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transaction Size: %lld", sizeof(Transaction));
+    uint64_t transactionCount = fileSize / sizeof(Transaction);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transactionCount: %llu", transactionCount);
+    return transactionCount;
+}
+
+int16_t transactionsReports_getReportWithLastTransaction(int32_t timeout) {
+    int16_t result = TY_ERR;
+
+    uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileName: %s", fileName);
+
+    uint64_t transactionCount = transactionsReports_getTransactionCount(fileName);
+    uint64_t readTransactions = 0;
+
+    FileManagement *fm = NULL;
+    if (fm = fileManagement_open(fileName)) {
+        if (fileManagement_isSeeked(fm, 0, FILE_SEEK_FROM_END)) {  // seekToTheEndOfFile
+            Transaction transaction = {0};
+            if (fileManagement_readToBackward(fm, &transaction, sizeof(Transaction))) {
+                readTransactions++;
+                result = TY_OK;
+                transaction_debug(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, __FILE__, __func__, __LINE__, "transaction read from file: ", &transaction);
+
+                {
+                    transactionsReports_demoTransactionOwnerAndTitleAndResult(&transaction, RECIEPT_OWNER_AGAIN, 0);
+                    transactionsReports_demoCardNumberString(&transaction, 1);
+                }
+
+                // timer_createDelay(5 TIMER_SECONDS);
+                if (userinter_getConfigm(timeout)) {
+                    reciept_print(&transaction, RECIEPT_OWNER_AGAIN);
+                }
+
+                // reciept_print(&transaction, RECIEPT_OWNER_AGAIN);
+
+            } else {
+                MessageBox(STRING_RESOURCE_NO_TRANSACTION_FOUND, MB_ICONINFORMATION | MB_COLOR_YELLOW | MB_CENTER, 2 TIMER_SECONDS);
+            }
+        }
+        fileManagement_close(fm);
+        // if (result == TY_OK) {
+        //     MessageBox(STRING_RESOURCE_OPERATION_SUCCESSFULL, MB_OK | MB_COLOR_GREEN | MB_CENTER, 2 TIMER_SECONDS);
+        // }
+    } else {
+        MessageBox(STRING_RESOURCE_FILE_WAS_NOT_OPENED, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+    }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "readTransactions from file: %llu", readTransactions);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transactionCount in file: %llu", transactionCount);
+    return result;
+}
+
+int16_t transactionsReports_getReportWithFullReciept(int32_t timeout) {
+    int16_t result = TY_ERR;
+    uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileName: %s", fileName);
+
+    uint64_t transactionCount = transactionsReports_getTransactionCount(fileName);
+    uint64_t readTransactions = 0;
+
+    FileManagement *fm = NULL;
+    if (fm = fileManagement_open(fileName)) {
+        if (fileManagement_isSeeked(fm, 0, FILE_SEEK_FROM_END)) {  // seekToTheEndOfFile
+            Transaction transaction = {0};
+            while (fileManagement_readToBackward(fm, &transaction, sizeof(Transaction))) {
+                readTransactions++;
+                result = TY_OK;
+                transaction_debug(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, __FILE__, __func__, __LINE__, "transaction read from file: ", &transaction);
+                reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
+                if (!fileManagement_isSeeked(fm, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, sizeof(Transaction)), FILE_SEEK_FROM_CURRENT)) {
+                    // MessageBox(STRING_RESOURCE_NO_TRANSACTION_EXIST, MB_ICONINFORMATION | MB_COLOR_YELLOW | MB_CENTER, 2 TIMER_SECONDS);
+                    break;
+                }
+            }
+        }
+        fileManagement_close(fm);
+        if (result == TY_OK) {
+            MessageBox(STRING_RESOURCE_OPERATION_SUCCESSFULL, MB_OK | MB_COLOR_GREEN | MB_CENTER, 2 TIMER_SECONDS);
+        }
+    } else {
+        MessageBox(STRING_RESOURCE_FILE_WAS_NOT_OPENED, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+    }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "readTransactions from file: %llu", readTransactions);
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transactionCount in file: %llu", transactionCount);
+    return result;
+}
+
+// int16_t transactionsReports_findTransactionWithTraceNumber(int32_t timeout) {
+//     int16_t result = TY_ERR;
+//     uint8_t *fileName = terminalConfig_getAllTransactionsFileName(terminalConfig_getMainTerminalId());
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "fileName: %s", fileName);
+
+//     uint64_t transactionCount = transactionsReports_getTransactionCount(fileName);
+//     uint64_t readTransactions = 0;
+
+//     FileManagement *fm = NULL;
+//     if (fm = fileManagement_open(fileName)) {
+//         if (fileManagement_isSeeked(fm, 0, FILE_SEEK_FROM_END)) {  // seekToTheEndOfFile
+//             Transaction transaction = {0};
+//             while (fileManagement_readToBackward(fm, &transaction, sizeof(Transaction))) {
+//                 readTransactions++;
+//                 result = TY_OK;
+//                 transaction_debug(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, __FILE__, __func__, __LINE__, "transaction read from file: ", &transaction);
+//                 reciept_print(&transaction, RECIEPT_OWNER_MERCHANT);
+//                 if (!fileManagement_isSeeked(fm, fileManagement_getOffset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, sizeof(Transaction)), FILE_SEEK_FROM_CURRENT)) {
+//                     // MessageBox(STRING_RESOURCE_NO_TRANSACTION_EXIST, MB_ICONINFORMATION | MB_COLOR_YELLOW | MB_CENTER, 2 TIMER_SECONDS);
+//                     break;
+//                 }
+//             }
+//         }
+//         fileManagement_close(fm);
+//         if (result == TY_OK) {
+//             MessageBox(STRING_RESOURCE_OPERATION_SUCCESSFULL, MB_OK | MB_COLOR_GREEN | MB_CENTER, 2 TIMER_SECONDS);
+//         }
+//     } else {
+//         MessageBox(STRING_RESOURCE_FILE_WAS_NOT_OPENED, MB_ICONERROR | MB_COLOR_RED | MB_CENTER, 2 TIMER_SECONDS);
+//     }
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "readTransactions from file: %llu", readTransactions);
+//     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE, "transactionCount in file: %llu", transactionCount);
+//     return result;
+// }
 
 /*
 

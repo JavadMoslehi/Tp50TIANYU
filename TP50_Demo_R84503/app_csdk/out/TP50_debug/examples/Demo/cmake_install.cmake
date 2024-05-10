@@ -1,4 +1,4 @@
-# Install script for directory: D:/GitRepository/Tp50TIANYU/TP50_Demo_R84503/app_csdk/examples/Demo
+# Install script for directory: D:/Git-Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/Tp50TIANYU/TP50_Demo_R84503/app_csdk/examples/Demo
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

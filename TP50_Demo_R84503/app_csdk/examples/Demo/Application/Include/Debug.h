@@ -53,7 +53,7 @@
 //#define DEBUG_LEVEL_ON_ICC_READER
 // #define DEBUG_LEVEL_ON_TRADE
 #define DEBUG_LEVEL_ON_TERMINAL_CONFIG
-// #define DEBUG_LEVEL_ON_FILE_MANAGEMENT
+#define DEBUG_LEVEL_ON_FILE_MANAGEMENT
 //#define DEBUG_LEVEL_ON_NETWORK
 //#define DEBUG_LEVEL_ON_NET_IF
 //#define DEBUG_LEVEL_ON_COMMUNICATION
@@ -72,11 +72,12 @@
 
 
 
-#define DEBUG_LEVEL_ON_RECIEPT
- #define DEBUG_LEVEL_ON_ISO8583
-// #define DEBUG_LEVEL_ON_MENU
-#define DEBUG_LEVEL_ON_USER_INTERFACE
+ #define DEBUG_LEVEL_ON_RECIEPT
+ //#define DEBUG_LEVEL_ON_ISO8583
+ #define DEBUG_LEVEL_ON_MENU
+ #define DEBUG_LEVEL_ON_USER_INTERFACE
 // #define DEBUG_LEVEL_ON_KEYBOARD
+#define DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS
 
 #endif
 //=======================================================================================================================================
@@ -331,6 +332,13 @@
 #else
 #define DEBUG_LEVEL_ON_KEYBOARD_VALUE false
 #endif
+//---------------------------------------------
+#ifdef DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS
+#define DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE true
+#else
+#define DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE false
+#endif
+
 
 
 
@@ -382,7 +390,7 @@
 #define DEBUG_LEVEL_ON_PRINTER_FONT_VALUE false
 #define DEBUG_LEVEL_ON_RECIEPT_VALUE false
 #define DEBUG_LEVEL_ON_KEYBOARD_VALUE false
-
+#define DEBUG_LEVEL_ON_TRANSACTIONS_REPORTS_VALUE false
 
 #endif  //=================================================================================================================================
 //=======================================================================================================================================

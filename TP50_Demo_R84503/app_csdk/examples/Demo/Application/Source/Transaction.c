@@ -1244,13 +1244,14 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
         debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
         return false;
     }
+    debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
 
     uint8_t string1[150 + 1] = {0};
     uint8_t string2[150 + 1] = {0};
 
     switch (transaction_isOk(__this__)) {
         case true: {
-            //strcpy(string1, STRING_RESOURCE_TRANSACTION_SUCCESSFULL);
+            // strcpy(string1, STRING_RESOURCE_TRANSACTION_SUCCESSFULL);
         } break;
 
         case false: {
@@ -1271,6 +1272,8 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
             // }
             if (transaction_hasCommunicationError(__this__)) {
                 strcpy(string1, transaction_getStringOfCommunicationError(__this__));
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
+
             } else {
                 //--------------------------------------------------------------------------
                 strcpy(string1, STRING_RESOURCE_ERROR_CODE_WITH_QUOTATION_MARKS);
@@ -1281,6 +1284,7 @@ bool transaction_getStringOfError(Transaction* __this__, uint8_t* outputString1,
                 //--------------------------------------------------------------------------
                 strcat(string2, transaction_getStringOfresponseCode(__this__));
                 //--------------------------------------------------------------------------
+                debug_sendToCoolWatcher(DEBUG_LEVEL_ON_TRANSACTION_VALUE, "");
             }
         } break;
     }
@@ -1484,6 +1488,101 @@ void transaction_setBalanceInquieryRealBalance(const Transaction* const __this__
 }
 uint8_t* transaction_getBalanceInquieryRealBalance(const Transaction* const __this__) {
     return __this__->balanceInquiery.realBalance;
+}
+//==============================================================================================================================================
+void transaction_setThe10LastTransactionsInquieryAccessableBalance(const Transaction* const __this__, uint8_t* accessableBalance) {
+    if (!__this__ || !string_hasContent(accessableBalance) || (string_length(accessableBalance) > (sizeof(__this__->balanceInquiery.accessableBalance) - 1))) {
+        return;
+    }
+    size_t amountLength = string_length(accessableBalance);
+    if (amountLength > 0) {
+        strcpy(__this__->the10LastTransactionsInquiery.accessableBalance, "000000000000");
+        memcpy(__this__->the10LastTransactionsInquiery.accessableBalance + (12 - amountLength), accessableBalance, amountLength);
+    }
+}
+uint8_t* transaction_getThe10LastTransactionsInquieryAccessableBalance(const Transaction* const __this__) {
+    return __this__->the10LastTransactionsInquiery.accessableBalance;
+}
+
+void transaction_setThe10LastTransactionsInquieryRealBalance(const Transaction* const __this__, uint8_t* realBalance) {
+    if (!__this__ || !string_hasContent(realBalance) || (string_length(realBalance) > (sizeof(__this__->balanceInquiery.realBalance) - 1))) {
+        return;
+    }
+    size_t amountLength = string_length(realBalance);
+    if (amountLength > 0) {
+        strcpy(__this__->the10LastTransactionsInquiery.realBalance, "000000000000");
+        memcpy(__this__->the10LastTransactionsInquiery.realBalance + (12 - amountLength), realBalance, amountLength);
+    }
+}
+uint8_t* transaction_getThe10LastTransactionsInquieryRealBalance(const Transaction* const __this__) {
+    return __this__->the10LastTransactionsInquiery.realBalance;
+}
+//==============================================================================================================================================
+uint8_t* transaction_getTransactionOwnerAndTitleAndResult(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity, int32_t recieptOwner) {
+    if (!__this__ || !outputString || ((int64_t)outputStringTotalCapacity <= 0)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
+    }
+    //====================================================================================================================================================================
+    uint8_t* p = STRING_EMPTY;
+    //====================================================================================================================================================================
+    p = reciept_getTransactionTitle(__this__);
+    string_hasContent(p) ? strncpy(outputString + string_length(outputString), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    p = "-";
+    string_hasContent(p) ? strncpy(outputString + string_length(outputString), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    p = STRING_RESOURCE_RECIEPT;
+    string_hasContent(p) ? strncpy(outputString + string_length(outputString), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    p = reciept_getRecieptOwner(recieptOwner);
+    string_hasContent(p) ? strncpy(outputString + string_length(outputString), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    p = "-";
+    string_hasContent(p) ? strncpy(outputString + string_length(outputString), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    p = reciept_getTransactionResult(__this__);
+    string_hasContent(p) ? strncpy(outputString + string_length(outputString), p, string_length(p)) : NULL;
+    //====================================================================================================================================================================
+    return p;
+}
+uint8_t* transaction_getCardNumberString(Transaction* __this__, uint8_t* outputString, size_t outputStringTotalCapacity) {
+    if (!__this__ || !outputString || ((int64_t)outputStringTotalCapacity <= 0)) {
+        return OPERATOR_TERNARY_CONDITIONAL(outputString, outputString, NULL);
+    }
+    // {
+    //     size_t fieldNameLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldName, &recieptSetting->printerFont);
+    //     size_t fieldValueLength = printer_getStringWidthBasedOnCurrentPrinterFont(fieldValue, &recieptSetting->printerFont);
+    //     size_t spaceLength = printer_getStringWidthBasedOnCurrentPrinterFont("\x20", &recieptSetting->printerFont);
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "fieldNameLength: %d, fieldValueLength: %d, spaceLength: %d", fieldNameLength, fieldValueLength, spaceLength);
+    //     //=====================================================================================================================================================================
+    //     uint8_t buffer[PRINTER_MAXIMUM_BUFFER_LENGHT + 1] = {0};
+    //     //=====================================================================================================================================================================
+    //     debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "(fieldNameLength + fieldValueLength + spaceLength): %d", (fieldNameLength + fieldValueLength + spaceLength));
+    //     strcpy(buffer, fieldName);
+    //     while (fieldNameLength + fieldValueLength + spaceLength < 380) {
+    //         strcat(buffer, "\x20");
+    //         fieldNameLength += spaceLength;
+    //         // debug_sendToCoolWatcher(DEBUG_LEVEL_ON_RECIEPT_VALUE, "");
+    //     }
+    //     strcat(buffer, fieldValue);
+    // }
+
+    uint8_t title[64+1]={0};
+    strcpy(title, STRING_RESOURCE_CARD);
+    
+    uint8_t temporaryCardNumber[19 + 1] = {0};
+    transaction_getCardNumber(__this__, temporaryCardNumber, ARRAY_LENGTH(temporaryCardNumber));
+    uint8_t value[19 + 1] = {0};
+    strncpy(value, temporaryCardNumber, 6);
+    strncat(value, "**", string_length("**"));
+    if (string_length(temporaryCardNumber) == 16) {
+        strncat(value, temporaryCardNumber + 14, 2);
+    } else {
+        strncat(value, temporaryCardNumber + 17, 2);
+    }
+    // string_reverse(cardNumber);
+    sprintf((char*)outputString, "%s %s", title, value);
+    return outputString;
 }
 //==============================================================================================================================================
 uint8_t* transaction_getAmount(const Transaction* const __this__) {

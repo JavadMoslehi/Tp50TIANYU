@@ -26,6 +26,10 @@ typedef struct {
 } RecieptSetting;
 
 bool reciept_showPaperHasRanOutOfAndGetApprovalByUser(int32_t timeout) ;
+RecieptSetting *recieptSetting_initiateForPrinting(RecieptSetting *recieptSetting) ;
+int32_t reciept_printHeader(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) ;
+int32_t reciept_printBody(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) ;
+int32_t reciept_printFooter(const Transaction *const __this__, RecieptOwner recieptOwner, RecieptSetting *recieptSetting) ;
 int32_t reciept_print(const Transaction *const thisTransaction, RecieptOwner recieptOwner);
 
 #endif

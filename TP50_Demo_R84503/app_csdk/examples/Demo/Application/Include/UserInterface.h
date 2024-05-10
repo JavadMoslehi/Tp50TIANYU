@@ -9,6 +9,7 @@
 #include "Crypto.h"
 #include "CryptoTest.h"
 #include "Debug.h"
+#include "EventManagement.h"
 #include "Gprs.h"
 #include "Idle.h"
 #include "Iso14443.h"
@@ -17,6 +18,7 @@
 #include "Kahroba.h"
 #include "Key.h"
 #include "LanguageEN.h"
+#include "Lcd.h"
 #include "MagneticCard.h"
 #include "MagneticCardReader.h"
 #include "Menu.h"
@@ -30,7 +32,6 @@
 #include "Timer.h"
 #include "Transaction.h"
 #include "Ui.h"
-#include "EventManagement.h"
 
 #define USER_INTERFACE_ALIGN_LEFT ALIGN_L
 #define USER_INTERFACE_ALIGN_MIDDLE ALIGN_M
@@ -72,7 +73,7 @@ int16_t userInterface_transaction_setAmountTransaction(Transaction *thisTransact
 int16_t userInterface_transaction_setCardData(Transaction *thisTransaction);
 int16_t userInterface_transaction_setPin1(Transaction *thisTransaction);
 int16_t userInterface_transaction_do(int32_t transactionType, int32_t timeout, unsigned long ulOpCode);
-int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount,uint8_t*track2);
+int16_t userInterface_transaction_doWithAmountAndTrack2(int32_t transactionType, int32_t timeout, unsigned long ulOpCode, uint8_t *amount, uint8_t *track2);
 //====================================================================================================================================================================================
 int16_t userInterface_cardReader_transmitData(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
 bool userInterface_cardReader_transmit(ResponseApdu *responseApdu, CommandApdu *commandApdu, MagneticCard *magneticCard);
@@ -83,8 +84,11 @@ void userinterface_ped_injectKey_testInjectingPinKey();
 void userinterface_ped_injectKey_testInjectingDataKey();
 //====================================================================================================================================================================================
 bool userInterface_lcd_showPaperHasRanOutOfAndGetApprovalByUser(int32_t timeout);
+void userInterface_lcd_clearRectangle(Coordinate *coordinate, uint16_t width, uint16_t height);
+void userinterface_lcd_clearExceptMenuBar();
+void userInterface_lcd_showText(uint8_t alignMode, uint16_t lineNumber, uint8_t displayMode, uint8_t *string);
+void userInterface_lcd_showText_demo(int32_t timeout);
 //==============================================================================================================================================================================
-
 
 //==============================================================================================================================================================================
 bool userInterface_transaction_sendVerify(Transaction *inputFinancialTransaction, int64_t timeout);
@@ -92,9 +96,10 @@ bool userInterface_transaction_sendReversal(Transaction *inputFinancialTransacti
 bool userInterface_transaction_sendLastTransaction(int64_t timeout);
 bool userInterface_transaction_hasBeenSentLastTransaction(int32_t tryCount, int64_t timeout);
 //==============================================================================================================================================================================
-bool userInterface_transaction_checkResult(Transaction *thisTransaction,int64_t timeout);
+bool userInterface_transaction_checkResult(Transaction *thisTransaction, int64_t timeout);
 //==============================================================================================================================================================================
-int16_t userinterface_eventManagement_detectKeyPressed(uint8_t*outputObject, size_t outputObjectLength, void*inputObject,size_t inputObjectLength, int32_t timeout) ;
+int16_t userinterface_eventManagement_detectKeyPressed(uint8_t *outputObject, size_t outputObjectLength, void *inputObject, size_t inputObjectLength, int32_t timeout);
 //==============================================================================================================================================================================
-
+int16_t userinterface_eventManagement_detectTimeToSynchronizedDateTime(int32_t timeout);
+//==============================================================================================================================================================================
 #endif

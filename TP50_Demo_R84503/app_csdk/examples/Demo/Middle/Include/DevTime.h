@@ -20,5 +20,6 @@ typedef struct
 
 short UISysTimeSet(int timeout);
 void AutoSyncDateTimeFun(void);
+int16_t userInterface_synchronizeDateTime(int32_t timeout);
 
 #endif

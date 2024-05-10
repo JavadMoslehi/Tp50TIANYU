@@ -38,6 +38,7 @@
         "string_view": "c",
         "printerfont.h": "c",
         "libalgorithm.h": "c",
-        "typeinfo": "c"
+        "typeinfo": "c",
+        "istream": "c"
     }
 }

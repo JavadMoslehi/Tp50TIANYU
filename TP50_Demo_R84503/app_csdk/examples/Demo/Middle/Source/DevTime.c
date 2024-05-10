@@ -133,7 +133,8 @@ static short UISyncTime(int timeout) {
     // ��ȡ��ǰ������
     ServerParamGet(NTP_SERVER_BIT, (unsigned char *)server, &len);
     UITextSimplify(server, 0, NULL);
-    UITextAlign(ALIGN_M, 2, DISP_MODE_NORMAL, server);
+    TODOVAR(this below line has been commented by Moslehi becuase of not showing server name)
+    //UITextAlign(ALIGN_M, 2, DISP_MODE_NORMAL, server);
     UITextAlign(ALIGN_M, 3, DISP_MODE_NORMAL, /*TIP_PLEASE_WAIT*/STRING_RESOURCE_PLEASE_WAIT);
 
     // ��ȡ��ǰʱ��
@@ -153,6 +154,9 @@ static short UISyncTime(int timeout) {
     return UIWaitKey(3000, 1);
 }
 
+int16_t userInterface_synchronizeDateTime(int32_t timeout) {
+return UISyncTime(timeout);
+}
 static short UITimeZoneSet(int timeout) {
     unsigned char len = 0;
     short sRet = 0;
